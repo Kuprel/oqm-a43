@@ -6,15 +6,15 @@ This is a proposed counterexample to [Open Quantum Problems A43](https://openqua
 
 ## Result
 
-For any pure state of $ABC$ and any positive-probability measurement outcome $x$ on $B$, the conditional state on $AC$ is pure. Writing its unnormalized coefficient matrix as $M_{ij}=\langle i,x,j|U|0^n\rangle$, the [background state in equation (2)](https://arxiv.org/pdf/2608.12255v1#page=2) satisfies
+For any pure state of $ABC$ and any positive-probability measurement outcome $x$ on $B$, the conditional state on $AC$ is pure. Let $M$ be the unnormalized coefficient matrix after fixing $x$ on $B$. Write $p$ for the trace of $MM^\dagger$. The [background state in equation (2)](https://arxiv.org/pdf/2608.12255v1#page=2) satisfies
 
 $$
-\rho_A=\frac{MM^\dagger}{\operatorname{tr}(MM^\dagger)},\qquad S_\infty(\rho_A)=-\log_2\|\rho_A\|_{\mathrm{op}}\le |C|.
+\rho_A=\frac{MM^\dagger}{p},\qquad S_\infty(\rho_A)\le |C|.
 $$
 
 Indeed, the trace of $M^\dagger M$ is at most its number of columns times its operator norm. The two Gram matrices have the same norm.
 
-For integers $m\ge2$, use the square grid of side $3s$ with $s=m^3$ and integer coordinates starting at zero. Take $A=[s,2s)^2$, $C=[0,m)^2$ and $B$ the complement. The error exponent has length $\min(\ell_C,\mathrm{dist}(A,C))=m$. The left edge of $A$ alone contributes $m^3$ boundary sites. Therefore
+For integers $m\ge2$, use the square grid of side $3s$ with $s=m^3$ and integer coordinates starting at zero. Take $A=[s,2s)^2$, $C=[0,m)^2$ and $B$ the complement. The shortest path from $A$ to $C$ has at least $m$ edges. The side of $C$ is $m$, so the length in the error exponent is $m$. The left edge of $A$ alone contributes $m^3$ boundary sites. Therefore
 
 $$
 \frac{S_\infty(\rho_A)}{|\partial A|} \le \frac{m^2}{m^3}=\frac1m.
