@@ -1,0 +1,104 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.99in,bottom=1.00in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{DAEFEC}
+\definecolor{grid}{HTML}{CEDDDC}
+\definecolor{ochre}{HTML}{A34D19}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={A size obstruction to the Scrooge hypothesis},pdfauthor={Brett Kuprel, PhD}}
+\pagestyle{empty}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\arx}{\href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1}}
+\newcommand{\oqm}{\href{https://openquantumproblems.com/p/A43}{Open Quantum Problems A43}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\bfseries\fontsize{21}{25}\selectfont A size obstruction to the Scrooge hypothesis\par}
+{\sffamily\large Brett Kuprel, PhD\par}
+{\sffamily\color{accent}Counterexample to \oqm\quad$\cdot$\quad 16 December 2026\par}
+\vspace{3pt}
+The Scrooge hypothesis of Liu, McGinley, Schuster and Gosset [1] asserts, in part~(ii), that the background state on $A$ has min-entropy at least a constant times the boundary size of $A$ with high probability. After measuring $B$, only $C$ remains to purify $A$. The allowed geometries can make $C$ too small.
+
+\heading{Result}
+For every integer $m\ge 2$ there is a tripartition of a $3m^3\times 3m^3$ grid with $C$ an $m\times m$ square and $\dist(A,C)\ge m$ such that
+\[
+     S_\infty(\rho_A) \le m^2
+      \qquad\text{and}\qquad
+     |\partial A| \ge m^3.
+\]
+These bounds hold for every pure input to the measurement and every outcome on $B$ of positive probability. Thus the entropy per boundary qubit tends uniformly to zero, while the allowed failure probability also tends to zero. This refutes the conjunction in A43 for both Haar and Clifford gates at every fixed depth.
+
+\heading{1\quad How much entropy can $C$ support?}
+Fix a circuit and an outcome $x$ on $B$. Write its unnormalized conditional vector as a matrix $M$ with entries $M_{ij}=\langle i,x,j|U|0^n\rangle$, where $i$ and $j$ range over bit strings on $A$ and $C$. The probability of $x$ is $p=\sum_{i,j}|M_{ij}|^2>0$. By the partial trace in [1, Eq.~(2)],
+\[
+   \rho_A=\frac{MM^\dagger}{p},\qquad
+   (\rho_A)_{ii'}=\frac{1}{p}\sum_j M_{ij}\overline{M_{i'j}}.
+\]
+Equivalently, measuring $C$ and averaging the resulting pure states on $A$ with their conditional Born weights gives this same sum over columns.
+
+There are $D=2^{|C|}$ columns. For each standard basis vector $e_j$, the diagonal entry $\langle e_j,M^\dagger M e_j\rangle$ is at most $\|M^\dagger M\|_{\op}$. Both Gram matrices have operator norm $\|M\|_{\op}^2$, the square of the largest singular value of $M$. Hence
+\[
+ p=\tr(M^\dagger M)\le D\|M^\dagger M\|_{\op}
+   =D\|MM^\dagger\|_{\op}=Dp\|\rho_A\|_{\op}.
+\]
+Divide by $p$ and take the negative base-two logarithm to obtain
+\[
+ \boxed{\displaystyle S_\infty(\rho_A)=-\log_2\|\rho_A\|_{\op}\le |C|.}
+\]
+
+\newpage
+\heading{2\quad A family of allowed squares}
+\begin{minipage}[c]{.31\linewidth}
+\centering
+\setlength{\unitlength}{5.55pt}
+\begin{picture}(24,24)%
+\put(8,8){\color{shade}\rule{8\unitlength}{8\unitlength}}%
+\put(0,0){\color{ochre}\rule{2\unitlength}{2\unitlength}}%
+\put(8,8){\color{accent}\rule{\unitlength}{8\unitlength}}%
+{\color{grid}\linethickness{.22pt}%
+\multiput(0,0)(1,0){25}{\line(0,1){24}}%
+\multiput(0,0)(0,1){25}{\line(1,0){24}}}%
+{\color{accent}\linethickness{.75pt}\put(8,8){\framebox(8,8){}}}%
+{\color{ink}\linethickness{.45pt}\put(0,0){\framebox(24,24){}}}%
+\put(12.5,12){\makebox(0,0){\color{accent}\bfseries\boldmath $A$}}%
+\put(20,20){\makebox(0,0){\bfseries\boldmath $B$}}%
+\put(3.7,1.5){\makebox(0,0){\color{ochre}\bfseries\boldmath $C$}}%
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+Use integer coordinates in $[0,3s)^2$ with $s=m^3$. Take $A=[s,2s)^2$ and $C=[0,m)^2$. All other sites belong to $B$. The figure shows $m=2$. The four sites of $C$ are in orange.
+\par\vspace{5pt}
+
+Each of the $s$ sites on the dark left edge of $A$ has a neighbor in $B$. Hence $|\partial A|\ge s$. There are $m^2$ sites in $C$, and the horizontal separation alone is at least $s-m+1\ge m$. Thus the length in the error exponent is $\min(m,\dist(A,C))=m$.
+\end{minipage}
+
+\heading{3\quad The probability contradiction}
+Fix any depth above the proposed threshold. Even for $k=1$ and the identity observable, the hypothesis on page~3 of [1] requires both (i) and (ii). The moment comparison for this observable is automatic. For any constant $c>0$, taking $m>1/c$ gives, on every possible branch,
+\[
+ S_\infty(\rho_A)\le m^2 < c m^3 \le c|\partial A|.
+\]
+The joint success event is empty. Yet $n=9m^6$, so every error of the form in [1, Eq.~(5)] satisfies, for some fixed $K\ge0$, $a>0$ and integer $r\ge0$,
+\[
+ 0\le\epsilon_m\le K(9m^6)^r e^{-am}\longrightarrow 0 .
+\]
+The required probability $1-\epsilon_m$ is eventually positive. This contradiction is independent of the gate distribution. \hfill$\square$
+
+\lead{Scope.} A nonvacuous entropy guarantee of this form requires $|C|=\Omega(|\partial A|)$. The argument leaves open whether such a restriction suffices, whether the moment claim alone holds and whether the noisy circuits admit efficient classical simulation.
+
+\heading{4\quad Formal verification}
+Lean checks the amplitude formula, normalization, operator bound, geometry, limit and empty event. \texttt{A43.counterexample} allows any further event in place of (i). \texttt{A43.refutation} rules out even a choice of arbitrary state and outcome distributions on this family. The identification with [1, Eq.~(2)] uses the basis expansion on page~1. Since the proof applies to every amplitude array, it requires no formal model of either gate sampler.
+
+{\small [1] Y.~Liu, M.~McGinley, T.~Schuster and D.~Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \arx, pp.~2--3 (2026).\par}
+\end{document}
