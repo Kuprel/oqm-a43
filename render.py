@@ -44,7 +44,7 @@ def main():
         writer.add_outline_item(title=title, page_number=i - 1)
     writer.add_metadata({
         "/Title": "A size obstruction to the Scrooge hypothesis",
-        "/Author": "Brett Kuprel, PhD",
+        "/Author": pdf.metadata.author,
         "/Subject": "Counterexample to Open Quantum Problems A43",
     })
     out = Path("output/pdf/A43.pdf")

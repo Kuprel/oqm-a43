@@ -1,6 +1,6 @@
 # A size obstruction to the Scrooge hypothesis
 
-**Brett Kuprel, PhD** · [Read the two-page paper](output/pdf/A43.pdf) · [Inspect the Lean statements](A43.lean)
+**Brett Kuprel** · [Read the two-page paper](output/pdf/A43.pdf) · [Inspect the Lean statements](A43.lean)
 
 This is a proposed counterexample to [Open Quantum Problems A43](https://openquantumproblems.com/p/A43), pending independent review. It addresses the Scrooge Hypothesis of Liu, McGinley, Schuster and Gosset in [arXiv:2608.12255v1, page 3](https://arxiv.org/pdf/2608.12255v1#page=3), including the entropy condition (ii).
 
@@ -20,7 +20,7 @@ $$
 \frac{S_\infty(\rho_A)}{|\partial A|} \le \frac{m^2}{m^3}=\frac1m.
 $$
 
-For each fixed $c>0$, the probability that $S_\infty(\rho_A)\ge c|\partial A|$ is exactly zero once $m>1/c$. Yet the allowed error is bounded by $K(9m^6)^r e^{-am}\to0$ for fixed $K\ge0$, integer $r\ge0$ and $a>0$. The contradiction holds at every fixed circuit depth, for both the Haar and Clifford versions. The identity observable at $k=1$ suffices.
+For each fixed $c\gt 0$, the probability that $S_\infty(\rho_A)\ge c|\partial A|$ is exactly zero once $m\gt 1/c$. Yet the allowed error is bounded by $K(9m^6)^r e^{-am}\to0$ for fixed $K\ge0$, integer $r\ge0$ and $a\gt 0$. The contradiction holds at every fixed circuit depth, for both the Haar and Clifford versions. The identity observable at $k=1$ suffices.
 
 The counterexample refutes the conjunction in the stated hypothesis. It leaves the moment comparison (i) by itself, possible additional size restrictions, and the classical simulation question unresolved.
 
