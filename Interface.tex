@@ -20,6 +20,9 @@
 \newcommand{\paper}{\href{https://arxiv.org/pdf/2608.12255v1\#page=3}{Liu~et~al.}}
 \newcommand{\issue}{\href{https://github.com/jpbruneton/open_quantum_problems/issues/143\#issuecomment-7814374685}{review of \#143}}
 \newcommand{\catentry}{\href{https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/app/data/cat-complexity.js\#L1908-L1923}{17 December revision of A43}}
+\newcommand{\hepaper}{\href{https://doi.org/10.5281/zenodo.24670318}{Z.~He (30 Nov.)}}
+\newcommand{\gupaper}{\href{https://github.com/gjf-web/Jinfu-Gu-Research/blob/4faef72da7feb5167274e3002b133522ada26367/papers/shallow-scrooge.pdf}{J.~Gu (13 Dec.)}}
+\newcommand{\saturnpaper}{\href{https://github.com/Saturnboots/quantum-research-notes/blob/997ebfcce19100811340aa766d454a33a803221c/A43-scrooge-hypothesis/paper.pdf}{Saturnboots (17 Dec.)}}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\ent}{S_\infty(\rho_A)}
@@ -36,9 +39,9 @@
 \titleline{Two obstructions to the Scrooge entropy bound}
 {\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft\quad $\cdot$\quad 17 December 2026\par}
 
-The \catentry{} asks whether the entropy clause of the Scrooge hypothesis holds when the $B$--$C$ interface is at least comparable to $|\partial A|$. It fails even when the counts are equal. A cut through the measured region can limit the entanglement far more than either endpoint boundary.
+The \catentry{} requires a large $B$--$C$ interface. Earlier examples for squares (p.~3) show that the proposed failure rate can be too small. Here each face has exactly $|\partial A|$ sites, yet a shorter cut forces the entropy bound to fail on every outcome of positive probability.
 
-\heading{1\quad A counterexample with equal interfaces}
+\heading{1\quad A counterexample with equal boundary sizes}
 On a nonperiodic square grid, let $\partial D$ denote sites of $D$ with a nearest neighbor outside $D$ in the grid. Start from $|0^n\rangle$, apply $d$ layers of disjoint nearest-neighbor two-qubit gates and measure $B$ in the computational basis. For a possible outcome $x$, trace out $C$ to get $\rho_A$. Clause (ii) of \paper{} [1, p.~3] would require some $c,a>0$, $K\ge0$ and fixed integer $r\ge0$ with
 \[
   \Pr\{\ent<c|\partial A|\}\le K n^r e^{-a\ell},\qquad
@@ -98,7 +101,7 @@ Fix a circuit and a positive-probability outcome $x$ on $B$. Write the condition
 Indeed the nonzero eigenvalues of $\rho_A$ sum to one, so the largest is at least the reciprocal of the rank. This uses only the background state. The convention for drawing fresh gates on $C$ in [1, Eq.~(1)] does not change it.
 
 \heading{2\quad Every intermediate cut matters}
-We use the standard tensor network rank bound (\href{https://arxiv.org/pdf/1508.04644\#page=10}{Cui et al., Cor.~3.7}). Let $A\subseteq R$ and $R\cap C=\varnothing$. Across $R\mid R^c$ the input is a product. A gate on one side takes a product term to another product term. A crossing gate has an expansion $\sum_{i,j=0}^1 |i\rangle\langle j|\otimes W_{ij}$, so it takes each term to at most four. The crossing gates of one layer use distinct sites of $\partial R$. Thus the output is a sum of at most $4^{d|\partial R|}$ products.
+We use the standard tensor network rank bound (\href{https://arxiv.org/pdf/1508.04644v3\#page=10}{Cui et al., Cor.~3.7}). Let $A\subseteq R$ and $R\cap C=\varnothing$. Across $R\mid R^c$ the input is a product. A gate on one side takes a product term to another product term. A crossing gate has an expansion $\sum_{i,j=0}^1 |i\rangle\langle j|\otimes W_{ij}$, so it takes each term to at most four. The crossing gates of one layer use distinct sites of $\partial R$. Thus the output is a sum of at most $4^{d|\partial R|}$ products.
 
 Fixing $x$ projects $B\cap R$ and $B\setminus R$ separately. Each product therefore contributes a matrix of rank at most one to $M_x$. This proves the uniform bound
 \[
@@ -136,7 +139,10 @@ $A$ and $C$ each fill one quarter of the grid, and $B$ fills one half. Both the 
 
 \newpage
 \titleline{A separate obstruction for square regions}
-\heading{4\quad The cost of demanding exponentially small failure}
+\begingroup
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\lead{4\quad Earlier results.} \hepaper{}, \gupaper{} and \saturnpaper{} show that gates near the identity can violate the failure rate for squares. Gu also bounds the rank at both endpoint cuts. Here we give another proof for squares using the operator norm.
+
 For $m\ge 2$, use integer sites in $[0,2m^2)^2$, $A=[0,m)^2$ and $C=[m^2,2m^2)^2$, with $B$ the rest. Now $b=|\partial A|=2m-1$, $|\partial C|=2m^2-1$, $\ell=m^2$ and $n=4m^4$. The interface satisfies the one-sided $\Omega(b)$ condition.
 
 Here no smaller cut is available. For $0\le i<m$ go from $(i,m-1)$ up to row $m^2+m-1-i$, then right to column $m^2$. For $0\le i<m-1$ use the transposed paths. The paths in each family are nested and disjoint. One family stays on or above the diagonal and the other lies strictly below it. Every separating boundary must meet $b$ vertex-disjoint paths.
@@ -158,7 +164,8 @@ By independence this event has probability $p^g\ge p^{db}$ for a constant $p=p(c
 \]
 For $cb\ge2$, the joint failure probability is at least $\tfrac12 p^{db}2^{-cb/2}=e^{-O_{c,d}(m)}$. This eventually exceeds every $K(4m^4)^r e^{-am^2}$ with $a>0$. Thus even when the smallest separating boundary has size $b$, the error exponent cannot grow arbitrarily faster than $b+\log n$.
 
-\lead{Scope.} The moment claim (i) by itself, the particular geometries used in the sampling algorithm and classical simulation remain open. Lean checks the first counterexample from gates, and the matrix estimates and rate comparison here. The square geometry, gate interpretation and laws, and wide teeth example are justified on paper. OpenAI Codex developed the arguments and Lean proofs.
+\lead{Scope.} Clause (i) alone and the sampling geometries remain open. Lean checks the first example from gates and the matrix and rate estimates here. The square geometry, gate laws and wide teeth are treated on paper. OpenAI Codex developed the proofs.
 
 {\small [1] Y.~Liu, M.~McGinley, T.~Schuster and D.~Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026). \par}
+\endgroup
 \end{document}

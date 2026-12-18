@@ -12,7 +12,7 @@ $$
 S_\infty(\rho_A)\le 2d\min_{A\subseteq R\subseteq C^c}|\partial R|.
 $$
 
-An internal boundary site has a nearest neighbor outside its region. At most $|\partial R|$ gates cross the cut per layer. A crossing gate has a four-term product expansion, and fixing the measured bits on each side preserves the resulting rank bound. This is an application of the [tensor network cut bound](https://arxiv.org/pdf/1508.04644#page=10). It permits a short cut even when the two interfaces are large.
+An internal boundary site has a nearest neighbor outside its region. At most $|\partial R|$ gates cross the cut per layer. A crossing gate has a four-term product expansion, and fixing the measured bits on each side preserves the resulting rank bound. This is an application of the [tensor network cut bound](https://arxiv.org/pdf/1508.04644v3#page=10). It permits a short cut even when the two interfaces are large.
 
 For $m\ge3$, take the nonperiodic grid $[0,2m^2)^2$ with integer coordinates. In the lower-left $2m$ by $2m$ square $R$, put the bottom row and every even column in $A$. Set $C=\{y\ge m^2\}$ and let $B$ be the rest.
 
@@ -34,6 +34,16 @@ The conjunction fails already at $k=1$ with the identity observable. **The momen
 The first example also allows growing length parameters under the [extra geometric conditions on pp. 17–18](https://arxiv.org/pdf/2608.12255v1#page=17). That appendix uses these conditions for moment comparisons. The following check uses the graph boundary inside the grid. The tiled comb contracts vertically to its spine and then to a point. Take $m$ a multiple of four, $r=m^2/8$, $v^\star=(8r,12r)$ and $R_C=[6r,10r)\times[10r,14r)$. Use $\ell_C=r$ and $r_{AC}=(m-1)^2$ in that appendix.
 
 A connected set of fewer than $r$ grid edges fits in a coordinate rectangle of spans less than $r$. If it touches the boundary of $R_C$ or of $A\cup B$, the rectangle misses both the origin and $v^\star$. Its complement in the full grid is connected. Indeed a row and column outside the two coordinate spans give a route from every site outside the rectangle. The origin can still reach $v^\star$, and there is only one component of $A$. The short cut used in the entropy proof is near $A$, away from the boundaries tested in condition 5 of that appendix.
+
+## Earlier work on A43
+
+The [November 29 discussion](https://github.com/shunyaekam/oo-research/issues/25) raised the question of the failure rate. Three preprints give counterexamples on squares. I learned of them when checking the literature after posting the follow-up note.
+
+* [Zixuan He, Theorem 1](https://doi.org/10.5281/zenodo.24670318) (November 30, 2026) gives rare events for Haar and Clifford gates that violate the proposed failure rate. On a grid of side $L$, the boundary of $A$ has order $L^{1/3}$ and the $B$–$C$ interface has order $L$. These examples already meet the one-sided size requirement added on December 17.
+* [Jinfu Gu, Sections 2–3](https://github.com/gjf-web/Jinfu-Gu-Research/blob/4faef72da7feb5167274e3002b133522ada26367/papers/shallow-scrooge.pdf) (December 13, 2026) gives a deterministic obstruction when the boundary of $C$ is small, even with large volume, and a failure-rate obstruction for the opposite arrangement using the trace norm.
+* [Saturnboots](https://github.com/Saturnboots/quantum-research-notes/blob/997ebfcce19100811340aa766d454a33a803221c/A43-scrooge-hypothesis/paper.pdf) (December 17, 2026) derives a general lower bound on the failure probability and applies it to separated squares, using entropy continuity for Haar gates.
+
+Page 3 gives another proof of the failure-rate obstruction for squares. I claim no priority for that conclusion or the general disproof. The result in Sections 1–2 uses an intermediate cut. It simultaneously has $|\partial A|=|\partial C|$, an equally large interface on both sides, and eventual failure on every positive-weight branch of every fixed-depth circuit. Weakening the required probability of success to any positive value still fails on this family.
 
 ## Other consequences
 
