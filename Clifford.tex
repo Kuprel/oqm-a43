@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.04in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{B4E2D9}
+\definecolor{sand}{HTML}{F3C694}
+\definecolor{grid}{HTML}{CFDCDD}
+\definecolor{rust}{HTML}{9E4615}
+\definecolor{slate}{HTML}{435E6A}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={A four-copy test for the Clifford Scrooge hypothesis},pdfauthor={Brett Kuprel}}
+\pagestyle{empty}
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\paper}{\href{https://arxiv.org/pdf/2608.12255v1\#page=3}{Liu~et~al.}}
+\newcommand{\catentry}{\href{https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/app/data/cat-complexity.js\#L1908-L1923}{17 December revision of A43}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ent}{S_\infty(\rho_A)}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\codeword}{\mathcal{D}_\rho}
+\newcommand{\design}{\href{https://arxiv.org/abs/1510.02767}{Kueng and Gross}}
+\newcommand{\lemma}{\href{https://arxiv.org/pdf/2608.12255v1\#page=33}{Liu et al., Lemma~2}}
+\newcommand{\brick}{\href{https://arxiv.org/pdf/2608.12255v1\#page=40}{Fig.~7}}
+\newcommand{\zhu}{\href{https://arxiv.org/pdf/1609.08172\#page=11}{Zhu et al., Eq.~(34)}}
+\newcommand{\subcaption}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\tile}[3]{\color{#1}\rule{#2\unitlength}{#3\unitlength}}
+
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\titleline{A four-copy test for the Clifford Scrooge hypothesis}
+{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft\quad $\cdot$\quad 17 December 2026\par}
+
+For a fixed positive $k$-copy observable, \paper{} [1, Eqs.~(3)--(5)] require both relative moment error at most $\epsilon$ against the Scrooge law and $\ent\ge c|\partial A|$ for some $c>0$, with probability $\ge1-\epsilon$ over $(U_{AB},x_B)$.
+
+For Clifford gates, a fixed four-copy observable makes joint success at most $1/2$ at every fixed depth, even with equal interfaces and disjoint paths to $C$ from every boundary site. Page~3 treats connected regions.
+
+\heading{1\quad A rectangle between two measured bands}
+Use the open grid of side $L=8m$ with the depth-$d$ pattern of [1, \brick], independent uniform two-qubit Clifford gates and input $\ket{0^n}$. Take $m>2d$. The vertical strips below span the grid. $E$ and $F$ are the halves of $A$. The dashed line is the tested cut.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(416,67)
+\put(0,15){\tile{sand}{104}{50}}%
+\put(104,15){\tile{grid}{52}{50}}%
+\put(156,15){\tile{accent}{104}{50}}%
+\put(260,15){\tile{grid}{52}{50}}%
+\put(312,15){\tile{sand}{104}{50}}%
+{\color{white}\linethickness{1.1pt}\multiput(208,16)(0,6){8}{\line(0,1){4}}}%
+\put(52,40){\makebox(0,0){$C_L$}}%
+\put(130,40){\makebox(0,0){$B_L$}}%
+\put(182,40){\makebox(0,0){\color{white}$E$}}%
+\put(234,40){\makebox(0,0){\color{white}$F$}}%
+\put(286,40){\makebox(0,0){$B_R$}}%
+\put(364,40){\makebox(0,0){$C_R$}}%
+{\color{slate}\small
+\put(52,3){\makebox(0,0){$2m$}}%
+\multiput(130,3)(52,0){4}{\makebox(0,0){$m$}}%
+\put(364,3){\makebox(0,0){$2m$}}}%
+\end{picture}
+\end{center}
+Here $|\partial A|=|\partial C|=2L$, counting sites inside each region adjacent to its complement. Each row gives two disjoint horizontal paths across $B$. Take $\ell_C=2m$ and $\dist(A,C)=m+1$. The proposed error $\epsilon=\mathrm{poly}(n)\,e^{-\Omega(m)}$ tends to zero.
+
+\lead{What the circuit can do.} Fix the gates $U_{AB}$ in the backward cone of $A\cup B$ and a possible measurement outcome $x_B$. Up to fixed Clifford unitaries local to $E$ and $F$, the projected states on $A$ have the form
+\[
+  \ket{a}_L\otimes\ket{\eta}_{E_0F_0}\otimes\ket{b}_R .
+\]
+Only the outer states vary with the gates and outcomes on $C$. In these coordinates $\rho_A=\rho_L\otimes |\eta\rangle\langle\eta|\otimes\rho_R$. If $r,s$ are the ranks of $\rho_L,\rho_R$, then $\ent=\log_2(rs)$. Page~2 proves this factorization.
+
+\lead{What distinguishes the ensembles.} A fixed four-copy positive observable reads out the purity of the reduced state on $E$. Let $t=\tr(\eta_{E_0}^2)>0$. The two expected scores are
+\[
+  \boxed{\quad T_{\rm circuit}=t,\qquad T_{\rm Scrooge}=t\,\frac{r+s}{rs+1}.\quad}
+\]
+When $r,s\ge2$, the fraction is at most $4/5$. The relative error is at least $1/4$, however small $t$ is. When $r=s=1$, the entropy is zero. For $\epsilon<1/4$, success of both clauses therefore requires exactly one outer state to have rank greater than one.
+
+\lead{Probability.} The ranks are independent and identically distributed. If $p=\Pr(r>1)$, joint success has probability at most $2p(1-p)\le1/2$. This contradicts $1-\epsilon$. No lower bound on measurement-induced entanglement is needed.
+\newpage
+\titleline{Why the test works}
+
+\heading{2\quad A positive observable that reads out purity}
+For any split $A=E\sqcup F$ chosen before the circuit, let $D_E=2^{|E|}$ and set
+\[
+ O_E=\frac{1}{D_E}\sum_{P\in\{I,X,Y,Z\}^{\otimes |E|}}(P\otimes I_F)^{\otimes4}.
+\]
+The fourth tensor powers remove the phases in Pauli multiplication. Thus $O_E$ is Hermitian and $O_E^2=D_E O_E$. Equivalently $O_E/D_E$ is the projector in \zhu{}, tensored with the identity. Rescaling does not change relative error.
+
+For a pure stabilizer state $\sigma$, every Pauli mean is $0$ or $\pm1$. With $\sigma_E=\tr_F\sigma$, orthogonality of the Pauli basis gives
+\[
+ \tr(O_E\sigma^{\otimes4})=D_E^{-1}\sum_P \tr(P\sigma_E)^4
+ =D_E^{-1}\sum_P \tr(P\sigma_E)^2=\tr(\sigma_E^2).
+\]
+Computational-basis measurement preserves stabilizer states on each possible branch. A stabilizer marginal is the normalized projector onto the common eigenspace of the stabilizers supported there. This follows by tracing the Pauli expansion, which discards every other term. Its purity is the reciprocal of its rank.
+
+\lead{Scrooge value.} Write $\rho=\rho_A$, $D=\operatorname{rank}\rho$. By \lemma{}, the ideal law is uniform on the stabilizer states of the logical qubits of the code. Those states form a projective 2-design (\design{}). Encoding the usual two-copy identity with the code isometry gives
+\[
+ \mathbb E_{\sigma\sim\codeword}\sigma^{\otimes 2}
+   =\frac{D}{D+1}\rho^{\otimes 2}(I+\mathrm{Swap}_{EF}).
+\]
+Here $\mathrm{Swap}_{EF}$ exchanges the full copies of $A$. Taking the trace against the swap of $E$ alone yields the mean score $\frac{D}{D+1}\bigl(\tr(\rho_E^2)+\tr(\rho_F^2)\bigr)$. In the strips, $D=rs$ and the two purities are $t/r$ and $t/s$, proving the formula on page~1.
+
+\heading{3\quad Separation of the outer bands}
+Take the backward cones of (a) the output sites in $B_L\cup C_L$, (b) those in $B_R\cup C_R$ and (c) all gates crossing the middle cut, including these gates themselves. A cone contains the earlier gates feeding its wires. Each cone reaches at most $d$ columns into either half of $A$ from the respective edge. Since $m>2d$, their wire sets are disjoint.
+
+The cones are closed under predecessors. Commuting gates on disjoint wires puts them first, acting on three separate product inputs. All remaining gates are inside $A$ and preserve its two halves separately. They give the fixed local unitaries on page~1. Unused zero inputs can be included in either local register on their own side.
+
+Measuring $B$ gives independent outer branches, each purified on its own side of $C$. Each fresh gate in $U_C$ acts on one side and preserves the ranks. The central cone lies in $U_{AB}$. Reflection about the middle of the even grid preserves each matching of \brick{} and the gate law, so the ranks have the same law. The same argument applies to a fixed draw of $U_C$.
+\newpage
+\titleline{A connected example with many disjoint paths}
+
+\heading{4\quad What the fourth moments imply on any grid}
+Visit the $n=L^2$ sites column by column, bottom to top. For each of the $n+1$ prefixes $R$, use $O_E$ with $E=A\cap R$ and $F=A\setminus R$. These tests are fixed in advance and apply to any tripartition.
+
+\lead{Circuit score.} Each prefix has at most one internal boundary site per row. At most $dL$ gates cross its cut. Each crossing gate is a sum of four product operators, so the Schmidt rank from a product input is at most $2^{2dL}$. Projecting all measured sites onto specified bits acts separately on the two sides. Every resulting pure state on $EF$ therefore has $E$-purity at least $2^{-q}$ with $q=2dL$, even when the gates on $C$ are resampled.
+
+\lead{A balanced cut.} Let $h,e,f$ be the base-two log-ranks of $\rho_A,\rho_E,\rho_F$. They are integers. We have $h\le e+f$ by containment in the product of the marginal supports. As the prefix grows, $e$ starts at zero, ends at $h$ and increases by at most one per step. Indeed adding one qubit can at most double a marginal rank.
+
+If $h\ge2q+6$, at the first prefix with $e=q+3$ we have $f\ge q+3$. The ideal score from page~2 is at most $2^{-e}+2^{-f}\le 2^{-q}/4$. The circuit score is at least four times as large. Hence
+\[
+ \boxed{\text{relative error below one on all these tests}\quad\Longrightarrow\quad
+ S_\infty(\rho_A)\le4dL+5.}
+\]
+
+\heading{5\quad Interleaved regions}
+\begin{minipage}[c]{.34\linewidth}
+\centering
+\setlength{\unitlength}{4.2pt}
+\begin{picture}(33,33)
+\put(0,0){\tile{accent}{33}{3}}%
+\multiput(0,3)(12,0){3}{\tile{accent}{3}{24}}%
+\put(0,30){\tile{sand}{33}{3}}%
+\multiput(6,6)(12,0){3}{\tile{sand}{3}{24}}%
+{\color{slate}\linethickness{.5pt}\put(0,0){\framebox(33,33){}}}%
+{\color{rust}\linethickness{.6pt}%
+\multiput(2.5,15.5)(6,0){5}{\line(1,0){4}}%
+\multiput(2.5,17.5)(6,0){5}{\line(1,0){4}}}%
+\put(16.5,31.5){\makebox(0,0){\small $C$}}%
+\put(16.5,10){\makebox(0,0){\small $B$}}%
+\put(16.5,1.5){\makebox(0,0){\color{white}\small $A$}}%
+\end{picture}\par
+\subcaption{Two rows of paths, $m=3$}
+\end{minipage}\hfill
+\begin{minipage}[c]{.63\linewidth}
+Let $m\ge2$, $L=(4m-1)m$. Number sites from zero. Put the lowest $m$ rows in $A$. Above them extend teeth to height $y=L-2m-1$ in the columns satisfying $x\bmod 4m<m$. Rotate $A$ by $180^\circ$ about the grid center to obtain $C$. The rest is $B$.
+
+All three regions are connected. The gaps join alternately above and below the teeth. Take $\ell_C=m$ and $\dist(A,C)=m+1$. Counting the sides, tips and exposed spine gives
+\[
+ |\partial A|=|\partial C|=(2m-1)(L-3m-1)+L.
+\]
+\end{minipage}
+
+In every row $2m\le y<L-2m$, cross each of the $2m-1$ gaps horizontally. These $(2m-1)(L-4m)$ paths are vertex-disjoint, numbering $(1-o(1))|\partial A|$. In particular both faces of the $B$--$C$ interface meet the size requirement of the \catentry{}.
+
+For any fixed $c>0$ and depth $d$, the target $c|\partial A|$ eventually exceeds $4dL+5$. On every draw, either (ii) fails or at least one of the fixed tests fails (i). Some fixed test thus has joint failure probability at least $1/(n+1)$, exceeding $\mathrm{poly}(n)e^{-\Omega(m)}$. This leaves (i) alone and the algorithm’s geometries undecided.
+
+\subcaption{Lean checks the observable, moment algebra and probability bounds under explicit inputs. The circuit factorization and its Clifford interpretation are proved on paper. Draft developed with OpenAI Codex.}
+{\small [1] Y.~Liu, M.~McGinley, T.~Schuster and D.~Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026).\par}
+\end{document}

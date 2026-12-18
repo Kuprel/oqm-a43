@@ -1,0 +1,591 @@
+A43 follow-up · Local verification on 17 December 2026
+Original submission 0c25a630e38fb32d46dc8e58fe02d611e435ae3d
+Clean build of all project modules, with cached Mathlib dependencies.
+The following optional examples are independent of the Lean proof.
+
+$ uv run check_examples.py
+22 grids, 9 path families, a SWAP, mixed branches and 40 matrix trials passed.
+
+$ uv run check_clifford.py
+All 60 two-qubit stabilizer states, 7 connected grids, 24 statevector checks
+and 64 band circuits with 3 independent C suffixes each passed.
+
+$ LEAN_NUM_THREADS=3 ./verify.sh
+Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [2689/2709] Built A43.Basic (4.2s)
+✔ [2690/2709] Built A43.State (6.8s)
+✔ [2691/2709] Built A43.Grid (7.4s)
+✔ [2692/2709] Built A43.Rank (4.2s)
+✔ [2693/2709] Built A43.FourCopy (11s)
+✔ [2694/2709] Built A43.Comb (6.3s)
+ℹ [2695/2709] Built A43 (3.5s)
+info: A43.lean:109:0: 'A43.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A43.lean:110:0: 'A43.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2697/2709] Built A43.Circuit (3.9s)
+✔ [2698/2709] Built A43.BranchMass (3.9s)
+✔ [2699/2709] Built A43.Benchmark (3.4s)
+✔ [2700/2709] Built A43.Paths (4.3s)
+✔ [2701/2709] Built A43.Cut (3.5s)
+✔ [2702/2709] Built A43.SmallGates (4.4s)
+✔ [2703/2709] Built A43.Encoding (4.2s)
+✔ [2704/2709] Built A43.Sweep (4.3s)
+✔ [2705/2709] Built A43.Touched (4.4s)
+✔ [2706/2709] Built A43.Interface (5.6s)
+✔ [2707/2709] Built A43.Rate (6.1s)
+✔ [2708/2709] Built A43.Symmetry (8.1s)
+✔ [2709/2709] Built A43.Strips (4.0s)
+Build completed successfully (2709 jobs).
+def A43.weight : {I J : Type} → [Fintype I] → [Fintype J] → Matrix I J ℂ → ℝ :=
+fun {I J} [Fintype I] [Fintype J] M => (M * M.conjTranspose).trace.re
+def A43.background : {I J : Type} → [Fintype I] → [Fintype J] → Matrix I J ℂ → Matrix I I ℂ :=
+fun {I J} [Fintype I] [Fintype J] M => (A43.weight M)⁻¹ • (M * M.conjTranspose)
+def A43.minEntropy : {I : Type} → [Fintype I] → [DecidableEq I] → Matrix I I ℂ → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] ρ => -Real.logb 2 ‖ρ‖
+def A43.branch : {m : ℕ} → A43.State m → A43.Bits (A43.B m) → Matrix (A43.Bits (A43.A m)) (A43.Bits (A43.C m)) ℂ :=
+fun {m} ψ x => Matrix.of fun i j => ψ i x j
+def A43.gridDist : {L : ℕ} → A43.Site L → A43.Site L → ℕ :=
+fun {L} u v => ↑u.1 - ↑v.1 + (↑v.1 - ↑u.1) + (↑u.2 - ↑v.2) + (↑v.2 - ↑u.2)
+def A43.boundary : {L : ℕ} → Finset (A43.Site L) → Finset (A43.Site L) :=
+fun {L} R => {u ∈ R | ∃ v ∉ R, A43.gridDist u v = 1}
+def A43.square : (L : ℕ) → ℕ → ℕ → Finset (A43.Site L) :=
+fun L o w => {u | o ≤ ↑u.1 ∧ ↑u.1 < o + w ∧ o ≤ ↑u.2 ∧ ↑u.2 < o + w}
+def A43.A : (m : ℕ) → Finset (A43.Site (A43.side m)) :=
+fun m => A43.square (A43.side m) (m ^ 3) (m ^ 3)
+def A43.B : (m : ℕ) → Finset (A43.Site (A43.side m)) :=
+fun m => Finset.univ \ (A43.A m ∪ A43.C m)
+def A43.C : (m : ℕ) → Finset (A43.Site (A43.side m)) :=
+fun m => A43.square (A43.side m) 0 m
+def A43.admissible : ℕ → Prop :=
+fun m =>
+  0 < m ∧
+    m ≤ A43.side m ∧
+      A43.C m = A43.square (A43.side m) 0 m ∧
+        (A43.A m).Nonempty ∧
+          (A43.B m).Nonempty ∧
+            (A43.C m).Nonempty ∧
+              Disjoint (A43.A m) (A43.B m) ∧
+                Disjoint (A43.B m) (A43.C m) ∧ Disjoint (A43.A m) (A43.C m) ∧ A43.A m ∪ A43.B m ∪ A43.C m = Finset.univ
+def A43.scale : ℕ → ℕ :=
+fun m =>
+  let distances := Finset.image (fun p => A43.gridDist p.1 p.2) (A43.A m ×ˢ A43.C m);
+  (insert m distances).min' ⋯
+def A43.errorBound : ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun K a r m => K * ↑(A43.nSites m) ^ r * Real.exp (-a * ↑(A43.scale m))
+def A43.success : {Ω : Type} → {m : ℕ} → ℝ → (Ω → A43.State m) → (Ω → A43.Bits (A43.B m)) → Set Ω :=
+fun {Ω} {m} c ψ x =>
+  {ω |
+    0 < A43.weight (A43.branch (ψ ω) (x ω)) ∧
+      c * ↑(A43.boundary (A43.A m)).card ≤ A43.minEntropy (A43.background (A43.branch (ψ ω) (x ω)))}
+def A43.relaxedClaim : Prop :=
+∃ c a K r,
+  0 < c ∧
+    0 < a ∧
+      0 ≤ K ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          A43.admissible m →
+            ∃ Ω x μ ψ x_1,
+              MeasureTheory.IsProbabilityMeasure μ ∧ 1 - A43.errorBound K a r m ≤ μ.real (A43.success c ψ x_1)
+A43.weight_eq {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) : A43.weight M = ∑ i, ∑ j, ‖M i j‖ ^ 2
+A43.background_apply {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) (i i' : I) :
+  A43.background M i i' = (A43.weight M)⁻¹ • ∑ j, M i j * star (M i' j)
+A43.background_trace {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) (hw : 0 < A43.weight M) :
+  (A43.background M).trace = 1
+A43.background_psd {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) : (A43.background M).PosSemidef
+A43.entropy_le_qubits {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (M : Matrix I J ℂ)
+  (hw : 0 < A43.weight M) (q : ℕ) (hdim : Fintype.card J = 2 ^ q) : A43.minEntropy (A43.background M) ≤ ↑q
+A43.admissible_of_two_le {m : ℕ} (hm : 2 ≤ m) : A43.admissible m
+A43.boundary_lower {m : ℕ} (hm : 2 ≤ m) : m ^ 3 ≤ (A43.boundary (A43.A m)).card
+A43.scale_eq {m : ℕ} (hm : 2 ≤ m) : A43.scale m = m
+A43.error_tends_to_zero (K : ℝ) {a : ℝ} (ha : 0 < a) (r : ℕ) :
+  Filter.Tendsto (A43.errorBound K a r) Filter.atTop (nhds 0)
+A43.counterexample {c a : ℝ} (hc : 0 < c) (ha : 0 < a) (K : ℝ) (r : ℕ) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    A43.admissible m ∧
+      A43.nSites m = 9 * m ^ 6 ∧
+        A43.scale m = m ∧
+          (A43.C m).card = m ^ 2 ∧
+            m ^ 3 ≤ (A43.boundary (A43.A m)).card ∧
+              ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ψ : Ω → A43.State m)
+                (x : Ω → A43.Bits (A43.B m)) (E : Set Ω),
+                μ.real (E ∩ A43.success c ψ x) = 0 ∧ μ.real (E ∩ A43.success c ψ x) < 1 - A43.errorBound K a r m
+A43.refutation : ¬A43.relaxedClaim
+'A43.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.background_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.background_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.background_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.entropy_le_qubits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.admissible_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.boundary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.error_tends_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure A43.Circuit.Gate (V : Type) : Type
+number of parameters: 1
+fields:
+  A43.Circuit.Gate.u : V
+  A43.Circuit.Gate.v : V
+  A43.Circuit.Gate.mat : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ
+constructor:
+  A43.Circuit.Gate.mk {V : Type} (u v : V) (mat : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ) : A43.Circuit.Gate V
+def A43.Circuit.put : {V : Type} → [DecidableEq V] → A43.Circuit.Word V → V → Bool → A43.Circuit.Word V :=
+fun {V} [DecidableEq V] s u a w => if w = u then a else s w
+def A43.Circuit.Gate.act : {V : Type} →
+  [DecidableEq V] → A43.Circuit.Gate V → A43.Circuit.Wave V → A43.Circuit.Word V → ℂ :=
+fun {V} [DecidableEq V] g ψ s => ∑ z, g.mat (s g.u, s g.v) z * ψ (A43.Circuit.put (A43.Circuit.put s g.u z.1) g.v z.2)
+def A43.Circuit.paste : {V : Type} →
+  [DecidableEq V] → Finset V → A43.Circuit.Word V → A43.Circuit.Word V → A43.Circuit.Word V :=
+fun {V} [DecidableEq V] R s t w => if w ∈ R then s w else t w
+def A43.Circuit.Split : {V : Type} → [DecidableEq V] → Finset V → A43.Circuit.Wave V → ℕ → Prop :=
+fun {V} [DecidableEq V] R ψ q =>
+  ∃ K x, Fintype.card K ≤ 2 ^ q ∧ ∃ f h, ∀ (s t : A43.Circuit.Word V), ψ (A43.Circuit.paste R s t) = ∑ k, f k s * h k t
+def A43.Circuit.vacuum : {V : Type} → [Fintype V] → A43.Circuit.Wave V :=
+fun {V} [Fintype V] w => if w = fun x => false then 1 else 0
+def A43.Circuit.Gate.touches : {V : Type} → A43.Circuit.Gate V → V → Prop :=
+fun {V} g w => w = g.u ∨ w = g.v
+def A43.Circuit.Gate.crosses : {V : Type} → [DecidableEq V] → Finset V → A43.Circuit.Gate V → Bool :=
+fun {V} [DecidableEq V] R g => decide (g.u ∈ R ∧ g.v ∉ R ∨ g.u ∉ R ∧ g.v ∈ R)
+def A43.Circuit.run : {V : Type} →
+  [DecidableEq V] → List (A43.Circuit.Gate V) → A43.Circuit.Wave V → A43.Circuit.Wave V :=
+fun {V} [DecidableEq V] gs ψ => List.foldl (fun φ g => g.act φ) ψ gs
+structure A43.Circuit.Layer (L : ℕ) : Type
+number of parameters: 1
+fields:
+  A43.Circuit.Layer.gates : List (A43.Circuit.Gate (A43.Site L))
+  A43.Circuit.Layer.adjacent : ∀ g ∈ self.gates, A43.gridDist g.u g.v = 1
+  A43.Circuit.Layer.matching : List.Pairwise (fun g h => ∀ (v : A43.Site L), g.touches v → h.touches v → False)
+      self.gates
+constructor:
+  A43.Circuit.Layer.mk {L : ℕ} (gates : List (A43.Circuit.Gate (A43.Site L)))
+    (adjacent : ∀ g ∈ gates, A43.gridDist g.u g.v = 1)
+    (matching : List.Pairwise (fun g h => ∀ (v : A43.Site L), g.touches v → h.touches v → False) gates) :
+    A43.Circuit.Layer L
+def A43.Circuit.evolve : {L : ℕ} →
+  List (A43.Circuit.Layer L) → A43.Circuit.Wave (A43.Site L) → A43.Circuit.Wave (A43.Site L) :=
+fun {L} ls φ => List.foldl (fun ψ l => A43.Circuit.run l.gates ψ) φ ls
+def A43.Circuit.pin : {V : Type} →
+  [DecidableEq V] → (P : Finset V) → (↥P → Bool) → A43.Circuit.Word V → A43.Circuit.Word V :=
+fun {V} [DecidableEq V] P i x v => if h : v ∈ P then i ⟨v, h⟩ else x v
+def A43.Circuit.branch : {V : Type} →
+  [DecidableEq V] → (P Q : Finset V) → A43.Circuit.Wave V → A43.Circuit.Word V → Matrix (↥P → Bool) (↥Q → Bool) ℂ :=
+fun {V} [DecidableEq V] P Q ψ x => Matrix.of fun i j => ψ (A43.Circuit.pin P i (A43.Circuit.pin Q j x))
+def A43.Circuit.touched : {V : Type} → Finset V → List (A43.Circuit.Gate V) → Finset V :=
+fun {V} Q gs => {v ∈ Q | ∃ g ∈ gs, g.touches v}
+def A43.Comb.L : ℕ → ℕ :=
+fun m => 2 * m ^ 2
+def A43.Comb.R : (m : ℕ) → Finset (A43.Site (A43.Comb.L m)) :=
+fun m => A43.square (A43.Comb.L m) 0 (2 * m)
+def A43.Comb.A : (m : ℕ) → Finset (A43.Site (A43.Comb.L m)) :=
+fun m => {p ∈ A43.Comb.R m | ↑p.2 = 0 ∨ ↑p.1 % 2 = 0}
+def A43.Comb.B : (m : ℕ) → Finset (A43.Site (A43.Comb.L m)) :=
+fun m => Finset.univ \ (A43.Comb.A m ∪ A43.Comb.C m)
+def A43.Comb.C : (m : ℕ) → Finset (A43.Comb.Point m) :=
+fun m => {p | m ^ 2 ≤ ↑p.2}
+def A43.Comb.face : {l : ℕ} → Finset (A43.Site l) → Finset (A43.Site l) → Finset (A43.Site l) :=
+fun {l} P Q => {p ∈ P | ∃ q ∈ Q, A43.gridDist p q = 1}
+def A43.Comb.Connected : {l : ℕ} → Finset (A43.Site l) → Prop :=
+fun {l} P => ∃ z ∈ P, ∀ p ∈ P, Relation.ReflTransGen (fun u v => u ∈ P ∧ v ∈ P ∧ A43.gridDist u v = 1) p z
+def A43.Comb.admissible : ℕ → Prop :=
+fun m =>
+  A43.Comb.Connected (A43.Comb.A m) ∧
+    A43.Comb.Connected (A43.Comb.B m) ∧
+      A43.Comb.Connected (A43.Comb.C m) ∧
+        Disjoint (A43.Comb.A m) (A43.Comb.B m) ∧
+          Disjoint (A43.Comb.B m) (A43.Comb.C m) ∧
+            Disjoint (A43.Comb.A m) (A43.Comb.C m) ∧
+              A43.Comb.A m ∪ A43.Comb.B m ∪ A43.Comb.C m = Finset.univ ∧
+                m ^ 2 + m ^ 2 = A43.Comb.L m ∧
+                  A43.square (A43.Comb.L m) (m ^ 2) (m ^ 2) ⊆ A43.Comb.C m ∧
+                    (A43.boundary (A43.Comb.A m)).card = A43.Comb.L m ∧
+                      (A43.boundary (A43.Comb.C m)).card = A43.Comb.L m ∧
+                        (A43.Comb.face (A43.Comb.C m) (A43.Comb.B m)).card = A43.Comb.L m ∧
+                          (A43.Comb.face (A43.Comb.B m) (A43.Comb.C m)).card = A43.Comb.L m
+def A43.Comb.scale : ℕ → ℕ :=
+fun m =>
+  let ds := Finset.image (fun p => A43.gridDist p.1 p.2) (A43.Comb.A m ×ˢ A43.Comb.C m);
+  (insert (m ^ 2) ds).min' ⋯
+def A43.Comb.M : {m : ℕ} →
+  A43.Comb.Gates m → A43.Circuit.Word (A43.Comb.Point m) → Matrix (↥(A43.Comb.A m) → Bool) (↥(A43.Comb.C m) → Bool) ℂ :=
+fun {m} ls x => A43.Circuit.branch (A43.Comb.A m) (A43.Comb.C m) (A43.Circuit.evolve ls A43.Circuit.vacuum) x
+def A43.Comb.errorBound : ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun K a r m => K * ↑(Fintype.card (A43.Comb.Point m)) ^ r * Real.exp (-a * ↑(A43.Comb.scale m))
+def A43.Comb.success : {Ω : Type} →
+  {m : ℕ} → ℕ → ℝ → (Ω → A43.Comb.Gates m) → (Ω → A43.Circuit.Word (A43.Comb.Point m)) → Set Ω :=
+fun {Ω} {m} d c ls x =>
+  {ω |
+    List.length (ls ω) ≤ d ∧
+      0 < A43.weight (A43.Comb.M (ls ω) (x ω)) ∧
+        c * ↑(A43.boundary (A43.Comb.A m)).card ≤ A43.minEntropy (A43.background (A43.Comb.M (ls ω) (x ω)))}
+def A43.Comb.relaxedClaim : Prop :=
+∃ d c a K r,
+  0 < c ∧
+    0 < a ∧
+      0 ≤ K ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          A43.Comb.admissible m →
+            ∃ Ω x μ ls x_1,
+              MeasureTheory.IsProbabilityMeasure μ ∧
+                1 - A43.Comb.errorBound K a r m ≤ μ.real (A43.Comb.success d c ls x_1)
+A43.trace_le_rank_mul_norm {I : Type} [Fintype I] [DecidableEq I] (T : Matrix I I ℂ) (h : T.IsHermitian) :
+  T.trace.re ≤ ↑T.rank * ‖T‖
+A43.entropy_le_of_rank {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] (M : Matrix I J ℂ) (hw : 0 < A43.weight M)
+  (q : ℕ) (hr : M.rank ≤ 2 ^ q) : A43.minEntropy (A43.background M) ≤ ↑q
+A43.Circuit.Split.cross {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
+  {g : A43.Circuit.Gate V} (h : A43.Circuit.Split R ψ q) (hu : g.u ∈ R) (hv : g.v ∉ R) :
+  A43.Circuit.Split R (g.act ψ) (q + 2)
+A43.Circuit.Split.inside {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
+  {g : A43.Circuit.Gate V} (h : A43.Circuit.Split R ψ q) (hu : g.u ∈ R) (hv : g.v ∈ R) : A43.Circuit.Split R (g.act ψ) q
+A43.Circuit.Layer.crossings_le {L : ℕ} (l : A43.Circuit.Layer L) (S : Finset (A43.Site L)) :
+  (List.filter (A43.Circuit.Gate.crosses S) l.gates).length ≤ (A43.boundary S).card
+A43.Circuit.Split.evolve {q L : ℕ} {S : Finset (A43.Site L)} {φ : A43.Circuit.Wave (A43.Site L)}
+  (h : A43.Circuit.Split S φ q) (ls : List (A43.Circuit.Layer L)) :
+  A43.Circuit.Split S (A43.Circuit.evolve ls φ) (q + 2 * ls.length * (A43.boundary S).card)
+A43.Circuit.Split.branch_rank {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
+  {P Q : Finset V} (h : A43.Circuit.Split R ψ q) (hp : P ⊆ R) (hq : Disjoint Q R) (x : A43.Circuit.Word V) :
+  (A43.Circuit.branch P Q ψ x).rank ≤ 2 ^ q
+A43.Circuit.entropy_cut {L : ℕ} {P Q S : Finset (A43.Site L)} (hp : P ⊆ S) (hq : Disjoint Q S)
+  (ls : List (A43.Circuit.Layer L)) (x : A43.Circuit.Word (A43.Site L))
+  (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) ≤
+    ↑(2 * ls.length * (A43.boundary S).card)
+A43.Circuit.entropy_other_boundary {L : ℕ} {P Q : Finset (A43.Site L)} (h : Disjoint P Q)
+  (ls : List (A43.Circuit.Layer L)) (x : A43.Circuit.Word (A43.Site L))
+  (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) ≤
+    ↑(2 * ls.length * (A43.boundary Q).card)
+A43.Circuit.entropy_touched {V : Type} [DecidableEq V] [Fintype V] {P Q : Finset V} (h : Disjoint P Q)
+  (prefixGates suffixGates : List (A43.Circuit.Gate V)) (hin : ∀ g ∈ suffixGates, g.u ∈ Q ∧ g.v ∈ Q)
+  (x : A43.Circuit.Word V)
+  (hw :
+    0 <
+      A43.weight
+        (A43.Circuit.branch P Q (A43.Circuit.run suffixGates (A43.Circuit.run prefixGates A43.Circuit.vacuum)) x)) :
+  A43.minEntropy
+      (A43.background
+        (A43.Circuit.branch P Q (A43.Circuit.run suffixGates (A43.Circuit.run prefixGates A43.Circuit.vacuum)) x)) ≤
+    ↑(A43.Circuit.touched Q prefixGates).card
+A43.Comb.boundary_A (m : ℕ) : (A43.boundary (A43.Comb.A m)).card = 2 * m ^ 2
+A43.Comb.boundary_R (m : ℕ) : (A43.boundary (A43.Comb.R m)).card ≤ 4 * m
+A43.Comb.interfaces {m : ℕ} (hm : 3 ≤ m) :
+  (A43.boundary (A43.Comb.A m)).card = A43.Comb.L m ∧
+    (A43.boundary (A43.Comb.C m)).card = A43.Comb.L m ∧
+      (A43.Comb.face (A43.Comb.C m) (A43.Comb.B m)).card = A43.Comb.L m ∧
+        (A43.Comb.face (A43.Comb.B m) (A43.Comb.C m)).card = A43.Comb.L m
+A43.Comb.admissible_of_three_le {m : ℕ} (hm : 3 ≤ m) : A43.Comb.admissible m
+A43.Comb.scale_eq {m : ℕ} (hm : 3 ≤ m) : A43.Comb.scale m = (m - 1) ^ 2
+A43.Comb.entropy_bound {m : ℕ} (hm : 3 ≤ m) (ls : A43.Comb.Gates m) (x : A43.Circuit.Word (A43.Comb.Point m))
+  (hw : 0 < A43.weight (A43.Comb.M ls x)) :
+  A43.minEntropy (A43.background (A43.Comb.M ls x)) ≤ 8 * ↑(List.length ls) * ↑m
+A43.Comb.error_tends_to_zero {K a : ℝ} (hK : 0 ≤ K) (ha : 0 < a) (r : ℕ) :
+  Filter.Tendsto (A43.Comb.errorBound K a r) Filter.atTop (nhds 0)
+A43.Comb.success_empty {d m : ℕ} {c : ℝ} (hc : 0 < c) (hm : 3 ≤ m) (ht : 4 * ↑d / c < ↑m) {Ω : Type}
+  (ls : Ω → A43.Comb.Gates m) (x : Ω → A43.Circuit.Word (A43.Comb.Point m)) : A43.Comb.success d c ls x = ∅
+A43.Comb.counterexample (d : ℕ) {c a K : ℝ} (hc : 0 < c) (ha : 0 < a) (hK : 0 ≤ K) (r : ℕ) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    A43.Comb.admissible m ∧
+      Fintype.card (A43.Comb.Point m) = 4 * m ^ 4 ∧
+        A43.Comb.scale m = (m - 1) ^ 2 ∧
+          (A43.boundary (A43.Comb.A m)).card = 2 * m ^ 2 ∧
+            (A43.Comb.face (A43.Comb.C m) (A43.Comb.B m)).card = (A43.boundary (A43.Comb.A m)).card ∧
+              (A43.Comb.face (A43.Comb.B m) (A43.Comb.C m)).card = (A43.boundary (A43.Comb.A m)).card ∧
+                ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ls : Ω → A43.Comb.Gates m)
+                  (x : Ω → A43.Circuit.Word (A43.Comb.Point m)) (E : Set Ω),
+                  μ.real (E ∩ A43.Comb.success d c ls x) = 0 ∧
+                    μ.real (E ∩ A43.Comb.success d c ls x) < 1 - A43.Comb.errorBound K a r m
+A43.Comb.refutation : ¬A43.Comb.relaxedClaim
+'A43.trace_le_rank_mul_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.entropy_le_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Layer.crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.branch_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_other_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.boundary_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.boundary_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.interfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.admissible_of_three_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.error_tends_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.success_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def A43.Tail.SmallStep : {I J : Type} →
+  [Fintype I] → [Fintype J] → [DecidableEq I] → [DecidableEq J] → ℝ → Matrix I J ℂ → Matrix I J ℂ → Prop :=
+fun {I J} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] δ T T' =>
+  ∃ e L R, ∑ i, ‖e i‖ ≤ δ ∧ (∀ (i : Fin 16), ‖L i‖ ≤ 1 ∧ ‖R i‖ ≤ 1) ∧ T' - T = ∑ i, e i • (L i * T * R i)
+inductive A43.Tail.History : {I J : Type} →
+  [Fintype I] → [Fintype J] → [DecidableEq I] → [DecidableEq J] → ℝ → ℕ → Matrix I J ℂ → Prop
+number of parameters: 7
+constructors:
+A43.Tail.History.start : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]
+  [inst_3 : DecidableEq J] {δ : ℝ} {T : Matrix I J ℂ}, A43.weight T = 1 → T.rank ≤ 1 → A43.Tail.History δ 0 T
+A43.Tail.History.left : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]
+  [inst_3 : DecidableEq J] {δ : ℝ} {g : ℕ} {T : Matrix I J ℂ} {U : Matrix I I ℂ},
+  A43.Tail.History δ g T → U.conjTranspose * U = 1 → A43.Tail.History δ g (U * T)
+A43.Tail.History.right : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]
+  [inst_3 : DecidableEq J] {δ : ℝ} {g : ℕ} {T : Matrix I J ℂ} {U : Matrix J J ℂ},
+  A43.Tail.History δ g T → U * U.conjTranspose = 1 → A43.Tail.History δ g (T * U)
+A43.Tail.History.step : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] [inst_2 : DecidableEq I]
+  [inst_3 : DecidableEq J] {δ : ℝ} {g : ℕ} {T T' : Matrix I J ℂ},
+  A43.Tail.History δ g T → A43.Tail.SmallStep δ T T' → A43.Tail.History δ (g + 1) T'
+def A43.Tail.radius : ℝ → ℕ → ℝ :=
+fun c d => 1 - 2 ^ (-c / (4 * ↑d))
+def A43.Tail.failure : {I J X : Type} →
+  [Fintype I] → [Fintype J] → [Fintype X] → [DecidableEq I] → (X → Matrix I J ℂ) → ℝ → ℝ :=
+fun {I J X} [Fintype I] [Fintype J] [Fintype X] [DecidableEq I] M t =>
+  ∑ x, if A43.minEntropy (A43.background (M x)) < t then A43.weight (M x) else 0
+def A43.Tail.floorBound : ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun p c d b => p ^ (d * b) * (1 / 2 * 2 ^ (-(c * ↑b) / 2))
+A43.Tail.psd_norm_le_trace {I : Type} [Fintype I] [DecidableEq I] {T : Matrix I I ℂ} (h : T.PosSemidef) :
+  ‖T‖ ≤ T.trace.re
+A43.Tail.failure_lower {I J X : Type} [Fintype I] [Fintype J] [Fintype X] [DecidableEq I] {K : Type} [Fintype K]
+  [DecidableEq K] (T : Matrix I K ℂ) (M : X → Matrix I J ℂ) (t : ℝ) (hn : ∑ x, A43.weight (M x) = 1)
+  (hblocks : T * T.conjTranspose = ∑ x, M x * (M x).conjTranspose) : ‖T‖ ^ 2 - 2 ^ (-t) ≤ A43.Tail.failure M t
+A43.Tail.column_blocks {I J X : Type} [Fintype J] [Fintype X] (T : Matrix I (X × J) ℂ) :
+  T * T.conjTranspose = ∑ x, T.submatrix id (Prod.mk x) * (T.submatrix id (Prod.mk x)).conjTranspose
+A43.Tail.SmallStep.norm_lower {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {δ : ℝ}
+  {T T' : Matrix I J ℂ} (h : A43.Tail.SmallStep δ T T') : (1 - δ) * ‖T‖ ≤ ‖T'‖
+A43.Tail.History.norm_lower {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {δ : ℝ} {g : ℕ}
+  {T : Matrix I J ℂ} (h : A43.Tail.History δ g T) (hd : δ ≤ 1) : (1 - δ) ^ g ≤ ‖T‖
+A43.Tail.radius_pos {c : ℝ} {d : ℕ} (hc : 0 < c) (hd : 0 < d) : 0 < A43.Tail.radius c d
+A43.Tail.History.square_lower {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {c : ℝ} {b d g : ℕ}
+  {T : Matrix I J ℂ} (h : A43.Tail.History (A43.Tail.radius c d) g T) (hc : 0 < c) (hd : 0 < d) (hg : g ≤ d * b) :
+  2 ^ (-(c * ↑b) / 2) ≤ ‖T‖ ^ 2
+A43.Tail.rare_failure {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] {c : ℝ} {b d g : ℕ}
+  {T : Matrix I J ℂ} (h : A43.Tail.History (A43.Tail.radius c d) g T) (hc : 0 < c) (hd : 0 < d) (hg : g ≤ d * b)
+  (hb : 2 ≤ c * ↑b) {X K : Type} [Fintype X] [Fintype K] (M : X → Matrix I K ℂ) (hn : ∑ x, A43.weight (M x) = 1)
+  (hblocks : T * T.conjTranspose = ∑ x, M x * (M x).conjTranspose) :
+  1 / 2 * 2 ^ (-(c * ↑b) / 2) ≤ A43.Tail.failure M (c * ↑b)
+A43.Tail.joint_lower {p c F : ℝ} {d b g : ℕ} (hp : 0 < p) (hp' : p ≤ 1) (hg : g ≤ d * b)
+  (h : 1 / 2 * 2 ^ (-(c * ↑b) / 2) ≤ F) : A43.Tail.floorBound p c d b ≤ p ^ g * F
+A43.Tail.beats_error {p c K a : ℝ} (hp : 0 < p) (hK : 0 ≤ K) (ha : 0 < a) (d r : ℕ) :
+  ∀ᶠ (m : ℕ) in Filter.atTop, K * (4 * ↑m ^ 4) ^ r * Real.exp (-a * ↑m ^ 2) < A43.Tail.floorBound p c d (2 * m - 1)
+'A43.Tail.psd_norm_le_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.failure_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.column_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.SmallStep.norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.History.norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.radius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.History.square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.rare_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.joint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Tail.beats_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure A43.Four.Frame (I G : Type) [Fintype I] [Fintype G] [DecidableEq I] : Type
+number of parameters: 5
+fields:
+  A43.Four.Frame.P : G → Matrix I I ℂ
+  A43.Four.Frame.adj : ∀ (g : G), (self.P g).conjTranspose = self.P g
+  A43.Four.Frame.shift : ∀ (g : G), ∃ e, ∀ (h : G), ∃ z, z ^ 4 = 1 ∧ self.P g * self.P h = z • self.P (e h)
+  A43.Four.Frame.complete : ∀ (i j k l : I),
+      ∑ g, self.P g i j * self.P g k l = if i = l ∧ j = k then ↑(Fintype.card I) else 0
+constructor:
+  A43.Four.Frame.mk {I G : Type} [Fintype I] [Fintype G] [DecidableEq I] (P : G → Matrix I I ℂ)
+    (adj : ∀ (g : G), (P g).conjTranspose = P g)
+    (shift : ∀ (g : G), ∃ e, ∀ (h : G), ∃ z, z ^ 4 = 1 ∧ P g * P h = z • P (e h))
+    (complete : ∀ (i j k l : I), ∑ g, P g i j * P g k l = if i = l ∧ j = k then ↑(Fintype.card I) else 0) :
+    A43.Four.Frame I G
+def A43.Four.pauli : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ :=
+![!![1, 0; 0, 1], !![0, 1; 1, 0], !![0, -Complex.I; Complex.I, 0], !![1, 0; 0, -1]]
+def A43.Four.fourth : {I : Type} → Matrix I I ℂ → Matrix (A43.Four.Quad I) (A43.Four.Quad I) ℂ :=
+fun {I} M =>
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M M)
+    (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) M M)
+def A43.Four.Frame.test : {I G : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype G] →
+      [inst_2 : DecidableEq I] → A43.Four.Frame I G → Matrix (A43.Four.Quad I) (A43.Four.Quad I) ℂ :=
+fun {I G} [Fintype I] [Fintype G] [DecidableEq I] P => ∑ g, A43.Four.fourth (P.P g)
+def A43.Four.Frame.Discrete : {I G : Type} →
+  [inst : Fintype I] → [inst_1 : Fintype G] → [inst_2 : DecidableEq I] → A43.Four.Frame I G → Matrix I I ℂ → Prop :=
+fun {I G} [Fintype I] [Fintype G] [DecidableEq I] P M => ∀ (g : G), (P.P g * M).trace ∈ {0, 1, -1}
+def A43.Four.left : {I J : Type} → [Fintype J] → Matrix (I × J) (I × J) ℂ → Matrix I I ℂ :=
+fun {I J} [Fintype J] M => Matrix.of fun i j => ∑ a, M (i, a) (j, a)
+def A43.Four.right : {I J : Type} → [Fintype I] → Matrix (I × J) (I × J) ℂ → Matrix J J ℂ :=
+fun {I J} [Fintype I] M => Matrix.of fun a b => ∑ i, M (i, a) (i, b)
+def A43.Four.purity : {I : Type} → [Fintype I] → Matrix I I ℂ → ℂ :=
+fun {I} [Fintype I] M => (M * M).trace
+def A43.Four.Second : {I X : Type} → [Fintype X] → ℕ → Matrix I I ℂ → (X → ℝ) → (X → Matrix I I ℂ) → Prop :=
+fun {I X} [Fintype X] D ρ p σ =>
+  ∀ (i j k l : I), ∑ x, ↑(p x) * (σ x i j * σ x k l) = ↑D / (↑D + 1) * (ρ i j * ρ k l + ρ i l * ρ k j)
+def A43.Four.score : {I J G X : Type} →
+  [inst : Fintype I] →
+    [Fintype J] →
+      [inst_2 : Fintype G] →
+        [Fintype X] → [inst_4 : DecidableEq I] → A43.Four.Frame I G → (X → ℝ) → (X → Matrix (I × J) (I × J) ℂ) → ℂ :=
+fun {I J G X} [Fintype I] [Fintype J] [Fintype G] [Fintype X] [DecidableEq I] P p σ =>
+  (↑(Fintype.card I))⁻¹ * ∑ x, ↑(p x) * (P.test * A43.Four.fourth (A43.Four.left (σ x))).trace
+def A43.Four.coeff : {I G X : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype G] → [inst_2 : DecidableEq I] → A43.Four.Frame I G → (X → Matrix I I ℂ) → G → X → ℂ :=
+fun {I G X} [Fintype I] [Fintype G] [DecidableEq I] P σ g x => (P.P g * σ x).trace
+def A43.Four.cov : {I G X : Type} →
+  [inst : Fintype I] →
+    [inst_1 : Fintype G] →
+      [Fintype X] → [inst_3 : DecidableEq I] → A43.Four.Frame I G → (X → ℝ) → (X → Matrix I I ℂ) → G → G → ℂ :=
+fun {I G X} [Fintype I] [Fintype G] [Fintype X] [DecidableEq I] P p σ g h =>
+  ∑ x, ↑(p x) * (A43.Four.coeff P σ g x * A43.Four.coeff P σ h x)
+structure A43.Four.Symmetry {I G X : Type} [Fintype I] [Fintype G] [Fintype X] [DecidableEq I] (P : A43.Four.Frame I G)
+  (e : G) (p : X → ℝ) (σ : X → Matrix I I ℂ) : Prop
+number of parameters: 11
+fields:
+  A43.Four.Symmetry.count : Fintype.card G = Fintype.card I ^ 2
+  A43.Four.Symmetry.identity : P.P e = 1
+  A43.Four.Symmetry.norm : ∑ x, p x = 1
+  A43.Four.Symmetry.unit : ∀ (x : X), (σ x).trace = 1
+  A43.Four.Symmetry.pure : ∀ (x : X), A43.Four.purity (σ x) = 1
+  A43.Four.Symmetry.flip : ∀ (g h : G),
+      g ≠ h →
+        ∃ f,
+          (∀ (x : X), p (f x) = p x) ∧
+            ∀ (x : X),
+              A43.Four.coeff P σ g (f x) * A43.Four.coeff P σ h (f x) =
+                -(A43.Four.coeff P σ g x * A43.Four.coeff P σ h x)
+  A43.Four.Symmetry.trans : ∀ (g h : G),
+      g ≠ e →
+        h ≠ e → ∃ f, (∀ (x : X), p (f x) = p x) ∧ ∀ (x : X), A43.Four.coeff P σ g (f x) ^ 2 = A43.Four.coeff P σ h x ^ 2
+constructor:
+  A43.Four.Symmetry.mk {I G X : Type} [Fintype I] [Fintype G] [Fintype X] [DecidableEq I] {P : A43.Four.Frame I G}
+    {e : G} {p : X → ℝ} {σ : X → Matrix I I ℂ} (count : Fintype.card G = Fintype.card I ^ 2) (identity : P.P e = 1)
+    (norm : ∑ x, p x = 1) (unit : ∀ (x : X), (σ x).trace = 1) (pure : ∀ (x : X), A43.Four.purity (σ x) = 1)
+    (flip :
+      ∀ (g h : G),
+        g ≠ h →
+          ∃ f,
+            (∀ (x : X), p (f x) = p x) ∧
+              ∀ (x : X),
+                A43.Four.coeff P σ g (f x) * A43.Four.coeff P σ h (f x) =
+                  -(A43.Four.coeff P σ g x * A43.Four.coeff P σ h x))
+    (trans :
+      ∀ (g h : G),
+        g ≠ e →
+          h ≠ e →
+            ∃ f, (∀ (x : X), p (f x) = p x) ∧ ∀ (x : X), A43.Four.coeff P σ g (f x) ^ 2 = A43.Four.coeff P σ h x ^ 2) :
+    A43.Four.Symmetry P e p σ
+def A43.Four.ratio : ℕ → ℕ → ℝ :=
+fun r s => (↑r + ↑s) / (↑r * ↑s + 1)
+def A43.Four.initial : (L : ℕ) → ℕ → ℕ → Finset (A43.Site L) :=
+fun L x y => {p | ↑p.1 < x ∨ ↑p.1 = x ∧ ↑p.2 < y}
+A43.Four.Frame.square {I G : Type} [Fintype I] [Fintype G] [DecidableEq I] (P : A43.Four.Frame I G) :
+  P.test.conjTranspose * P.test = Fintype.card G • P.test
+A43.Four.Frame.positive {I G : Type} [Fintype I] [Fintype G] [DecidableEq I] [Nonempty G] (P : A43.Four.Frame I G) :
+  P.test.PosSemidef
+A43.Four.Frame.readout {I G : Type} [Fintype I] [Fintype G] [DecidableEq I] (P : A43.Four.Frame I G) (M : Matrix I I ℂ)
+  (h : P.Discrete M) : (P.test * A43.Four.fourth M).trace = ↑(Fintype.card I) * (M * M).trace
+A43.Four.score_eq {I J G X : Type} [Fintype I] [Fintype J] [Fintype G] [Fintype X] [DecidableEq I] [Nonempty I]
+  (P : A43.Four.Frame I G) (p : X → ℝ) (σ : X → Matrix (I × J) (I × J) ℂ)
+  (hs : ∀ (x : X), P.Discrete (A43.Four.left (σ x))) :
+  A43.Four.score P p σ = ∑ x, ↑(p x) * A43.Four.purity (A43.Four.left (σ x))
+A43.Four.Second.mean_purity {I J X : Type} [Fintype I] [Fintype J] [Fintype X] {D : ℕ} {ρ : Matrix (I × J) (I × J) ℂ}
+  {p : X → ℝ} {σ : X → Matrix (I × J) (I × J) ℂ} (h : A43.Four.Second D ρ p σ) :
+  ∑ x, ↑(p x) * A43.Four.purity (A43.Four.left (σ x)) =
+    ↑D / (↑D + 1) * (A43.Four.purity (A43.Four.left ρ) + A43.Four.purity (A43.Four.right ρ))
+A43.Four.benchmark {I J G X : Type} [Fintype I] [Fintype J] [Fintype G] [Fintype X] [DecidableEq I] [Nonempty I]
+  (P : A43.Four.Frame I G) {D : ℕ} {ρ : Matrix (I × J) (I × J) ℂ} {p : X → ℝ} {σ : X → Matrix (I × J) (I × J) ℂ}
+  (hs : ∀ (x : X), P.Discrete (A43.Four.left (σ x))) (h : A43.Four.Second D ρ p σ) :
+  A43.Four.score P p σ = ↑D / (↑D + 1) * (A43.Four.purity (A43.Four.left ρ) + A43.Four.purity (A43.Four.right ρ))
+A43.Four.purity_tensor {I J : Type} [Fintype I] [Fintype J] (A : Matrix I I ℂ) (B : Matrix J J ℂ) :
+  A43.Four.purity (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B) = A43.Four.purity A * A43.Four.purity B
+A43.Four.purity_encode {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] (M : Matrix I I ℂ) (V : Matrix J I ℂ)
+  (hV : V.conjTranspose * V = 1) : A43.Four.purity (V * M * V.conjTranspose) = A43.Four.purity M
+A43.Four.Second.encode {I J X : Type} [Fintype I] [Fintype X] {D : ℕ} {ρ : Matrix I I ℂ} {p : X → ℝ}
+  {σ : X → Matrix I I ℂ} (h : A43.Four.Second D ρ p σ) (V : Matrix J I ℂ) :
+  A43.Four.Second D (V * ρ * V.conjTranspose) p fun x => V * σ x * V.conjTranspose
+A43.Four.constant_score {I J X : Type} [Fintype I] [Fintype J] [Fintype X] {G : Type} [Fintype G] [Nonempty I]
+  [DecidableEq I] (P : A43.Four.Frame I G) (p : X → ℝ) (σ : X → Matrix (I × J) (I × J) ℂ) {t : ℂ} (hp : ∑ x, p x = 1)
+  (hs : ∀ (x : X), P.Discrete (A43.Four.left (σ x))) (ht : ∀ (x : X), A43.Four.purity (A43.Four.left (σ x)) = t) :
+  A43.Four.score P p σ = t
+A43.Four.Symmetry.off {I G X : Type} [Fintype I] [Fintype G] [Fintype X] [DecidableEq I] {P : A43.Four.Frame I G}
+  {e : G} {p : X → ℝ} {σ : X → Matrix I I ℂ} (h : A43.Four.Symmetry P e p σ) {u v : G} (hne : u ≠ v) :
+  A43.Four.cov P p σ u v = 0
+A43.Four.Symmetry.diag {I G X : Type} [Fintype I] [Fintype G] [Fintype X] [DecidableEq I] {P : A43.Four.Frame I G}
+  {e : G} {p : X → ℝ} {σ : X → Matrix I I ℂ} (h : A43.Four.Symmetry P e p σ) {g : G} (hg : g ≠ e) :
+  A43.Four.cov P p σ g g = 1 / (↑(Fintype.card I) + 1)
+A43.Four.Symmetry.logical {I G X : Type} [Fintype I] [Fintype G] [Fintype X] [DecidableEq I] {P : A43.Four.Frame I G}
+  {e : G} {p : X → ℝ} {σ : X → Matrix I I ℂ} [Nonempty I] (h : A43.Four.Symmetry P e p σ) :
+  A43.Four.Second (Fintype.card I) ((↑(Fintype.card I))⁻¹ • 1) p σ
+A43.Four.strip_benchmark {I J G X : Type} [Fintype I] [Fintype J] [Fintype G] [Fintype X] [Nonempty I] [DecidableEq I]
+  (P : A43.Four.Frame I G) {ρ : Matrix (I × J) (I × J) ℂ} {p : X → ℝ} {σ : X → Matrix (I × J) (I × J) ℂ} {r s : ℕ}
+  {t : ℝ} (hr : 0 < r) (hs : 0 < s) (hdis : ∀ (x : X), P.Discrete (A43.Four.left (σ x)))
+  (h : A43.Four.Second (r * s) ρ p σ) (hL : A43.Four.purity (A43.Four.left ρ) = ↑t / ↑r)
+  (hR : A43.Four.purity (A43.Four.right ρ) = ↑t / ↑s) : A43.Four.score P p σ = ↑(t * A43.Four.ratio r s)
+A43.Four.ratio_le {r s : ℕ} (hr : 2 ≤ r) (hs : 2 ≤ s) : A43.Four.ratio r s ≤ 4 / 5
+A43.Four.one_active {r s : ℕ} {t ε : ℝ} (hr : 0 < r) (hs : 0 < s) (ht : 0 < t) (hε : ε < 1 / 4) (hent : 1 < r * s)
+  (hmom : t ≤ (1 + ε) * (t * A43.Four.ratio r s)) : r = 1 ∧ 1 < s ∨ 1 < r ∧ s = 1
+A43.Four.joint_condition {I J G U H X Y : Type} [Fintype I] [Fintype J] [Fintype G] [Fintype U] [Fintype H] [Fintype X]
+  [Fintype Y] [DecidableEq I] [DecidableEq U] [Nonempty I] [Nonempty U] (P : A43.Four.Frame I G)
+  {Q : A43.Four.Frame U H} {e : H} (V : Matrix (I × J) U ℂ) {p : X → ℝ} {σ : X → Matrix (I × J) (I × J) ℂ} {w : Y → ℝ}
+  {τ : Y → Matrix U U ℂ} {r s : ℕ} {t ε : ℝ} (hr : 0 < r) (hs : 0 < s) (ht : 0 < t) (hε : ε < 1 / 4)
+  (hD : Fintype.card U = r * s) (hp : ∑ x, p x = 1) (hpau : ∀ (x : X), P.Discrete (A43.Four.left (σ x)))
+  (hact : ∀ (x : X), A43.Four.purity (A43.Four.left (σ x)) = ↑t) (hlogic : A43.Four.Symmetry Q e w τ)
+  (hdis : ∀ (y : Y), P.Discrete (A43.Four.left (V * τ y * V.conjTranspose)))
+  (hL : A43.Four.purity (A43.Four.left (V * (↑(Fintype.card U))⁻¹ • 1 * V.conjTranspose)) = ↑t / ↑r)
+  (hR : A43.Four.purity (A43.Four.right (V * (↑(Fintype.card U))⁻¹ • 1 * V.conjTranspose)) = ↑t / ↑s) (hent : 1 < r * s)
+  (hmom : (A43.Four.score P p σ).re ≤ (1 + ε) * (A43.Four.score P w fun y => V * τ y * V.conjTranspose).re) :
+  r = 1 ∧ 1 < s ∨ 1 < r ∧ s = 1
+A43.Four.half {X : Type} [Fintype X] (p : X → ℝ) (r : X → ℕ) (hp : ∀ (x : X), 0 ≤ p x) (hn : ∑ x, p x = 1)
+  (hr : ∀ (x : X), 0 < r x) (success : X → X → Prop) [DecidableRel success] {ε : ℝ} (hε : ε < 1 / 4)
+  (h : ∀ (x y : X), success x y → 1 < r x * r y ∧ ∃ t, 0 < t ∧ t ≤ (1 + ε) * (t * A43.Four.ratio (r x) (r y))) :
+  (∑ x, ∑ y, if success x y then p x * p y else 0) ≤ 1 / 2
+A43.Four.boundary_initial (L x y : ℕ) : (A43.boundary (A43.Four.initial L x y)).card ≤ L
+A43.Four.rank_initial {L : ℕ} (A : Finset (A43.Site L)) (x y : ℕ) (ls : List (A43.Circuit.Layer L))
+  (b : A43.Circuit.Word (A43.Site L)) :
+  (A43.Circuit.branch (A ∩ A43.Four.initial L x y) (A \ A43.Four.initial L x y)
+        (A43.Circuit.evolve ls A43.Circuit.vacuum) b).rank ≤
+    2 ^ (2 * ls.length * L)
+A43.Four.balance {N s t : ℕ} (e f : ℕ → ℕ) (h0 : e 0 = 0) (hN : e N = s) (hs : 2 * t ≤ s)
+  (step : ∀ i < N, e (i + 1) ≤ e i + 1) (sub : ∀ i ≤ N, s ≤ e i + f i) : ∃ i ≤ N, t ≤ e i ∧ t ≤ f i
+A43.Four.score_gap {q a b : ℕ} (ha : q + 3 ≤ a) (hb : q + 3 ≤ b) : 2 * ((2 ^ a)⁻¹ + (2 ^ b)⁻¹) < (2 ^ q)⁻¹
+A43.Four.sweep {N s q : ℕ} (e f : ℕ → ℕ) (h0 : e 0 = 0) (hN : e N = s) (step : ∀ i < N, e (i + 1) ≤ e i + 1)
+  (sub : ∀ i ≤ N, s ≤ e i + f i) (pass : ∀ i ≤ N, (2 ^ q)⁻¹ ≤ 2 * ((2 ^ e i)⁻¹ + (2 ^ f i)⁻¹)) : s ≤ 2 * q + 5
+A43.Four.fixed_test {X : Type} [Fintype X] (N : ℕ) (p : X → ℝ) (hp : ∀ (x : X), 0 ≤ p x) (hn : ∑ x, p x = 1)
+  (bad : X → ℕ → Prop) [(x : X) → (i : ℕ) → Decidable (bad x i)] (h : ∀ (x : X), ∃ i ≤ N, bad x i) :
+  ∃ i ≤ N, 1 / (↑N + 1) ≤ ∑ x, if bad x i then p x else 0
+'A43.Four.Frame.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Frame.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Frame.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Second.mean_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.purity_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.purity_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Second.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.constant_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Symmetry.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Symmetry.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.Symmetry.logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.strip_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.one_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.joint_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.boundary_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.rank_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.score_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Four.fixed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying A43
+replaying A43.Encoding
+replaying A43.Comb
+replaying A43.Benchmark
+replaying A43.Sweep
+replaying A43.State
+replaying A43.Circuit
+replaying A43.FourCopy
+replaying A43.SmallGates
+replaying A43.Cut
+replaying A43.Symmetry
+replaying A43.Paths
+replaying A43.Rank
+replaying A43.Strips
+replaying A43.Basic
+replaying A43.Interface
+replaying A43.Grid
+replaying A43.Rate
+replaying A43.BranchMass
+replaying A43.Touched
+All 65 dependency checks and the A43 kernel replay passed.
