@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.04in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{shade}{HTML}{B4E2D9}
+\definecolor{sand}{HTML}{F3C694}
+\definecolor{grid}{HTML}{CFDCDD}
+\definecolor{separator}{HTML}{B9AAE7}
+\definecolor{violet}{HTML}{543788}
+\definecolor{rust}{HTML}{9E4615}
+\definecolor{slate}{HTML}{435E6A}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Other geometries for the Scrooge entropy bound},pdfauthor={Brett Kuprel}}
+\pagestyle{empty}
+\linespread{1.03}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\paper}{\href{https://arxiv.org/pdf/2608.12255v1\#page=3}{Liu~et~al.}}
+\newcommand{\issue}{\href{https://github.com/jpbruneton/open_quantum_problems/issues/143\#issuecomment-7814374685}{review of \#143}}
+\newcommand{\catentry}{\href{https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/app/data/cat-complexity.js\#L1908-L1923}{17 December revision of A43}}
+\newcommand{\hepaper}{\href{https://doi.org/10.5281/zenodo.24670318}{Z.~He (30 Nov.)}}
+\newcommand{\gupaper}{\href{https://github.com/gjf-web/Jinfu-Gu-Research/blob/4faef72da7feb5167274e3002b133522ada26367/papers/shallow-scrooge.pdf}{J.~Gu (13 Dec.)}}
+\newcommand{\saturnpaper}{\href{https://github.com/Saturnboots/quantum-research-notes/blob/997ebfcce19100811340aa766d454a33a803221c/A43-scrooge-hypothesis/paper.pdf}{Saturnboots (17 Dec.)}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ent}{S_\infty(\rho_A)}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tcode}[1]{{\small\texttt{#1}}}
+\newcommand{\subcaption}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\tile}[3]{\color{#1}\rule{#2\unitlength}{#3\unitlength}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\titleline{Other geometries for the entropy bound}
+{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Supplementary arguments\quad $\cdot$\quad 18 December 2026\par}
+
+These examples accompany \emph{A moving cut for the Scrooge entropy bound}. The main proof is independent of them. We spell out which parts of these arguments are outside the Lean formalization.
+
+Start at $|0^n\rangle$ and apply $d$ matchings of nearest-neighbor gates. Fix a circuit and a positive-probability outcome $x$ on $B$. Write the conditional amplitudes as $M_x(i,j)=\langle i,x,j|U|0^n\rangle$, with rows indexed by bits on $A$ and columns by bits on $C$. By [1, Eq.~(2)],
+\[
+ p_x=\tr(M_x M_x^\dagger),\qquad
+ \rho_A=M_x M_x^\dagger/p_x,\qquad
+ \ent=-\log_2\|\rho_A\|_{\op}\le\log_2\operatorname{rank} M_x .
+\]
+Indeed the nonzero eigenvalues of $\rho_A$ sum to one, so the largest is at least the reciprocal of the rank. This uses only the background state. The convention for drawing fresh gates on $C$ in [1, Eq.~(1)] does not change it.
+
+\heading{1\quad A fixed cut}
+We use the standard tensor network rank bound (\href{https://arxiv.org/pdf/1508.04644v3\#page=10}{Cui et al., Cor.~3.7}). Let $A\subseteq R$ and $R\cap C=\varnothing$. Across $R\mid R^c$ the input is a product. A gate on one side takes a product term to another product term. A crossing gate has an expansion $\sum_{i,j=0}^1 |i\rangle\langle j|\otimes W_{ij}$, so it takes each term to at most four. The crossing gates of one layer use distinct sites of $\partial R$. Thus the output is a sum of at most $4^{d|\partial R|}$ products.
+
+Fixing $x$ projects $B\cap R$ and $B\setminus R$ separately. Each product therefore contributes a matrix of rank at most one to $M_x$. This proves the uniform bound
+\[
+ \boxed{\displaystyle \ent\le 2d\!\!\min_{A\subseteq R\subseteq C^c}|\partial R|.}
+\]
+Exchanging the two sides also gives $\ent\le2d|\partial C|$. The \issue{} noted a refinement. Factor $U=U_C U_{AB}$ as in [1, pp.~2--3] and let $X\subseteq C$ be the sites touched by $U_{AB}$. Before $U_C$, the qubits of $C\setminus X$ are fixed at zero. Only $2^{|X|}$ columns can be nonzero, and $U_C$ preserves rank. Hence $\ent\le |X|$. For example, on a grid of side $3m^2$, take $A=[m^2,2m^2)^2$ and $C=[0,m)^2$. Here $|C|=m^2$ is comparable to $|\partial A|=4m^2-4$, yet $|\partial C|=2m-1$.
+
+\heading{2\quad A version with wide teeth}
+\begin{minipage}[c]{.315\linewidth}
+\centering
+\setlength{\unitlength}{5.5pt}
+\begin{picture}(24,24)%
+\put(0,0){\tile{accent}{24}{4}}%
+\multiput(0,4)(4,0){6}{\tile{accent}{2}{4}}%
+\put(0,20){\tile{sand}{24}{4}}%
+\multiput(0,16)(4,0){6}{\tile{sand}{2}{4}}%
+{\color{grid}\linethickness{.18pt}%
+\multiput(0,0)(1,0){25}{\line(0,1){24}}%
+\multiput(0,0)(0,1){25}{\line(1,0){24}}}%
+{\color{ink}\linethickness{.5pt}\put(0,0){\framebox(24,24){}}}%
+{\color{rust}\linethickness{1.1pt}\put(0,12){\line(1,0){24}}}%
+\put(12,22){\makebox(0,0){\bfseries\boldmath $C$}}%
+\put(12,14){\makebox(0,0){\bfseries\boldmath $B$}}%
+\put(12,2){\makebox(0,0){\color{white}\bfseries\boldmath $A$}}%
+\end{picture}\par
+\subcaption{The middle cut for $m=2$}
+\end{minipage}\hfill
+\begin{minipage}[c]{.65\linewidth}
+Use a grid of side $6m^2$. Put the lowest $m^2$ rows in $A$. In the next $m^2$ rows, alternate $m$ columns of $A$ with $m$ columns of $B$, starting on the left with $A$. Reflect $A$ vertically to make $C$ and fill the rest with $B$.
+
+The right edges of the $3m$ teeth give $|\partial A|\ge3m^3$. Reflection gives $|\partial C|=|\partial A|$. Every site outside $C$ adjacent to $C$ lies in $B$, so even counting on the $B$ side gives at least $|\partial A|/4$ sites. The middle cut has $6m^2$ sites. The fixed-cut estimate gives $\ent/|\partial A|\le4d/m$, with $\ell\ge m^2$.
+\end{minipage}
+
+$A$ and $C$ each fill one quarter of the grid, and $B$ fills one half. Both the teeth and the gaps have width $m$, so the effect persists when these widths greatly exceed the circuit depth.
+
+\newpage
+\titleline{A separate obstruction for square regions}
+\begingroup
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\lead{3\quad Earlier results.} \hepaper{}, \gupaper{} and \saturnpaper{} show that gates near the identity can violate the failure rate for squares. Gu also bounds the rank at both endpoint cuts. Here we give another proof for squares using the operator norm.
+
+For $m\ge 2$, use integer sites in $[0,2m^2)^2$, $A=[0,m)^2$ and $C=[m^2,2m^2)^2$, with $B$ the rest. Now $b=|\partial A|=2m-1$, $|\partial C|=2m^2-1$, $\ell=m^2$ and $n=4m^4$. The interface satisfies the one-sided $\Omega(b)$ condition.
+
+Here no smaller cut is available. For $0\le i<m$ go from $(i,m-1)$ up to row $m^2+m-1-i$, then right to column $m^2$. For $0\le i<m-1$ use the transposed paths. The paths in each family are nested and disjoint. One family stays on or above the diagonal and the other lies strictly below it. Every separating boundary must meet $b$ vertex-disjoint paths.
+
+\lead{Gates near the identity.} Fix $d\ge1$ and $c>0$. Put $\delta=1-2^{-c/(4d)}$. There are $g\le db$ gates across $A\mid BC$. Require each of them to satisfy
+\[
+   \sum_{i,j=1}^4 |(W-I)_{ij}| < \delta .
+\]
+By independence this event has probability $p^g\ge p^{db}$ for a constant $p=p(c,d)>0$. An open neighborhood of the identity has positive Haar measure, since finitely many translates cover the compact group. For uniform projective Clifford gates one may simply require the identity class and choose its identity representative.
+
+\lead{The coefficient matrix.} Let $T$ be the amplitude matrix at any step across $A\mid BC$. Its operator norm starts at one and is unchanged by gates within either side. Order the $A$ bit first. A crossing gate changes $T$ by $\sum_{i,j}(W-I)_{ij} L_{ij}T R_{ij}$. For $i=(i_1,i_2)$ and $j=(j_1,j_2)$ these factors are the matrix units $|i_1\rangle\langle j_1|$ and $|j_2\rangle\langle i_2|$, tensored with identities. Both have norm one. The change has norm at most $\delta\|T\|_{\op}$, so at the output
+\[
+    \|T\|_{\op}^2\ge(1-\delta)^{2g}\ge2^{-cb/2}.
+\]
+\lead{Averaging the outcomes.} Split the columns into blocks $M_x$ by the measured bits on $B$. For this circuit let $F=\Pr_{x\mid U}\{\ent<cb\}$. Since $\|M_x M_x^\dagger\|_{\op}=p_x\|\rho_A(x)\|_{\op}$ for $p_x>0$, with zero blocks contributing nothing,
+\[
+  2^{-cb/2}\le\bigg\|\sum_x M_x M_x^\dagger\bigg\|_{\op}
+     \le\sum_{x:p_x>0}p_x\|\rho_A(x)\|_{\op}\le F+2^{-cb}.
+\]
+For $cb\ge2$, the joint failure probability is at least $\tfrac12 p^{db}2^{-cb/2}=e^{-O_{c,d}(m)}$. This eventually exceeds every $K(4m^4)^r e^{-am^2}$ with $a>0$. Thus even when the smallest separating boundary has size $b$, the error exponent cannot grow arbitrarily faster than $b+\log n$.
+
+\lead{Scope.} Clause (i) alone and the sampling geometries remain open. Lean checks the cut bound and the matrix and rate estimates here. The square geometry, gate laws and wide teeth are arguments on paper. OpenAI Codex developed the proofs.
+
+{\small [1] Y.~Liu, M.~McGinley, T.~Schuster and D.~Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026). \par}
+\endgroup
+\end{document}

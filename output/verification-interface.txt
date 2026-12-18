@@ -1,40 +1,46 @@
-A43 follow-up · Local verification on 17 December 2026
-Original submission 0c25a630e38fb32d46dc8e58fe02d611e435ae3d
-Clean build of all project modules, with cached Mathlib dependencies.
+A43 moving-cut counterexample · 18 December 2026 UTC
+Clean build of all 26 project modules with cached Mathlib dependencies.
 The following optional examples are independent of the Lean proof.
 
 $ uv run check_examples.py
+8 measured separators, 31 matching sequences and a saturating Bell pair passed.
 22 grids, 9 path families, a SWAP, mixed branches and 40 matrix trials passed.
 
 $ uv run check_clifford.py
 All 60 two-qubit stabilizer states, 7 connected grids, 24 statevector checks
 and 64 band circuits with 3 independent C suffixes each passed.
 
-$ LEAN_NUM_THREADS=3 ./verify.sh
-Lean (version 4.33.0, arm64-apple-darwin24.6.0, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-✔ [2689/2709] Built A43.Basic (4.2s)
-✔ [2690/2709] Built A43.State (6.8s)
-✔ [2691/2709] Built A43.Grid (7.4s)
-✔ [2692/2709] Built A43.Rank (4.2s)
-✔ [2693/2709] Built A43.FourCopy (11s)
-✔ [2694/2709] Built A43.Comb (6.3s)
-ℹ [2695/2709] Built A43 (3.5s)
-info: A43.lean:109:0: 'A43.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: A43.lean:110:0: 'A43.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [2697/2709] Built A43.Circuit (3.9s)
-✔ [2698/2709] Built A43.BranchMass (3.9s)
-✔ [2699/2709] Built A43.Benchmark (3.4s)
-✔ [2700/2709] Built A43.Paths (4.3s)
-✔ [2701/2709] Built A43.Cut (3.5s)
-✔ [2702/2709] Built A43.SmallGates (4.4s)
-✔ [2703/2709] Built A43.Encoding (4.2s)
-✔ [2704/2709] Built A43.Sweep (4.3s)
-✔ [2705/2709] Built A43.Touched (4.4s)
-✔ [2706/2709] Built A43.Interface (5.6s)
-✔ [2707/2709] Built A43.Rate (6.1s)
-✔ [2708/2709] Built A43.Symmetry (8.1s)
-✔ [2709/2709] Built A43.Strips (4.0s)
-Build completed successfully (2709 jobs).
+$ ./verify.sh
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [2798/2824] Built A43.Basic (7.0s)
+✔ [2799/2824] Built A43.Grid (7.9s)
+✔ [2800/2824] Built A43.State (6.8s)
+✔ [2801/2824] Built A43.FourCopy (15s)
+✔ [2802/2824] Built A43.Rank (6.3s)
+✔ [2803/2824] Built A43.Comb (8.4s)
+✔ [2804/2824] Built A43.Benchmark (5.4s)
+✔ [2805/2824] Built A43.Circuit (5.4s)
+✔ [2806/2824] Built A43.BranchMass (4.3s)
+✔ [2807/2824] Built A43.Paths (7.0s)
+✔ [2808/2824] Built A43.Encoding (4.7s)
+✔ [2809/2824] Built A43.Cut (3.0s)
+✔ [2810/2824] Built A43.SmallGates (3.7s)
+✔ [2811/2824] Built A43.Born (5.1s)
+✔ [2812/2824] Built A43.Symmetry (8.8s)
+✔ [2813/2824] Built A43.Sweep (3.7s)
+✔ [2814/2824] Built A43.Touched (2.7s)
+✔ [2815/2824] Built A43.MovingCut (3.4s)
+✔ [2816/2824] Built A43.Rate (4.2s)
+✔ [2817/2824] Built A43.CircuitMass (2.7s)
+✔ [2818/2824] Built A43.Strips (2.0s)
+✔ [2819/2824] Built A43.MovingGrid (2.6s)
+✔ [2820/2824] Built A43.Depth (5.6s)
+✔ [2821/2824] Built A43.Interface (3.6s)
+✔ [2822/2824] Built A43.Catalogue (2.0s)
+ℹ [2823/2824] Built A43 (2.8s)
+info: A43.lean:113:0: 'A43.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: A43.lean:114:0: 'A43.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2824 jobs).
 def A43.weight : {I J : Type} → [Fintype I] → [Fintype J] → Matrix I J ℂ → ℝ :=
 fun {I J} [Fintype I] [Fintype J] M => (M * M.conjTranspose).trace.re
 def A43.background : {I J : Type} → [Fintype I] → [Fintype J] → Matrix I J ℂ → Matrix I I ℂ :=
@@ -568,24 +574,351 @@ A43.Four.fixed_test {X : Type} [Fintype X] (N : ℕ) (p : X → ℝ) (hp : ∀ (
 'A43.Four.score_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A43.Four.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A43.Four.fixed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying A43
+def A43.Born.column : {I J : Type} → Matrix I J ℂ → J → Matrix I Unit ℂ :=
+fun {I J} M j => Matrix.of fun i x => M i j
+def A43.Born.prob : {I J : Type} → [Fintype I] → [Fintype J] → Matrix I J ℂ → J → ℝ :=
+fun {I J} [Fintype I] [Fintype J] M j => A43.weight (A43.Born.column M j) / A43.weight M
+def A43.Born.average : {I J : Type} → [Fintype I] → [Fintype J] → Matrix I J ℂ → Matrix I I ℂ :=
+fun {I J} [Fintype I] [Fintype J] M => ∑ j, A43.Born.prob M j • A43.background (A43.Born.column M j)
+def A43.Circuit.unitaryLayers : {n : ℕ} → List (A43.Circuit.Layer n) → Prop :=
+fun {n} ls => ∀ l ∈ ls, ∀ g ∈ l.gates, g.isometry
+def A43.Catalogue.branch : {m : ℕ} →
+  A43.Comb.Gates m → A43.Catalogue.Outcome m → Matrix (↥(A43.Comb.A m) → Bool) (↥(A43.Comb.C m) → Bool) ℂ :=
+fun {m} ls b => A43.Comb.M ls (A43.Circuit.extend (A43.Comb.B m) b)
+def A43.Catalogue.successMass : {m : ℕ} → A43.Comb.Gates m → Set (A43.Catalogue.Outcome m) → ℝ → ℕ → ℝ :=
+fun {m} ls E c target =>
+  ∑ b,
+    if b ∈ E ∧ c * ↑target ≤ A43.minEntropy (A43.Born.average (A43.Catalogue.branch ls b)) then
+      A43.weight (A43.Catalogue.branch ls b)
+    else 0
+def A43.Catalogue.sizeA : ℕ → ℕ :=
+fun m => (A43.boundary (A43.Comb.A m)).card
+def A43.Catalogue.smaller : ℕ → ℕ :=
+fun m => min (A43.Catalogue.sizeA m) (A43.boundary (A43.Comb.C m)).card
+def A43.Catalogue.thresholdWith : (ℕ → ℕ) → ((ℕ → ℝ) → Prop) → Prop :=
+fun target allowed =>
+  ∃ d₀,
+    ∀ d > d₀,
+      ∃ c ε,
+        0 < c ∧
+          allowed ε ∧
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              A43.Comb.admissible n →
+                ∃ Ω x μ ls E,
+                  MeasureTheory.IsProbabilityMeasure μ ∧
+                    (∀ (ω : Ω), List.length (ls ω) = d ∧ A43.Circuit.unitaryLayers (ls ω)) ∧
+                      1 - ε n ≤ ∫ (ω : Ω), A43.Catalogue.successMass (ls ω) (E ω) c (target n) ∂μ
+def A43.Catalogue.thresholdClaim : (ℕ → ℕ) → Prop :=
+fun target => A43.Catalogue.thresholdWith target fun ε => Filter.Tendsto ε Filter.atTop (nhds 0)
+def A43.Catalogue.eqFive : (ℕ → ℝ) → Prop :=
+fun ε => ∃ K a r, 0 ≤ K ∧ 0 < a ∧ ∀ᶠ (m : ℕ) in Filter.atTop, 0 ≤ ε m ∧ ε m ≤ A43.Comb.errorBound K a r m
+def A43.Circuit.Closed : {V : Type} → Finset V → List (A43.Circuit.Gate V) → Prop :=
+fun {V} R gs => ∀ g ∈ gs, g.u ∈ R ↔ g.v ∈ R
+def A43.Circuit.Matching : {V : Type} → List (A43.Circuit.Gate V) → Prop :=
+fun {V} gs => List.Pairwise (fun g h => ∀ (v : V), g.touches v → h.touches v → False) gs
+def A43.Circuit.Respects : {V : Type} → Finset V → Finset V → List (A43.Circuit.Gate V) → Prop :=
+fun {V} L H gs => ∀ g ∈ gs, (g.u ∈ L → g.v ∈ H) ∧ (g.v ∈ L → g.u ∈ H)
+def A43.Circuit.layers : {V : Type} →
+  [DecidableEq V] → List (List (A43.Circuit.Gate V)) → A43.Circuit.Wave V → A43.Circuit.Wave V :=
+fun {V} [DecidableEq V] ls φ => List.foldl (fun α l => A43.Circuit.run l α) φ ls
+def A43.Circuit.Separated : {V : Type} → Finset V → Finset V → List (List (A43.Circuit.Gate V)) → Prop :=
+fun {V} L H ls => ∀ gs ∈ ls, A43.Circuit.Matching gs ∧ A43.Circuit.Respects L H gs
+def A43.Comb.inner : (m : ℕ) → Finset (A43.Comb.Point m) :=
+fun m => {u ∈ A43.Comb.R m | ↑u.1 + 1 < 2 * m ∨ ↑u.2 = 0}
+def A43.Comb.outer : (m : ℕ) → Finset (A43.Comb.Point m) :=
+fun m => {u | u ∈ A43.Comb.R m ∨ ↑u.2 = 2 * m ∧ ↑u.1 + 1 < 2 * m ∨ ↑u.1 = 2 * m ∧ ↑u.2 = 0}
+A43.Born.prob_sum {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) (hw : 0 < A43.weight M) :
+  ∑ j, A43.Born.prob M j = 1
+A43.Born.pure_column {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) (j : J) (hp : 0 < A43.Born.prob M j) :
+  (A43.background (A43.Born.column M j)).PosSemidef ∧
+    (A43.background (A43.Born.column M j)).trace = 1 ∧ (A43.background (A43.Born.column M j)).rank ≤ 1
+A43.Born.average_eq {I J : Type} [Fintype I] [Fintype J] (M : Matrix I J ℂ) : A43.Born.average M = A43.background M
+A43.Born.column_unitary {I J : Type} [Fintype I] [Fintype J] [DecidableEq J] (M : Matrix I J ℂ) (U : Matrix J J ℂ)
+  (hu : U * U.conjTranspose = 1) : A43.weight (M * U) = A43.weight M ∧ A43.Born.average (M * U) = A43.Born.average M
+A43.Circuit.sum_branches {V : Type} [DecidableEq V] {P B Q : Finset V} [Fintype V] (hp : Disjoint P B)
+  (hq : Disjoint Q B) (hpq : Disjoint P Q) (cov : P ∪ B ∪ Q = Finset.univ) (ψ : A43.Circuit.Wave V) :
+  ∑ b, A43.weight (A43.Circuit.branch P Q ψ (A43.Circuit.extend B b)) = A43.Circuit.mass ψ
+A43.Circuit.Gate.mass_act {V : Type} [DecidableEq V] [Fintype V] (g : A43.Circuit.Gate V) (hne : g.u ≠ g.v)
+  (h : g.isometry) (ψ : A43.Circuit.Wave V) : A43.Circuit.mass (g.act ψ) = A43.Circuit.mass ψ
+A43.Circuit.mass_evolve {n : ℕ} (ls : List (A43.Circuit.Layer n)) (h : A43.Circuit.unitaryLayers ls)
+  (ψ : A43.Circuit.Wave (A43.Site n)) : A43.Circuit.mass (A43.Circuit.evolve ls ψ) = A43.Circuit.mass ψ
+A43.Circuit.born_normalization {n : ℕ} {P B Q : Finset (A43.Site n)} (hp : Disjoint P B) (hq : Disjoint Q B)
+  (hpq : Disjoint P Q) (cov : P ∪ B ∪ Q = Finset.univ) (ls : List (A43.Circuit.Layer n))
+  (h : A43.Circuit.unitaryLayers ls) :
+  ∑ b, A43.weight (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) (A43.Circuit.extend B b)) = 1
+A43.Catalogue.normalized {m : ℕ} (hm : 3 ≤ m) (ls : A43.Comb.Gates m) (h : A43.Circuit.unitaryLayers ls) :
+  ∑ b, A43.weight (A43.Catalogue.branch ls b) = 1
+A43.Catalogue.same_size {m : ℕ} (hm : 3 ≤ m) : A43.Catalogue.smaller m = A43.Catalogue.sizeA m
+A43.Catalogue.zero_mass {m : ℕ} (hm : 3 ≤ m) (ls : A43.Comb.Gates m) (E : Set (A43.Catalogue.Outcome m)) {c : ℝ}
+  (hc : 0 < c) (hd : ↑(List.length ls) ≤ 1 + c * ↑m / 2) : A43.Catalogue.successMass ls E c (A43.Catalogue.sizeA m) = 0
+A43.Catalogue.zero_probability {m : ℕ} (hm : 3 ≤ m) {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  (ls : Ω → A43.Comb.Gates m) (E : Ω → Set (A43.Catalogue.Outcome m)) {c : ℝ} (hc : 0 < c)
+  (hd : ∀ (ω : Ω), ↑(List.length (ls ω)) ≤ 1 + c * ↑m / 2) :
+  ∫ (ω : Ω), A43.Catalogue.successMass (ls ω) (E ω) c (A43.Catalogue.sizeA m) ∂μ = 0
+A43.Catalogue.failure_one {m : ℕ} (hm : 3 ≤ m) {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure μ] (ls : Ω → A43.Comb.Gates m) (hu : ∀ (ω : Ω), A43.Circuit.unitaryLayers (ls ω))
+  (E : Ω → Set (A43.Catalogue.Outcome m)) {c : ℝ} (hc : 0 < c)
+  (hd : ∀ (ω : Ω), ↑(List.length (ls ω)) ≤ 1 + c * ↑m / 2) :
+  ∫ (ω : Ω),
+      ∑ b, A43.weight (A43.Catalogue.branch (ls ω) b) -
+        A43.Catalogue.successMass (ls ω) (E ω) c (A43.Catalogue.sizeA m) ∂μ =
+    1
+A43.Catalogue.eqFive.limit {ε : ℕ → ℝ} (h : A43.Catalogue.eqFive ε) : Filter.Tendsto ε Filter.atTop (nhds 0)
+A43.Catalogue.no_threshold (target : ℕ → ℕ) (ht : ∀ (n : ℕ), 3 ≤ n → target n = A43.Catalogue.sizeA n) :
+  ¬A43.Catalogue.thresholdClaim target
+A43.Catalogue.refutation :
+  ¬A43.Catalogue.thresholdClaim A43.Catalogue.sizeA ∧ ¬A43.Catalogue.thresholdClaim A43.Catalogue.smaller
+A43.Catalogue.equation_five :
+  ¬A43.Catalogue.thresholdWith A43.Catalogue.sizeA A43.Catalogue.eqFive ∧
+    ¬A43.Catalogue.thresholdWith A43.Catalogue.smaller A43.Catalogue.eqFive
+A43.entropy_le_log_of_rank {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] (M : Matrix I J ℂ)
+  (hw : 0 < A43.weight M) (r : ℕ) (hr : M.rank ≤ r) : A43.minEntropy (A43.background M) ≤ Real.logb 2 ↑r
+A43.entropy_le_log_rank {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] (M : Matrix I J ℂ)
+  (hw : 0 < A43.weight M) : A43.minEntropy (A43.background M) ≤ Real.logb 2 ↑M.rank
+A43.Circuit.Split.move {V : Type} [DecidableEq V] {R S D : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
+  (h : A43.Circuit.Split R ψ q) (agree : ∀ v ∉ D, v ∈ R ↔ v ∈ S) : A43.Circuit.Split S ψ (q + D.card)
+A43.Circuit.exists_closed_cut {V : Type} [DecidableEq V] {L H : Finset V} {gs : List (A43.Circuit.Gate V)} (lh : L ⊆ H)
+  (hm : A43.Circuit.Matching gs) (hr : A43.Circuit.Respects L H gs) : ∃ S, L ⊆ S ∧ S ⊆ H ∧ A43.Circuit.Closed S gs
+A43.Circuit.Split.transfer {V : Type} [DecidableEq V] {R S : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V}
+  (h : A43.Circuit.Split R ψ q) (lr : L ⊆ R) (rh : R ⊆ H) (ls : L ⊆ S) (sh : S ⊆ H) :
+  A43.Circuit.Split S ψ (q + (H \ L).card)
+A43.Circuit.Split.closed_run {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
+  {gs : List (A43.Circuit.Gate V)} [Fintype V] (h : A43.Circuit.Split R ψ q) (hc : A43.Circuit.Closed R gs) :
+  A43.Circuit.Split R (A43.Circuit.run gs ψ) q
+A43.Circuit.Split.follow {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V}
+  [Fintype V] {ls : List (List (A43.Circuit.Gate V))} (h : A43.Circuit.Split R ψ q) (lr : L ⊆ R) (rh : R ⊆ H)
+  (sep : A43.Circuit.Separated L H ls) :
+  ∃ S, L ⊆ S ∧ S ⊆ H ∧ A43.Circuit.Split S (A43.Circuit.layers ls ψ) (q + ls.length * (H \ L).card)
+A43.Circuit.moving_split {V : Type} [DecidableEq V] {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V} [Fintype V]
+  {ls : List (List (A43.Circuit.Gate V))} (lh : L ⊆ H) (sep : A43.Circuit.Separated L H ls)
+  (input : ∀ (S : Finset V), L ⊆ S → S ⊆ H → A43.Circuit.Split S ψ q) :
+  ∃ S, L ⊆ S ∧ S ⊆ H ∧ A43.Circuit.Split S (A43.Circuit.layers ls ψ) (q + (ls.length - 1) * (H \ L).card)
+A43.Circuit.rank_separator {V : Type} [DecidableEq V] {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V} [Fintype V]
+  {ls : List (List (A43.Circuit.Gate V))} {P Q : Finset V} (lh : L ⊆ H) (hp : P ⊆ L) (hq : Disjoint Q H)
+  (sep : A43.Circuit.Separated L H ls) (input : ∀ (S : Finset V), L ⊆ S → S ⊆ H → A43.Circuit.Split S ψ q)
+  (x : A43.Circuit.Word V) :
+  (A43.Circuit.branch P Q (A43.Circuit.layers ls ψ) x).rank ≤ 2 ^ (q + (ls.length - 1) * (H \ L).card)
+A43.Circuit.entropy_separator {V : Type} [DecidableEq V] {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V} [Fintype V]
+  {ls : List (List (A43.Circuit.Gate V))} {P Q : Finset V} (lh : L ⊆ H) (hp : P ⊆ L) (hq : Disjoint Q H)
+  (sep : A43.Circuit.Separated L H ls) (input : ∀ (S : Finset V), L ⊆ S → S ⊆ H → A43.Circuit.Split S ψ q)
+  (x : A43.Circuit.Word V) (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.layers ls ψ) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.layers ls ψ) x)) ≤
+    ↑(q + (ls.length - 1) * (H \ L).card)
+A43.Circuit.entropy_terminal {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V}
+  [Fintype V] {ls : List (List (A43.Circuit.Gate V))} {P Q : Finset V} (lr : L ⊆ R) (rh : R ⊆ H) (hp : P ⊆ R)
+  (hq : Disjoint Q R) (sep : A43.Circuit.Separated L H ls)
+  (input : ∀ (S : Finset V), L ⊆ S → S ⊆ H → A43.Circuit.Split S ψ q) (x : A43.Circuit.Word V)
+  (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.layers ls ψ) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.layers ls ψ) x)) ≤ ↑(q + ls.length * (H \ L).card)
+A43.Circuit.entropy_crossings {V : Type} [DecidableEq V] {R : Finset V} [Fintype V] {P Q : Finset V} (hp : P ⊆ R)
+  (hq : Disjoint Q R) (gs : List (A43.Circuit.Gate V)) (x : A43.Circuit.Word V)
+  (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.run gs A43.Circuit.vacuum) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.run gs A43.Circuit.vacuum) x)) ≤
+    ↑(2 * (List.filter (A43.Circuit.Gate.crosses R) gs).length)
+A43.Circuit.layers_eq {n : ℕ} (ls : List (A43.Circuit.Layer n)) (ψ : A43.Circuit.Wave (A43.Site n)) :
+  A43.Circuit.layers (List.map A43.Circuit.Layer.gates ls) ψ = A43.Circuit.evolve ls ψ
+A43.Circuit.grid_separated {n : ℕ} {L H : Finset (A43.Site n)}
+  (h : ∀ u ∈ L, ∀ (v : A43.Site n), A43.gridDist u v = 1 → v ∈ H) (ls : List (A43.Circuit.Layer n)) :
+  A43.Circuit.Separated L H (List.map A43.Circuit.Layer.gates ls)
+A43.Circuit.entropy_grid_separator {n : ℕ} {P Q L H : Finset (A43.Site n)} (lh : L ⊆ H)
+  (h : ∀ u ∈ L, ∀ (v : A43.Site n), A43.gridDist u v = 1 → v ∈ H) (hp : P ⊆ L) (hq : Disjoint Q H)
+  (ls : List (A43.Circuit.Layer n)) (x : A43.Circuit.Word (A43.Site n))
+  (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) ≤
+    ↑((ls.length - 1) * (H \ L).card)
+A43.Circuit.entropy_moving_cut {n : ℕ} {P Q R : Finset (A43.Site n)} (hp : P ⊆ R) (hq : Disjoint Q R)
+  (ls : List (A43.Circuit.Layer n)) (x : A43.Circuit.Word (A43.Site n))
+  (hw : 0 < A43.weight (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) :
+  A43.minEntropy (A43.background (A43.Circuit.branch P Q (A43.Circuit.evolve ls A43.Circuit.vacuum) x)) ≤
+    ↑(ls.length * (A43.boundary R).card)
+A43.Comb.inner_subset (m : ℕ) : A43.Comb.inner m ⊆ A43.Comb.outer m
+A43.Comb.A_inner (m : ℕ) : A43.Comb.A m ⊆ A43.Comb.inner m
+A43.Comb.C_outer {m : ℕ} (hm : 3 ≤ m) : Disjoint (A43.Comb.C m) (A43.Comb.outer m)
+A43.Comb.inner_neighbors {m : ℕ} (u : A43.Comb.Point m) (hu : u ∈ A43.Comb.inner m) (v : A43.Comb.Point m)
+  (hd : A43.gridDist u v = 1) : v ∈ A43.Comb.outer m
+A43.Comb.separator_measured {m : ℕ} (hm : 3 ≤ m) : A43.Comb.outer m \ A43.Comb.inner m ⊆ A43.Comb.B m
+A43.Comb.separator_card {m : ℕ} (hm : 3 ≤ m) : (A43.Comb.outer m \ A43.Comb.inner m).card = 4 * m - 1
+A43.Comb.moving_bound {m : ℕ} (hm : 3 ≤ m) (ls : A43.Comb.Gates m) (x : A43.Circuit.Word (A43.Comb.Point m))
+  (hw : 0 < A43.weight (A43.Comb.M ls x)) :
+  A43.minEntropy (A43.background (A43.Comb.M ls x)) ≤ ↑((List.length ls - 1) * (4 * m - 1))
+A43.Comb.normalized_bound {m : ℕ} (hm : 3 ≤ m) (ls : A43.Comb.Gates m) (x : A43.Circuit.Word (A43.Comb.Point m))
+  (hw : 0 < A43.weight (A43.Comb.M ls x)) :
+  A43.minEntropy (A43.background (A43.Comb.M ls x)) / ↑(A43.boundary (A43.Comb.A m)).card ≤
+    2 * ↑(List.length ls - 1) / ↑m
+A43.Comb.depth_lower {m : ℕ} (hm : 3 ≤ m) {c : ℝ} (hc : 0 < c) (ls : A43.Comb.Gates m)
+  (x : A43.Circuit.Word (A43.Comb.Point m)) (hw : 0 < A43.weight (A43.Comb.M ls x))
+  (hs : c * ↑(A43.boundary (A43.Comb.A m)).card ≤ A43.minEntropy (A43.background (A43.Comb.M ls x))) :
+  1 + c * ↑m / 2 < ↑(List.length ls)
+A43.Comb.equal_interfaces {m : ℕ} (hm : 3 ≤ m) :
+  A43.Comb.admissible m ∧
+    Fintype.card (A43.Comb.Point m) = 4 * m ^ 4 ∧
+      A43.Comb.scale m = (m - 1) ^ 2 ∧
+        A43.Comb.A m ⊆ A43.Comb.inner m ∧
+          A43.Comb.inner m ⊆ A43.Comb.outer m ∧
+            Disjoint (A43.Comb.C m) (A43.Comb.outer m) ∧
+              (∀ u ∈ A43.Comb.inner m, ∀ (v : A43.Site (A43.Comb.L m)), A43.gridDist u v = 1 → v ∈ A43.Comb.outer m) ∧
+                A43.Comb.outer m \ A43.Comb.inner m ⊆ A43.Comb.B m ∧
+                  (A43.Comb.outer m \ A43.Comb.inner m).card = 4 * m - 1 ∧
+                    ∀ (ls : A43.Comb.Gates m) (x : A43.Circuit.Word (A43.Comb.Point m)),
+                      0 < A43.weight (A43.Comb.M ls x) →
+                        A43.minEntropy (A43.background (A43.Comb.M ls x)) ≤ ↑((List.length ls - 1) * (4 * m - 1)) ∧
+                          A43.minEntropy (A43.background (A43.Comb.M ls x)) / ↑(A43.boundary (A43.Comb.A m)).card ≤
+                              2 * ↑(List.length ls - 1) / ↑m ∧
+                            ∀ (c : ℝ),
+                              0 < c →
+                                c * ↑(A43.boundary (A43.Comb.A m)).card ≤
+                                    A43.minEntropy (A43.background (A43.Comb.M ls x)) →
+                                  1 + c * ↑m / 2 < ↑(List.length ls)
+A43.Comb.success_empty_linear {d m : ℕ} {c : ℝ} (hc : 0 < c) (hm : 3 ≤ m) (hd : ↑d ≤ 1 + c * ↑m / 2) {Ω : Type}
+  (ls : Ω → A43.Comb.Gates m) (x : Ω → A43.Circuit.Word (A43.Comb.Point m)) : A43.Comb.success d c ls x = ∅
+A43.Comb.growing_depth (d : ℕ → ℕ) {c : ℝ} (hc : 0 < c) (hd : ∀ᶠ (n : ℕ) in Filter.atTop, ↑(d n) ≤ 1 + c * ↑n / 2) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    A43.Comb.admissible n ∧
+      ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ls : Ω → A43.Comb.Gates n)
+        (x : Ω → A43.Circuit.Word (A43.Comb.Point n)) (E : Set Ω), μ (E ∩ A43.Comb.success (d n) c ls x) = 0
+A43.Comb.sublinear_depth (d : ℕ → ℕ) {c : ℝ} (hc : 0 < c)
+  (hd : Filter.Tendsto (fun n => ↑(d n) / ↑n) Filter.atTop (nhds 0)) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    A43.Comb.admissible n ∧
+      ∀ {Ω : Type} [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (ls : Ω → A43.Comb.Gates n)
+        (x : Ω → A43.Circuit.Word (A43.Comb.Point n)) (E : Set Ω), μ (E ∩ A43.Comb.success (d n) c ls x) = 0
+'A43.Born.prob_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Born.pure_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Born.average_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Born.column_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.sum_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Gate.mass_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.mass_evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.born_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.same_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.zero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.zero_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.failure_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.eqFive.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.no_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Catalogue.equation_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.entropy_le_log_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.entropy_le_log_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.exists_closed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.closed_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.Split.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.moving_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.rank_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.layers_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.grid_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_grid_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Circuit.entropy_moving_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.inner_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.A_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.C_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.inner_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.separator_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.separator_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.moving_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.depth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.equal_interfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.success_empty_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.growing_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Comb.sublinear_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A43.Basic
+auditing A43.State
+auditing A43.Rank
+auditing A43.BranchMass
+auditing A43.Grid
+auditing A43.Circuit
+auditing A43.Cut
+auditing A43.Born
+auditing A43.CircuitMass
+auditing A43.Comb
+auditing A43.Paths
+auditing A43.MovingCut
+auditing A43.MovingGrid
+auditing A43.Depth
+auditing A43.Interface
+auditing A43.Catalogue
+auditing A43.Touched
+auditing A43.SmallGates
+auditing A43.Rate
+auditing A43.FourCopy
+auditing A43.Benchmark
+auditing A43.Encoding
+auditing A43.Symmetry
+auditing A43.Strips
+auditing A43.Sweep
+auditing A43
+Checked 650 declarations in 26 modules.
 replaying A43.Encoding
-replaying A43.Comb
-replaying A43.Benchmark
-replaying A43.Sweep
-replaying A43.State
-replaying A43.Circuit
-replaying A43.FourCopy
-replaying A43.SmallGates
-replaying A43.Cut
-replaying A43.Symmetry
+replaying A43.Grid
 replaying A43.Paths
+replaying A43.State
+replaying A43.Catalogue
+replaying A43.Depth
+replaying A43.MovingGrid
+replaying A43.Sweep
+replaying A43.Cut
+replaying A43.CircuitMass
+replaying A43.MovingCut
+replaying A43.SmallGates
+replaying A43.Benchmark
+replaying A43.Rate
+replaying A43.FourCopy
+replaying A43.Comb
+replaying A43.Circuit
 replaying A43.Rank
+replaying A43.Born
+replaying A43.BranchMass
+replaying A43.Interface
+replaying A43.Touched
+replaying A43.Symmetry
 replaying A43.Strips
 replaying A43.Basic
-replaying A43.Interface
-replaying A43.Grid
-replaying A43.Rate
-replaying A43.BranchMass
-replaying A43.Touched
-All 65 dependency checks and the A43 kernel replay passed.
+replaying A43
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Project: 26 modules, 650 declarations, 489 theorems
+A43.Catalogue.equation_five: 39254 reachable constants, 28756 theorems, 8456 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Verified 29 dependencies of the catalogue refutation.
+A43.Catalogue.failure_one: 39787 reachable constants, 29205 theorems, 8531 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Comb.equal_interfaces: 35734 reachable constants, 25900 theorems, 7887 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Comb.refutation: 35989 reachable constants, 26100 theorems, 7930 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Comb.sublinear_depth: 35904 reachable constants, 26030 theorems, 7917 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Circuit.entropy_moving_cut: 35526 reachable constants, 25715 theorems, 7868 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Circuit.entropy_crossings: 35487 reachable constants, 25690 theorems, 7856 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Circuit.entropy_touched: 35502 reachable constants, 25701 theorems, 7860 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Born.pure_column: 21359 reachable constants, 14340 theorems, 5508 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Born.prob_sum: 11653 reachable constants, 7293 theorems, 3324 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Born.column_unitary: 35173 reachable constants, 25459 theorems, 7785 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Checked 13 theorem references in the paper against the dependency graph.
+Generated recursion helpers outside replay: 0
+All project declarations, including generated code: 40638 reachable constants, 29866 theorems, 8695 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+All project theorem roots: 40619 reachable constants, 29866 theorems, 8678 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+No project theorem depends on partial or unsafe code.
+650 safe project roots: 40638 reachable constants, 29866 theorems, 8695 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 40638 declarations.
+All 111 dependency checks and the A43 kernel replay passed.

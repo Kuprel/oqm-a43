@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pypdf", "reportlab"]
 # ///
-"""Rebuild both follow-up notes from this project root with uv and Tectonic."""
+"""Rebuild the entropy paper, supplement and Clifford note from this project root with uv and Tectonic."""
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -41,8 +41,11 @@ def build(source, filename, subject, sections):
 
 def main():
     build("Interface", "A43-interface.pdf",
-          "Clause (ii) of the Scrooge hypothesis with a large B–C interface",
-          ["Equal boundary sizes", "What the cut measures", "A probability bound for squares"])
+          "A depth lower bound for the Scrooge entropy condition on equal interfaces",
+          ["Equal boundary sizes", "Moving cuts", "Born probabilities", "The threshold claim"])
+    build("Supplement", "A43-supplement.pdf",
+          "Additional examples and estimates for the Scrooge entropy condition",
+          ["Fixed cuts and wide teeth", "A probability bound for squares"])
     build("Clifford", "A43-Clifford.pdf",
           "A fixed positive observable for the joint Clifford hypothesis",
           ["Straight bands", "The purity observable", "Connected regions"])

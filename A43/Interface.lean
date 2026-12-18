@@ -1,5 +1,4 @@
-import A43.Cut
-import A43.Paths
+import A43.Depth
 
 /-!
 # Equal-interface counterexample to the entropy condition in A43
@@ -13,7 +12,7 @@ namespace A43.Comb
 
 open Filter MeasureTheory
 open scoped Topology
-open Circuit (Layer Word evolve vacuum)
+open Circuit (Word)
 
 /-- The geometric facts, including the extra interface condition from
 the review of issue 143. All three regions are nonempty and connected. -/
@@ -30,19 +29,34 @@ theorem admissible_of_three_le {m : ℕ} (hm : 3 ≤ m) : admissible m := by
   exact ⟨connected_A hm, connected_B hm, connected_C hm, hab, hbc, hac, hcov,
     (square_in_C m).1, (square_in_C m).2, interfaces hm⟩
 
-abbrev Gates (m : ℕ) := List (Layer (L m))
-
-/-- Fix the B bits of x. Its A and C bits are ignored. -/
-def M {m : ℕ} (ls : Gates m) (x : Word (Point m)) :=
-  Circuit.branch (A m) (C m) (evolve ls vacuum) x
+/-- The finite statement of Section 1. The geometry follows from m ≥ 3.
+For each circuit, positivity of the selected weight is the only condition
+for either entropy estimate. The depth conclusion applies at any c > 0. -/
+theorem equal_interfaces {m : ℕ} (hm : 3 ≤ m) :
+    admissible m ∧ Fintype.card (Point m) = 4 * m ^ 4 ∧ scale m = (m - 1) ^ 2 ∧
+    A m ⊆ inner m ∧ inner m ⊆ outer m ∧ Disjoint (C m) (outer m) ∧
+    (∀ u ∈ inner m, ∀ v, gridDist u v = 1 → v ∈ outer m) ∧
+    outer m \ inner m ⊆ B m ∧ (outer m \ inner m).card = 4 * m - 1 ∧
+    ∀ (ls : Gates m) (x : Word (Point m)), 0 < weight (M ls x) →
+      minEntropy (background (M ls x)) ≤ ↑((ls.length - 1) * (4 * m - 1)) ∧
+      minEntropy (background (M ls x)) / (boundary (A m)).card ≤
+        2 * (↑(ls.length - 1) : ℝ) / m ∧
+      ∀ c : ℝ, 0 < c → c * (boundary (A m)).card ≤ minEntropy (background (M ls x)) →
+        1 + c * m / 2 < ls.length := by
+  refine ⟨admissible_of_three_le hm, nSites m, scale_eq hm, A_inner m, inner_subset m,
+    C_outer hm, inner_neighbors, separator_measured hm, separator_card hm, ?_⟩
+  intro ls x hw
+  exact ⟨moving_bound hm ls x hw, normalized_bound hm ls x hw,
+    fun _ hc => depth_lower hm hc ls x hw⟩
 
 theorem entropy_bound {m : ℕ} (hm : 3 ≤ m) (ls : Gates m) (x : Word (Point m))
     (hw : 0 < weight (M ls x)) :
     minEntropy (background (M ls x)) ≤ (8 : ℝ) * ls.length * m := by
-  apply (Circuit.entropy_cut (A_subset m) (C_disjoint hm) ls x hw).trans
-  have h := Nat.mul_le_mul_left (2 * ls.length) (boundary_R m)
+  apply (moving_bound hm ls x hw).trans
+  have h := Nat.mul_le_mul (Nat.sub_le ls.length 1)
+    (show 4 * m - 1 ≤ 8 * m by omega)
   calc
-    _ ≤ ((2 * ls.length * (4 * m) : ℕ) : ℝ) := by exact_mod_cast h
+    _ ≤ ((ls.length * (8 * m) : ℕ) : ℝ) := by exact_mod_cast h
     _ = _ := by push_cast; ring
 
 /-- An envelope for (5) with polynomial degree r and positive decay rate a. -/
@@ -82,18 +96,44 @@ def success {Ω : Type} {m : ℕ} (d : ℕ) (c : ℝ) (ls : Ω → Gates m)
   {ω | (ls ω).length ≤ d ∧ 0 < weight (M (ls ω) (x ω)) ∧
     c * (boundary (A m)).card ≤ minEntropy (background (M (ls ω) (x ω)))}
 
+theorem success_empty_linear {d m : ℕ} {c : ℝ} (hc : 0 < c) (hm : 3 ≤ m)
+    (hd : d ≤ 1 + c * (m : ℝ) / 2) {Ω : Type} (ls : Ω → Gates m)
+    (x : Ω → Word (Point m)) : success d c ls x = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  rintro ω ⟨hl, hw, hs⟩
+  exact (depth_lower hm hc (ls ω) (x ω) hw hs).not_ge
+    ((show ((ls ω).length : ℝ) ≤ d by exact_mod_cast hl).trans hd)
+
+/-- The distributions, event and sample spaces may change with the size.
+This is a deterministic obstruction, independent of any probability model. -/
+theorem growing_depth (d : ℕ → ℕ) {c : ℝ} (hc : 0 < c)
+    (hd : ∀ᶠ n in atTop, (d n : ℝ) ≤ 1 + c * n / 2) :
+    ∀ᶠ n : ℕ in atTop, admissible n ∧
+      ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) (ls : Ω → Gates n)
+        (x : Ω → Word (Point n)) (E : Set Ω), μ (E ∩ success (d n) c ls x) = 0 := by
+  filter_upwards [eventually_ge_atTop 3, hd] with n hn h
+  refine ⟨admissible_of_three_le hn, ?_⟩
+  intro Ω _ μ ls x E
+  rw [success_empty_linear hc hn h ls x, Set.inter_empty, measure_empty]
+
+/-- In particular, every schedule of depth o(m) fails eventually at
+any fixed positive target density. -/
+theorem sublinear_depth (d : ℕ → ℕ) {c : ℝ} (hc : 0 < c)
+    (hd : Tendsto (fun n : ℕ => (d n : ℝ) / n) atTop (𝓝 0)) :
+    ∀ᶠ n : ℕ in atTop, admissible n ∧
+      ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) (ls : Ω → Gates n)
+        (x : Ω → Word (Point n)) (E : Set Ω), μ (E ∩ success (d n) c ls x) = 0 := by
+  apply growing_depth d hc
+  filter_upwards [eventually_ge_atTop 1, hd.eventually_lt_const (half_pos hc)] with n hn ht
+  have h := (div_lt_iff₀ (show 0 < (n : ℝ) by positivity)).mp ht
+  linarith
+
 theorem success_empty {d m : ℕ} {c : ℝ} (hc : 0 < c) (hm : 3 ≤ m)
     (ht : 4 * (d : ℝ) / c < m) {Ω : Type} (ls : Ω → Gates m)
     (x : Ω → Word (Point m)) : success d c ls x = ∅ := by
-  apply Set.eq_empty_of_forall_notMem
-  rintro ω ⟨hd, hw, hs⟩
-  have hi := hs.trans (entropy_bound hm (ls ω) (x ω) hw)
-  rw [boundary_A] at hi
-  push_cast at hi
-  have hlt := (div_lt_iff₀ hc).mp ht
-  have hpos : (0 : ℝ) < m := by positivity
-  have hd' : ((ls ω).length : ℝ) ≤ d := by exact_mod_cast hd
-  nlinarith [mul_lt_mul_of_pos_right hlt hpos, mul_le_mul_of_nonneg_right hd' hpos.le]
+  apply success_empty_linear hc hm _ ls x
+  have := (div_lt_iff₀ hc).mp ht
+  linarith
 
 /-- Even after intersecting with an arbitrary further condition E (e.g. clause
 (i)), the probability of success is zero. The claimed lower bound tends to one. -/
@@ -107,13 +147,14 @@ theorem counterexample (d : ℕ) {c a K : ℝ} (hc : 0 < c) (ha : 0 < a) (hK : 0
         μ.real (E ∩ success d c ls x) = 0 ∧
         μ.real (E ∩ success d c ls x) < 1 - errorBound K a r m := by
   filter_upwards [eventually_ge_atTop 3,
-    tendsto_natCast_atTop_atTop.eventually_gt_atTop (4 * (d : ℝ) / c),
+    tendsto_natCast_atTop_atTop.eventually_gt_atTop (2 * (d : ℝ) / c),
     (error_tends_to_zero hK ha r).eventually_lt_const zero_lt_one] with m hm ht he
   obtain ⟨hA, _, hC, hB⟩ := interfaces hm
   refine ⟨admissible_of_three_le hm, nSites m, scale_eq hm, boundary_A m,
     hC.trans hA.symm, hB.trans hA.symm, ?_⟩
   intro Ω _ μ ls x E
-  rw [success_empty hc hm ht ls x, Set.inter_empty, measureReal_empty]
+  have hd : (d : ℝ) ≤ 1 + c * m / 2 := by linarith [(div_lt_iff₀ hc).mp ht]
+  rw [success_empty_linear hc hm hd ls x, Set.inter_empty, measureReal_empty]
   exact ⟨rfl, sub_pos.mpr he⟩
 
 /-- A necessary consequence of a uniform entropy guarantee on the revised

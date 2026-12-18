@@ -1,8 +1,12 @@
-import A43.Grid
-import A43.State
+import A43.Catalogue
+import A43.Touched
+import A43.Rate
+import A43.Strips
+import A43.Sweep
 
 /-!
-Counterexample to part (ii) of the Scrooge Hypothesis
+The revised equal-interface refutation is A43.Catalogue.equation_five.
+The following earlier result is the original size counterexample to part (ii) of the Scrooge Hypothesis
 (Liu, McGinley, Schuster and Gosset, arXiv:2608.12255v1, p. 3).
 
 The state and outcome functions are completely arbitrary. In particular neither

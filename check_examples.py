@@ -53,6 +53,17 @@ def comb(m):
     assert A <= box and not C & box
     assert a == b == c == L and dist == (m-1)**2
     assert len(face(box, set(product(range(L), repeat=2)) - box)) == 4*m-1
+    # The separator used in Depth.lean. Check the actual outer neighbors,
+    # both sides of the partition, and all three pieces of the count.
+    inner = {(x, y) for x, y in box if x + 1 < 2*m or y == 0}
+    sites = set(product(range(L), repeat=2))
+    boundary = face(sites - inner, inner)
+    top = {(x, 2*m) for x in range(2*m-1)}
+    right = {(2*m-1, y) for y in range(1, 2*m)}
+    assert boundary == top | right | {(2*m, 0)}
+    assert A <= inner and boundary <= sites - A - C
+    assert len(boundary) == 4*m-1
+    assert not face(inner, sites - inner - boundary)
 
 
 def wide(m):
@@ -146,6 +157,66 @@ def matrices():
         assert branch_test(T, c*b) + 1e-12 >= 0.5 * 2**(-c*b/2)
 
 
+def moving_cuts():
+    """Independent statevector test with two output bits on each side."""
+    rng = np.random.default_rng(155)
+
+    def gate(state, u, v, matrix):
+        front = np.moveaxis(state, (u, v), (0, 1))
+        result = (matrix @ front.reshape(4, -1)).reshape(front.shape)
+        return np.moveaxis(result, (0, 1), (u, v))
+
+    def random_unitary():
+        z = rng.normal(size=(4, 4)) + 1j*rng.normal(size=(4, 4))
+        q, r = np.linalg.qr(z)
+        return q * np.sign(r.diagonal())
+
+    # A = {0,1}, measured separator = {2}, C = {3,4}.
+    vacuum = np.zeros((2,)*5, dtype=complex)
+    vacuum[(0,)*5] = 1
+    matchings = (((0, 1), (2, 3)), ((1, 2), (3, 4)))
+    cases = 0
+    for depth in range(5):
+        for choices in product((0, 1), repeat=depth):
+            psi = vacuum
+            for pattern in choices:
+                for u, v in matchings[pattern]:
+                    psi = gate(psi, u, v, random_unitary())
+            total = 0.
+            for outcome in (0, 1):
+                M = psi[:, :, outcome, :, :].reshape(4, 4)
+                p = np.linalg.norm(M)**2
+                total += p
+                # Only the middle qubit can change sides. The specific
+                # matching sequence often improves on the depth bound.
+                changes = sum(a != b for a, b in zip(choices, choices[1:]))
+                rank = np.linalg.matrix_rank(M, tol=1e-10)
+                assert rank <= 2**changes <= 2**max(depth-1, 0)
+                if p == 0:
+                    continue
+                rho = M @ M.conj().T / p
+                avg = np.zeros_like(rho)
+                for col in M.T:
+                    norm2 = np.linalg.norm(col)**2
+                    if norm2:
+                        avg += (norm2/p) * np.outer(col, col.conj())/norm2
+                assert np.allclose(avg, rho, rtol=0, atol=1e-12)
+                entropy = -np.log2(np.linalg.eigvalsh(rho)[-1])
+                assert -1e-12 <= entropy <= np.log2(rank) + 1e-12
+            assert abs(total-1) < 1e-12
+            cases += 1
+    # Two layers across a single measured separator can attain one bit.
+    h = np.array([[1., 1.], [1., -1.]]) / np.sqrt(2.)
+    cnot = np.eye(4)[[0, 1, 3, 2]]
+    swap = np.eye(4)[[0, 2, 1, 3]]
+    bell = gate(vacuum, 1, 2, cnot @ np.kron(h, np.eye(2)))
+    psi = gate(bell, 2, 3, swap)
+    M = psi[:, :, 0, :, :].reshape(4, 4)
+    assert np.allclose(np.linalg.eigvalsh(M @ M.conj().T), [0, 0, .5, .5])
+    assert np.count_nonzero(psi[:, :, 1, :, :]) == 0
+    return cases
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O to enable all assertions")
@@ -156,4 +227,6 @@ if __name__ == "__main__":
     for m in range(2, 11):
         squares(m)
     matrices()
+    assert moving_cuts() == 31
+    print("8 measured separators, 31 matching sequences and a saturating Bell pair passed.")
     print("22 grids, 9 path families, a SWAP, mixed branches and 40 matrix trials passed.")

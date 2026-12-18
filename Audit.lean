@@ -1,8 +1,3 @@
-import A43.Strips
-import A43.Sweep
-import A43.Rate
-import A43.Interface
-import A43.Touched
 import A43
 
 /- Display the model, statements and dependency reports for the main steps. -/
@@ -212,3 +207,138 @@ import A43
 #print axioms A43.Four.score_gap
 #print axioms A43.Four.sweep
 #print axioms A43.Four.fixed_test
+
+#print A43.Born.column
+#print A43.Born.prob
+#print A43.Born.average
+#print A43.Circuit.unitaryLayers
+#print A43.Catalogue.branch
+#print A43.Catalogue.successMass
+#print A43.Catalogue.sizeA
+#print A43.Catalogue.smaller
+#print A43.Catalogue.thresholdWith
+#print A43.Catalogue.thresholdClaim
+#print A43.Catalogue.eqFive
+
+/- Changing the cut at each matching and counting a measured separator. -/
+#print A43.Circuit.Closed
+#print A43.Circuit.Matching
+#print A43.Circuit.Respects
+#print A43.Circuit.layers
+#print A43.Circuit.Separated
+#print A43.Comb.inner
+#print A43.Comb.outer
+
+#check A43.Born.prob_sum
+#check A43.Born.pure_column
+#check A43.Born.average_eq
+#check A43.Born.column_unitary
+#check A43.Circuit.sum_branches
+#check A43.Circuit.Gate.mass_act
+#check A43.Circuit.mass_evolve
+#check A43.Circuit.born_normalization
+#check A43.Catalogue.normalized
+#check A43.Catalogue.same_size
+#check A43.Catalogue.zero_mass
+#check A43.Catalogue.zero_probability
+#check A43.Catalogue.failure_one
+#check A43.Catalogue.eqFive.limit
+#check A43.Catalogue.no_threshold
+#check A43.Catalogue.refutation
+#check A43.Catalogue.equation_five
+#check A43.entropy_le_log_of_rank
+#check A43.entropy_le_log_rank
+#check A43.Circuit.Split.move
+#check A43.Circuit.exists_closed_cut
+#check A43.Circuit.Split.transfer
+#check A43.Circuit.Split.closed_run
+#check A43.Circuit.Split.follow
+#check A43.Circuit.moving_split
+#check A43.Circuit.rank_separator
+#check A43.Circuit.entropy_separator
+#check A43.Circuit.entropy_terminal
+#check A43.Circuit.entropy_crossings
+#check A43.Circuit.layers_eq
+#check A43.Circuit.grid_separated
+#check A43.Circuit.entropy_grid_separator
+#check A43.Circuit.entropy_moving_cut
+#check A43.Comb.inner_subset
+#check A43.Comb.A_inner
+#check A43.Comb.C_outer
+#check A43.Comb.inner_neighbors
+#check A43.Comb.separator_measured
+#check A43.Comb.separator_card
+#check A43.Comb.moving_bound
+#check A43.Comb.normalized_bound
+#check A43.Comb.depth_lower
+#check A43.Comb.equal_interfaces
+#check A43.Comb.success_empty_linear
+#check A43.Comb.growing_depth
+#check A43.Comb.sublinear_depth
+
+#print axioms A43.Born.prob_sum
+#print axioms A43.Born.pure_column
+#print axioms A43.Born.average_eq
+#print axioms A43.Born.column_unitary
+#print axioms A43.Circuit.sum_branches
+#print axioms A43.Circuit.Gate.mass_act
+#print axioms A43.Circuit.mass_evolve
+#print axioms A43.Circuit.born_normalization
+#print axioms A43.Catalogue.normalized
+#print axioms A43.Catalogue.same_size
+#print axioms A43.Catalogue.zero_mass
+#print axioms A43.Catalogue.zero_probability
+#print axioms A43.Catalogue.failure_one
+#print axioms A43.Catalogue.eqFive.limit
+#print axioms A43.Catalogue.no_threshold
+#print axioms A43.Catalogue.refutation
+#print axioms A43.Catalogue.equation_five
+#print axioms A43.entropy_le_log_of_rank
+#print axioms A43.entropy_le_log_rank
+#print axioms A43.Circuit.Split.move
+#print axioms A43.Circuit.exists_closed_cut
+#print axioms A43.Circuit.Split.transfer
+#print axioms A43.Circuit.Split.closed_run
+#print axioms A43.Circuit.Split.follow
+#print axioms A43.Circuit.moving_split
+#print axioms A43.Circuit.rank_separator
+#print axioms A43.Circuit.entropy_separator
+#print axioms A43.Circuit.entropy_terminal
+#print axioms A43.Circuit.entropy_crossings
+#print axioms A43.Circuit.layers_eq
+#print axioms A43.Circuit.grid_separated
+#print axioms A43.Circuit.entropy_grid_separator
+#print axioms A43.Circuit.entropy_moving_cut
+#print axioms A43.Comb.inner_subset
+#print axioms A43.Comb.A_inner
+#print axioms A43.Comb.C_outer
+#print axioms A43.Comb.inner_neighbors
+#print axioms A43.Comb.separator_measured
+#print axioms A43.Comb.separator_card
+#print axioms A43.Comb.moving_bound
+#print axioms A43.Comb.normalized_bound
+#print axioms A43.Comb.depth_lower
+#print axioms A43.Comb.equal_interfaces
+#print axioms A43.Comb.success_empty_linear
+#print axioms A43.Comb.growing_depth
+#print axioms A43.Comb.sublinear_depth
+
+/- Scan all project declarations, including private and generated helpers,
+even if a public theorem does not use them. -/
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  let mut nMods := 0
+  let mut nDecls := 0
+  for mod in env.header.modules, data in env.header.moduleData do
+    unless (`A43).isPrefixOf mod.module do continue
+    IO.println s!"auditing {mod.module}"
+    nMods := nMods + 1
+    for n in data.constNames, ci in data.constants do
+      nDecls := nDecls + 1
+      if let .axiomInfo _ := ci then throwError "New axiom {n}"
+      for a in ← collectAxioms n do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains a do
+          throwError "{n} depends on {a}"
+  if nMods == 0 || nDecls == 0 then throwError "Empty audit"
+  IO.println s!"Checked {nDecls} declarations in {nMods} modules."

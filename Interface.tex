@@ -6,10 +6,12 @@
 \definecolor{shade}{HTML}{B4E2D9}
 \definecolor{sand}{HTML}{F3C694}
 \definecolor{grid}{HTML}{CFDCDD}
+\definecolor{separator}{HTML}{B9AAE7}
+\definecolor{violet}{HTML}{543788}
 \definecolor{rust}{HTML}{9E4615}
 \definecolor{slate}{HTML}{435E6A}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdftitle={Two obstructions to the Scrooge entropy bound},pdfauthor={Brett Kuprel}}
+  pdftitle={A moving cut for the Scrooge entropy bound},pdfauthor={Brett Kuprel}}
 \pagestyle{empty}
 \linespread{1.08}
 \setlength{\parindent}{0pt}
@@ -27,6 +29,7 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\ent}{S_\infty(\rho_A)}
 \newcommand{\op}{\mathrm{op}}
+\newcommand{\checked}[1]{{\footnotesize\texttt{\detokenize{#1}}}}
 \newcommand{\tcode}[1]{{\small\texttt{#1}}}
 \newcommand{\subcaption}[1]{{\small\sffamily\color{slate}#1\par}}
 \newcommand{\tile}[3]{\color{#1}\rule{#2\unitlength}{#3\unitlength}}
@@ -36,18 +39,13 @@
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
-\titleline{Two obstructions to the Scrooge entropy bound}
-{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft\quad $\cdot$\quad 17 December 2026\par}
+\titleline{A moving cut for the Scrooge entropy bound}
+{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft\quad $\cdot$\quad 18 December 2026\par}
 
-The \catentry{} requires a large $B$--$C$ interface. Earlier examples for squares (p.~3) show that the proposed failure rate can be too small. Here each face has exactly $|\partial A|$ sites, yet a shorter cut forces the entropy bound to fail on every outcome of positive probability.
+The \catentry{} asks for a large $B$--$C$ interface. We give a family with both faces of that interface as large as $\partial A$. On every branch that reaches a fixed positive entropy per boundary site, the depth must grow at least linearly in the parameter $m$ below.
 
-\heading{1\quad A counterexample with equal boundary sizes}
-On a nonperiodic square grid, let $\partial D$ denote sites of $D$ with a nearest neighbor outside $D$ in the grid. Start from $|0^n\rangle$, apply $d$ layers of disjoint nearest-neighbor two-qubit gates and measure $B$ in the computational basis. For a possible outcome $x$, trace out $C$ to get $\rho_A$. Clause (ii) of \paper{} [1, p.~3] would require some $c,a>0$, $K\ge0$ and fixed integer $r\ge0$ with
-\[
-  \Pr\{\ent<c|\partial A|\}\le K n^r e^{-a\ell},\qquad
-  \ell=\min\{\ell_C,\dist(A,C)\}.
-\]
-Here $C$ contains a square of side $\ell_C$ and $\dist$ counts grid edges. Probability is over the circuit and the Born outcome on $B$. Constants may depend on the fixed depth.
+\heading{1\quad Equal interfaces and a short separator}
+Take integer sites in $[0,2m^2)^2$ for $m\ge3$, with nearest-neighbor edges and no periodic wraparound. Write $\partial R$ for the sites in $R$ with a neighbor outside $R$. Start at $|0^n\rangle$, apply $d$ layers of disjoint two-qubit gates on edges and measure $B$ in the computational basis. For each outcome of positive weight, trace out $C$ to obtain the normalized background state $\rho_A$ of [1, Eq.~(2)].
 
 \begin{minipage}[c]{.345\linewidth}
 \centering
@@ -56,116 +54,136 @@ Here $C$ contains a square of side $\ell_C$ and $\dist$ counts grid edges. Proba
 \put(0,9){\tile{sand}{18}{9}}%
 \put(0,0){\tile{accent}{6}{1}}%
 \multiput(0,1)(2,0){3}{\tile{accent}{1}{5}}%
+\put(0,6){\tile{separator}{5}{1}}%
+\put(5,1){\tile{separator}{1}{5}}%
+\put(6,0){\tile{separator}{1}{1}}%
 {\color{grid}\linethickness{.20pt}%
 \multiput(0,0)(1,0){19}{\line(0,1){18}}%
 \multiput(0,0)(0,1){19}{\line(1,0){18}}}%
 {\color{ink}\linethickness{.5pt}\put(0,0){\framebox(18,18){}}}%
 {\color{rust}\linethickness{1pt}\put(0,9){\line(1,0){18}}}%
-{\color{accent}\linethickness{1.25pt}\put(0,6){\line(1,0){6}}\put(6,0){\line(0,1){6}}}%
 \put(9,13.5){\makebox(0,0){\bfseries\boldmath $C$}}%
 \put(13.5,4.5){\makebox(0,0){\bfseries\boldmath $B$}}%
 \put(8,2.0){\makebox(0,0){\color{accent}\bfseries\boldmath $A$}}%
 \put(7.1,2.0){\color{accent}\vector(-3,-1){2.6}}%
-\put(6.9,6.9){\makebox(0,0){\color{accent}\bfseries\boldmath $R$}}%
+\put(8,7.2){\makebox(0,0){\color{violet}\bfseries\boldmath $D$}}%
+\put(7,7.1){\color{violet}\vector(-4,-1){2.6}}%
 \end{picture}\par
-\subcaption{$m=3$ on an $18\times18$ grid}
+\subcaption{$m=3$. The 11 violet sites lie in $B$.}
 \end{minipage}\hfill
 \begin{minipage}[c]{.62\linewidth}
-\lead{Construction.} For $m\ge3$, take integer sites in $[0,L)^2$ with $L=2m^2$. In $R=[0,2m)^2$ put the bottom row and every even column in $A$. Put the top half of the grid ($y\ge m^2$) in $C$. All other sites form $B$.
+In the corner square $[0,2m)^2$, put the bottom row and every even column in $A$. Put the top half of the grid ($y\ge m^2$) in $C$. The remaining sites form $B$. All three regions are connected. The gaps between teeth open into $B$.
 
-Each tooth contributes $2m-1$ sites above the bottom row. On the bottom row, exactly the $m$ sites with odd $x$-coordinate border $B$. Thus
+Each tooth contributes $2m-1$ sites above the bottom row to $\partial A$. On the bottom row exactly the $m$ sites with odd $x$ border $B$. Thus
 \[
-  |\partial A|=m(2m-1)+m=2m^2=L.
+  |\partial A|=m(2m-1)+m=2m^2.
 \]
-Both sides of the $B$--$C$ interface are full rows of length $L$. In particular $|\partial C|=|\partial A|$.
+Each face of the $B$--$C$ interface is a full row of length $2m^2$. In particular $|\partial C|=|\partial A|$.
 \end{minipage}
 
-All three regions are connected. The gaps between teeth open into $B$. The vertical separation is attained in column zero, so $\dist(A,C)=m^2-2m+1=(m-1)^2$. Taking $\ell_C=m^2$ gives $\ell=(m-1)^2$ and $n=4m^4$.
+\lead{A measured separator.} Let $I$ consist of the rectangle $[0,2m-1)\times[0,2m)$ and the last bottom site $(2m-1,0)$. It contains $A$. Choose $D$ to consist of $2m-1$ sites just above the rectangle, $2m-1$ on the right at heights $1,\ldots,2m-1$, and $(2m,0)$. All $4m-1$ lie in $B$ since $2m<m^2$. Every edge touching $I$ stays in $H=I\cup D$.
 
-\lead{Conclusion.} The cut bound on page~2 applies to $R$. Its top and right sides have at most $4m$ sites in total. On every positive-weight branch,
+\lead{Depth bound.} Write $(d-1)_+=\max\{d-1,0\}$. The moving-cut theorem on page~2 gives
 \[
- \boxed{\displaystyle \frac{\ent}{|\partial A|}
-       \le \frac{2d|\partial R|}{2m^2}\le\frac{4d}{m}.}
+ \boxed{\displaystyle \ent\le (d-1)_+(4m-1)}
+  \qquad\Longrightarrow\qquad
+  \frac{\ent}{|\partial A|}\le\frac{2(d-1)_+}{m}.
 \]
-For $m>4d/c$, failure has probability one while the proposed upper bound tends to zero. This holds at every fixed depth, under Haar or Clifford sampling, and also for a target proportional to $\min(|\partial A|,|\partial C|)$. For the conjunction take $k=1$ and the identity observable. The moment comparison then holds exactly.
+If $\ent\ge c|\partial A|$ for $c>0$, then $d>1$ and $2cm^2\le(d-1)(4m-1)<4m(d-1)$. Hence \textbf{every successful branch has depth $\boldsymbol{d>1+cm/2}$}. The inequality is strict because the separator has $4m-1$ sites.
 
-\subcaption{Lean 4\quad $\cdot$\quad \tcode{A43.Comb.counterexample} and \tcode{A43.Comb.refutation} in \tcode{A43/Interface.lean}}
+ The two faces of the interface each have order $m^2$ sites. Only order $m$ measured qubits separate the teeth from the rest of the grid. The proof assigns those qubits to different sides in different layers. This saves a factor of two over expanding each crossing gate separately and removes the cost of the first layer.
+
+\subcaption{Lean\quad $\cdot$\quad \checked{A43.Comb.equal_interfaces} in \tcode{A43/Interface.lean} combines the finite claims.}
 \newpage
-\titleline{How a cut bounds the entropy}
-Fix a circuit and a positive-probability outcome $x$ on $B$. Write the conditional amplitudes as $M_x(i,j)=\langle i,x,j|U|0^n\rangle$, with rows indexed by bits on $A$ and columns by bits on $C$. By [1, Eq.~(2)],
+\titleline{Changing the cut between layers}
+\heading{2\quad A bound for any sequence of matchings}
+On a finite set of qubits choose $I\subseteq H$ with $A\subseteq I$ and $C\cap H=\varnothing$. Let $D=H\setminus I$. No gate may join $I$ directly to the complement of $H$. The gates of each layer are disjoint. They can be arbitrary two-qubit matrices. No probability law or unitarity is needed.
+
+\lead{Theorem.} Suppose that across every cut $I\subseteq S\subseteq H$ the initial amplitude is a sum of at most $2^q$ products of functions on opposite sides, where $q\ge0$ is an integer. For the all-zero input take $q=0$. Let $M_x(i,j)$ denote the final amplitude at bits $i,x,j$ on $A,B,C$. Then
 \[
- p_x=\tr(M_x M_x^\dagger),\qquad
- \rho_A=M_x M_x^\dagger/p_x,\qquad
- \ent=-\log_2\|\rho_A\|_{\op}\le\log_2\operatorname{rank} M_x .
+  \operatorname{rank} M_x\le 2^{\,q+(d-1)_+|D|}
 \]
-Indeed the nonzero eigenvalues of $\rho_A$ sum to one, so the largest is at least the reciprocal of the rank. This uses only the background state. The convention for drawing fresh gates on $C$ in [1, Eq.~(1)] does not change it.
-
-\heading{2\quad Every intermediate cut matters}
-We use the standard tensor network rank bound (\href{https://arxiv.org/pdf/1508.04644v3\#page=10}{Cui et al., Cor.~3.7}). Let $A\subseteq R$ and $R\cap C=\varnothing$. Across $R\mid R^c$ the input is a product. A gate on one side takes a product term to another product term. A crossing gate has an expansion $\sum_{i,j=0}^1 |i\rangle\langle j|\otimes W_{ij}$, so it takes each term to at most four. The crossing gates of one layer use distinct sites of $\partial R$. Thus the output is a sum of at most $4^{d|\partial R|}$ products.
-
-Fixing $x$ projects $B\cap R$ and $B\setminus R$ separately. Each product therefore contributes a matrix of rank at most one to $M_x$. This proves the uniform bound
+for every outcome, even one of zero weight. For $p_x=\tr(M_x M_x^\dagger)>0$, set $\rho_A=M_x M_x^\dagger/p_x$. The nonzero eigenvalues of $\rho_A$ sum to one and there are at most $\operatorname{rank} M_x$ of them. Consequently
 \[
- \boxed{\displaystyle \ent\le 2d\!\!\min_{A\subseteq R\subseteq C^c}|\partial R|.}
+  \ent=-\log_2\|\rho_A\|_{\op}
+    \le \log_2\operatorname{rank}M_x \le q+(d-1)_+|D|.
 \]
-Exchanging the two sides also gives $\ent\le2d|\partial C|$. The \issue{} noted a useful refinement. Factor $U=U_C U_{AB}$ as in [1, pp.~2--3] and let $X\subseteq C$ be the sites touched by $U_{AB}$. Before $U_C$, the qubits of $C\setminus X$ are fixed at zero. Only $2^{|X|}$ columns can be nonzero, and $U_C$ preserves rank. Hence $\ent\le |X|$. For example, on a grid of side $3m^2$, take $A=[m^2,2m^2)^2$ and $C=[0,m)^2$. Here $|C|=m^2$ is comparable to $|\partial A|=4m^2-4$, yet $|\partial C|=2m-1$.
 
-\heading{3\quad A version with wide teeth}
-\begin{minipage}[c]{.315\linewidth}
-\centering
-\setlength{\unitlength}{5.5pt}
-\begin{picture}(24,24)%
-\put(0,0){\tile{accent}{24}{4}}%
-\multiput(0,4)(4,0){6}{\tile{accent}{2}{4}}%
-\put(0,20){\tile{sand}{24}{4}}%
-\multiput(0,16)(4,0){6}{\tile{sand}{2}{4}}%
-{\color{grid}\linethickness{.18pt}%
-\multiput(0,0)(1,0){25}{\line(0,1){24}}%
-\multiput(0,0)(0,1){25}{\line(1,0){24}}}%
-{\color{ink}\linethickness{.5pt}\put(0,0){\framebox(24,24){}}}%
-{\color{rust}\linethickness{1.1pt}\put(0,12){\line(1,0){24}}}%
-\put(12,22){\makebox(0,0){\bfseries\boldmath $C$}}%
-\put(12,14){\makebox(0,0){\bfseries\boldmath $B$}}%
-\put(12,2){\makebox(0,0){\color{white}\bfseries\boldmath $A$}}%
-\end{picture}\par
-\subcaption{The middle cut for $m=2$}
-\end{minipage}\hfill
-\begin{minipage}[c]{.65\linewidth}
-Use a grid of side $6m^2$. Put the lowest $m^2$ rows in $A$. In the next $m^2$ rows, alternate $m$ columns of $A$ with $m$ columns of $B$, starting on the left with $A$. Reflect $A$ vertically to make $C$ and fill the rest with $B$.
+\lead{Choose one cut per layer.} Begin with $I$. Add the other endpoint of each gate touching $I$. The resulting cut $S$ lies between $I$ and $H$. Every gate now lies on one side of $S$, since a gate missing $I$ cannot use a site already taken by another gate. A matrix acting on one side changes only that side's factor in each product. Thus the layer itself adds no product terms.
 
-The right edges of the $3m$ teeth give $|\partial A|\ge3m^3$. Reflection gives $|\partial C|=|\partial A|$. Every site outside $C$ adjacent to $C$ lies in $B$, so even counting on the $B$ side gives at least $|\partial A|/4$ sites. The middle cut has just $6m^2$ sites. Again $\ent/|\partial A|\le4d/m$, with $\ell\ge m^2$.
-\end{minipage}
+\lead{Change sides.} Two successive cuts agree off $D$. In each old product, sum over assignments $a\in\{0,1\}^{D}$, fixing the bits on $D$ to $a$ in the old factors. Each side of the new cut checks agreement with $a$ on its own sites in $D$. Exactly one assignment survives on any full string. In detail, let $S$ be the new cut and $s,t$ full strings supplying its two sides. Write $s[a]$ for $s$ overwritten on $D$ by $a$. An old term $f g$ becomes
+ \[
+   \sum_{a\in\{0,1\}^{D}}
+     \bigl[\mathbf{1}_{a=s\ {\rm on}\ D\cap S}\, f(s[a])\bigr]\,
+     \bigl[\mathbf{1}_{a=t\ {\rm on}\ D\setminus S}\, g(t[a])\bigr].
+ \]
+ Here $f,g$ read only the corresponding old sides. Each summand is a product on the new sides, giving at most $2^{|D|}$ terms per old term.
 
-$A$ and $C$ each fill one quarter of the grid, and $B$ fills one half. Both the teeth and the gaps have width $m$, so the effect persists when these widths greatly exceed the circuit depth.
+The first layer starts on its own cut. There are $(d-1)_+$ changes, with no change at depth zero. The last cut already separates $A$ and $C$. Fixing the measured bits on each side turns each product into a matrix of rank at most one. This proves the theorem.
 
+\lead{A prescribed final cut.} For a grid cut $A\subseteq R\subseteq C^c$ take $I=R\setminus\partial R$ and $H=R$. Some boundary sites may be outputs, so return to $R$ before fixing the measured bits. This costs at most one extra change and none for $d=0$. From the all-zero input,
+\[
+   \ent\le d|\partial R|.
+\]
+For comparison, the \href{https://arxiv.org/pdf/1508.04644v3\#page=10}{tensor network cut bound} applied to a fixed cut gives two bits per crossing by expanding the gate into four products. Moving the cut costs at most one bit per boundary site per layer.
+
+\subcaption{Lean\quad $\cdot$\quad \checked{A43.Circuit.entropy_separator} and \checked{A43.Circuit.entropy_moving_cut}}
 \newpage
-\titleline{A separate obstruction for square regions}
-\begingroup
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
-\lead{4\quad Earlier results.} \hepaper{}, \gupaper{} and \saturnpaper{} show that gates near the identity can violate the failure rate for squares. Gu also bounds the rank at both endpoint cuts. Here we give another proof for squares using the operator norm.
-
-For $m\ge 2$, use integer sites in $[0,2m^2)^2$, $A=[0,m)^2$ and $C=[m^2,2m^2)^2$, with $B$ the rest. Now $b=|\partial A|=2m-1$, $|\partial C|=2m^2-1$, $\ell=m^2$ and $n=4m^4$. The interface satisfies the one-sided $\Omega(b)$ condition.
-
-Here no smaller cut is available. For $0\le i<m$ go from $(i,m-1)$ up to row $m^2+m-1-i$, then right to column $m^2$. For $0\le i<m-1$ use the transposed paths. The paths in each family are nested and disjoint. One family stays on or above the diagonal and the other lies strictly below it. Every separating boundary must meet $b$ vertex-disjoint paths.
-
-\lead{Gates near the identity.} Fix $d\ge1$ and $c>0$. Put $\delta=1-2^{-c/(4d)}$. There are $g\le db$ gates across $A\mid BC$. Require each of them to satisfy
+\titleline{From amplitudes to a success probability}
+\heading{3\quad The Born average on a fixed branch}
+For a circuit $U$ in Section~1 let $i,b,j$ be bit strings on $A,B,C$ respectively. Write
 \[
-   \sum_{i,j=1}^4 |(W-I)_{ij}| < \delta .
+  M_b(i,j)=\langle i,b,j|U|0^n\rangle,\qquad
+  p_b=\sum_{i,j}|M_b(i,j)|^2,\qquad v_j=M_b(\,\cdot\,,j).
 \]
-By independence this event has probability $p^g\ge p^{db}$ for a constant $p=p(c,d)>0$. An open neighborhood of the identity has positive Haar measure, since finitely many translates cover the compact group. For uniform projective Clifford gates one may simply require the identity class and choose its identity representative.
+The code stores a full bit string but overwrites the $A,C$ bits with the row and column. When summing probabilities, it enumerates each $b$ exactly once by setting the unused bits to zero. The triple $(i,b,j)$ ranges bijectively over all strings. Each two-qubit gate preserves the sum of squares on every four-entry block with the remaining bits fixed, because its matrix satisfies $W^\dagger W=I$. The input has squared norm one. Hence $\sum_b p_b=1$.
 
-\lead{The coefficient matrix.} Let $T$ be the amplitude matrix at any step across $A\mid BC$. Its operator norm starts at one and is unchanged by gates within either side. Order the $A$ bit first. A crossing gate changes $T$ by $\sum_{i,j}(W-I)_{ij} L_{ij}T R_{ij}$. For $i=(i_1,i_2)$ and $j=(j_1,j_2)$ these factors are the matrix units $|i_1\rangle\langle j_1|$ and $|j_2\rangle\langle i_2|$, tensored with identities. Both have norm one. The change has norm at most $\delta\|T\|_{\op}$, so at the output
+\lead{The ensemble.} If $p_b>0$, the conditional probability of $j$ is $\|v_j\|^2/p_b$. These probabilities sum to one. Each positive term contributes a pure state. With zero columns contributing zero, their average is
 \[
-    \|T\|_{\op}^2\ge(1-\delta)^{2g}\ge2^{-cb/2}.
+ \sum_{j:\,\|v_j\|>0}
+    \frac{\|v_j\|^2}{p_b}\,\frac{v_jv_j^\dagger}{\|v_j\|^2}
+  = \frac{1}{p_b}\sum_j v_jv_j^\dagger
+  = \frac{M_bM_b^\dagger}{p_b}=\rho_A(b).
 \]
-\lead{Averaging the outcomes.} Split the columns into blocks $M_x$ by the measured bits on $B$. For this circuit let $F=\Pr_{x\mid U}\{\ent<cb\}$. Since $\|M_x M_x^\dagger\|_{\op}=p_x\|\rho_A(x)\|_{\op}$ for $p_x>0$, with zero blocks contributing nothing,
+This is the background of [1, Eq.~(2)]. Right multiplication $M_b\mapsto M_b V$ with $VV^\dagger=I$ preserves both the weight and the average. In particular, a change of unitary on the column subsystem need not preserve the individual column states to preserve the entropy being tested.
+
+\subcaption{Lean\quad $\cdot$\quad \checked{A43.Catalogue.normalized}, \checked{A43.Born.pure_column}, \checked{A43.Born.prob_sum}, \checked{A43.Born.average_eq} and \checked{A43.Born.column_unitary}}
+
+\heading{4\quad The gate distribution drops out}
+Let $E(U)$ be any further test on the outcome, possibly depending on $U$. For a target size $t$, the success mass at density $c>0$ is
 \[
-  2^{-cb/2}\le\bigg\|\sum_x M_x M_x^\dagger\bigg\|_{\op}
-     \le\sum_{x:p_x>0}p_x\|\rho_A(x)\|_{\op}\le F+2^{-cb}.
+   F(U)=\sum_b p_b\,
+   \mathbf 1\{b\in E(U),\ S_\infty(\rho_A(b))\ge ct\}.
 \]
-For $cb\ge2$, the joint failure probability is at least $\tfrac12 p^{db}2^{-cb/2}=e^{-O_{c,d}(m)}$. This eventually exceeds every $K(4m^4)^r e^{-am^2}$ with $a>0$. Thus even when the smallest separating boundary has size $b$, the error exponent cannot grow arbitrarily faster than $b+\log n$.
+Zero-weight terms are zero regardless of the value assigned to the state. Take $t=|\partial A|$. At depth $d\le 1+cm/2$, every positive-weight term fails the entropy test by Section~1. Thus $F$ is identically zero. For any probability space of circuits satisfying that depth bound, integrating the success mass gives zero and integrating the failure mass gives one.
 
-\lead{Scope.} Clause (i) alone and the sampling geometries remain open. Lean checks the first example from gates and the matrix and rate estimates here. The square geometry, gate laws and wide teeth are treated on paper. OpenAI Codex developed the proofs.
+The same conclusion holds for $t=\min\{|\partial A|,|\partial C|\}$ because the two boundaries are equal. In both cases the support of the successful outcomes is empty, even if $E(U)$ accepts everything.
 
-{\small [1] Y.~Liu, M.~McGinley, T.~Schuster and D.~Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026). \par}
-\endgroup
+\subcaption{Lean\quad $\cdot$\quad \checked{A43.Catalogue.zero_probability} and \checked{A43.Catalogue.failure_one}}
+\newpage
+\titleline{The depth threshold cannot exist}
+\heading{5\quad The claim being refuted}
+Fix either target $t$ in Section~4. The following is a necessary consequence of the revised conjunction on the family of Section~1. There exists an integer $d_0$ such that for every fixed integer $d>d_0$ there are a constant $c>0$ and an error sequence $\epsilon_m\to 0$ such that for every sufficiently large $m$ one can choose
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item a probability space and a depth-$d$ circuit of unitary nearest-neighbor matchings for each sample point, and
+\item an additional event on the measured outcomes at each sample point,
+\end{itemize}
+with mean success mass at least $1-\epsilon_m$. The law and event may depend on $m$. The depth, density and error sequence are fixed before the choice of grid size.
+
+\lead{Contradiction.} Choose $d=d_0+1$. Eventually $d\le 1+cm/2$ and $\epsilon_m<1$. Section~4 gives mean success mass zero, strictly below the requested positive lower bound. This also proves impossibility if the depth grows with $m$ but $d(m)/m\to0$ and $c$ stays fixed.
+
+\lead{The error in the conjecture.} A square of side $\ell_C=m^2$ fits in $C$. The minimum separation is attained in column zero, so $\ell=\min\{\ell_C,\dist(A,C)\}=(m-1)^2$. There are $n=4m^4$ qubits. The error in [1, Eq.~(5)] satisfies, for fixed $K\ge0$, $r\in\mathbb N$ and $a>0$ and all sufficiently large $m$,
+\[
+  0\le\epsilon_m\le K n^r e^{-a\ell}
+    =K(4m^4)^r e^{-a(m-1)^2}\longrightarrow 0.
+\]
+The argument allows new probability laws at each size. It therefore covers the brickwork matchings of [1, Fig.~7] with either independent Haar or independent Clifford gates. At a fixed copy number and observable, use passing clause (i) as the additional event. The impossibility even with an arbitrary event refutes the conjunction. Clause (i) alone and the algorithm's particular geometries remain undecided here.
+
+\heading{6\quad Formal scope}
+\begingroup\raggedright
+\checked{A43.Catalogue.refutation} handles every vanishing error and both targets. \checked{A43.Catalogue.equation_five} specializes to the displayed envelope. \checked{A43.Comb.sublinear_depth} proves eventual zero success for sublinear schedules. These statements use the gate matrices and measured outcomes above. The proof treats the extra event as arbitrary and the circuits pointwise. Only the inclusion of the two named gate laws in this class is explained in prose.\par\endgroup
+
+{\small \lead{Context.} \hepaper{}, \gupaper{} and \saturnpaper{} previously gave counterexamples for squares. The result here concerns deterministic failure with equal interface sizes. No priority is claimed for the general disproof. The \issue{} motivated this test. OpenAI Codex developed the arguments and wrote and tested the formalization and draft.\par}
+{\small [1] Y.~Liu, M.~McGinley, T.~Schuster and D.~Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026).\par}
 \end{document}
