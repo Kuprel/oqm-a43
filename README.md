@@ -6,7 +6,7 @@
 
 ## Why the extra condition is insufficient
 
-For a depth-$d$ nearest-neighbor circuit on a product input and every positive-weight computational-basis outcome on $B$, the [background state of Liu et al., Eq. (2)](https://arxiv.org/pdf/2608.12255v1#page=2) satisfies
+For a nearest-neighbor circuit of depth $d$ on a product input and every positive-weight computational-basis outcome on $B$, the [background state of Liu et al., Eq. (2)](https://arxiv.org/pdf/2608.12255v1#page=2) satisfies
 
 $$
 S_\infty(\rho_A)\le 2d\min_{A\subseteq R\subseteq C^c}|\partial R|.
@@ -39,7 +39,7 @@ A connected set of fewer than $r$ grid edges fits in a coordinate rectangle of s
 
 The [November 29 discussion](https://github.com/shunyaekam/oo-research/issues/25) raised the question of the failure rate. Three preprints give counterexamples on squares. I learned of them when checking the literature after posting the follow-up note.
 
-* [Zixuan He, Theorem 1](https://doi.org/10.5281/zenodo.24670318) (November 30, 2026) gives rare events for Haar and Clifford gates that violate the proposed failure rate. On a grid of side $L$, the boundary of $A$ has order $L^{1/3}$ and the $B$–$C$ interface has order $L$. These examples already meet the one-sided size requirement added on December 17.
+* [Zixuan He, Theorem 1](https://doi.org/10.5281/zenodo.24670318) (November 30, 2026) gives rare events for Haar and Clifford gates that violate the proposed failure rate. On a grid of side $L$, the boundary of $A$ has order $L^{1/3}$ and the interface between $B$ and $C$ has order $L$. These examples already meet the one-sided size requirement added on December 17.
 * [Jinfu Gu, Sections 2–3](https://github.com/gjf-web/Jinfu-Gu-Research/blob/4faef72da7feb5167274e3002b133522ada26367/papers/shallow-scrooge.pdf) (December 13, 2026) gives a deterministic obstruction when the boundary of $C$ is small, even with large volume, and a failure-rate obstruction for the opposite arrangement using the trace norm.
 * [Saturnboots](https://github.com/Saturnboots/quantum-research-notes/blob/997ebfcce19100811340aa766d454a33a803221c/A43-scrooge-hypothesis/paper.pdf) (December 17, 2026) derives a general lower bound on the failure probability and applies it to separated squares, using entropy continuity for Haar gates.
 
