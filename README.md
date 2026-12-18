@@ -4,7 +4,7 @@
 
 **Claimed counterexample to the [17 December statement of A43](https://github.com/jpbruneton/open_quantum_problems/blob/d68c1bb267d008830a1a835ff752b54993f17d71/app/data/cat-complexity.js#L1908-L1923).** The entropy condition (ii) can fail on **every positive-weight outcome of every circuit** even when both faces of the interface between $B$ and $C$ have exactly $|\partial A|$ sites. This refutes the conjunction for both gate laws. The separate moment question (i) remains open here.
 
-The [review of issue #143](https://github.com/jpbruneton/open_quantum_problems/issues/143#issuecomment-7814374685) accepted the [original small-$C$ example](https://github.com/Kuprel/oqm-a43/tree/0c25a630e38fb32d46dc8e58fe02d611e435ae3d) as a correction and required an interface of order at least $|\partial A|$. The [new submission](https://github.com/jpbruneton/open_quantum_problems/issues/155) addresses that condition. The [catalogue](https://openquantumproblems.com/p/A43) determines its own status and badge.
+The [review of issue #143](https://github.com/jpbruneton/open_quantum_problems/issues/143#issuecomment-7814374685) accepted the [original example](https://github.com/Kuprel/oqm-a43/tree/0c25a630e38fb32d46dc8e58fe02d611e435ae3d) with small $C$ as a correction and required an interface of order at least $|\partial A|$. The [new submission](https://github.com/jpbruneton/open_quantum_problems/issues/155) addresses that condition. The [catalogue](https://openquantumproblems.com/p/A43) determines its own status and badge.
 
 ## Equal boundaries and a short measured separator
 
