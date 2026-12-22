@@ -4,7 +4,7 @@
 
 The [current statement of A43](https://github.com/jpbruneton/open_quantum_problems/blob/38dacfbf/app/data/cat-complexity.js) reads the min-entropy clause (ii) for tripartitions into consecutive full rows, and states the same conjecture for random Clifford gates. That Clifford conjecture is false at every depth. The Haar version stays open.
 
-Take the open grid of side $L=2m^2$ with $C$ the lowest $m$ rows, $B$ the next $m$ rows and $A$ the rest. Then $|\partial A|=L$, $\ell_C=m$ and $\mathrm{dist}(A,C)=m+1$, so the allowed error tends to zero. Fix a depth $d$ and an entropy constant $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For all large $m$, one of $R-1$ fixed positive four-copy observables satisfies, for every relative error $\epsilon<1$,
+Take the open grid of side $L=2m^2$ with $C$ the lowest $m$ rows, $B$ the next $m$ rows and $A$ the rest. Then $|\partial A|=L$, $\ell_C=m$ and $\mathrm{dist}(A,C)=m+1$, so the allowed error tends to zero. Fix a depth $d$ and an entropy constant $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For all large $m$ there are $R-1$ fixed positive four-copy observables such that, on **every Clifford circuit of depth $d$ and every possible outcome**, clause (ii) with constant $c$ implies that at least one of them violates clause (i) at every relative error $\epsilon<1$. Hence, for every law of the circuit, one of the observables satisfies
 
 $$
 \Pr\{\text{(i) holds for this observable and (ii) holds with constant } c\}\le 1-\frac1{R-1}.
@@ -14,17 +14,47 @@ The conjecture needs this probability to tend to one.
 
 | Statement | Lean theorem |
 |---|---|
+| The statement for every circuit and outcome, under an explicit size condition | [`A43.Strip.per_outcome`](A43/Clifford/Main.lean) |
 | The probability bound, for every finite law of depth- $d$ Clifford circuits | [`A43.Strip.uniform_failure`](A43/Clifford/Main.lean) |
 | The conjecture fails at every depth, in both conventions | [`A43.Strip.refutation_every_depth`](A43/Clifford/Main.lean) |
 | No depth threshold exists | [`A43.Strip.refutation`](A43/Clifford/Main.lean) |
 
+**Thicker strips.** The same holds on an open grid of any side $L$ when $B\cup C$ is the lowest $H$ rows, with $C$ below $B$, whenever
+
+$$
+cL\ge 4dH+12d^2+4+d\,(\lfloor L/R\rfloor+1).
+$$
+
+For any fixed ratio $\eta$ with $4d\eta<c$, a constant $R$ makes this true for all large $L$ and all $H\le\eta L$. So $B$ and $C$ can both have heights proportional to $\sqrt n$.
+
+| Statement | Lean theorem |
+|---|---|
+| The statement for every circuit and outcome, under the condition above | [`A43.Thick.per_outcome`](A43/Thick/Main.lean) |
+| The probability bound, for all strips with $H\le\eta L$ at once | [`A43.Thick.uniform_failure`](A43/Thick/Main.lean) |
+| Both conventions fail when $B$ and $C$ have $\lfloor\eta L\rfloor$ rows each, if $8d\eta<c$ and $\eta<\frac12$ | [`A43.Thick.refutation_proportional`](A43/Thick/Main.lean) |
+| At no depth does one constant $c>0$ serve all fixed proportions | [`A43.Thick.refutation`](A43/Thick/Main.lean) |
+
 The two conventions are the catalogue's, where the whole circuit is fixed, and that of [Liu et al., Eq. (1)](https://arxiv.org/pdf/2608.12255v1#page=2), where the gates outside the backward light cone of $A\cup B$ are redrawn inside the ensemble. The proof is formalized from the matrix definitions of Pauli strings, Clifford gates, circuits, Born weights, projected ensembles and the stabilizer Scrooge ensemble.
 
-**Scope.** The strips $B$ and $C$ are thin, of height $m=\Theta(n^{1/4})$. Strips whose heights are proportional to the side of the grid are not covered. The moment clause is not refuted on its own. The paper mentions a companion draft, which is not published here. The Lean proof does not depend on it.
+**Scope.** The heights can be up to a fixed fraction of the side, which depends on $d$ and $c$. Three equal strips are out of reach of this argument. This theorem alone does not refute the moment clause; see the next section. The paper mentions a companion draft, which is not published here. The Lean proof does not depend on it.
 
-Run `lake exe cache get` and then `./verify-clifford.sh`. The last line should be `All 17 dependency checks and the Clifford kernel replay passed.` On a busy machine it took eight minutes.
+Run `lake exe cache get` and then `./verify-clifford.sh`. The last line should be `All 17 dependency checks and the Clifford kernel replay passed.` On a busy machine it took eight minutes. For the thicker strips, run `./verify-thick.sh`. Its last line should be `All 19 dependency checks and the kernel replay passed.` ([log](output/verification-thick.txt))
 
 Anthropic Claude wrote this Lean formalization and the paper, following an argument developed with OpenAI Codex. Neither has been independently reviewed.
+
+## The min-entropy clause holds on strips
+
+[Paper](output/pdf/A43-strip-entropy.pdf) · [Finite checks](check_entropy.py) · [Lean induction step](A43/Frontier.lean) · [Log](output/verification-entropy.txt)
+
+For Haar gates and for uniform Clifford gates in the four repeating matchings of [Liu et al., Fig. 7](https://arxiv.org/pdf/2608.12255v1#page=40), there are absolute constants $d_0,b_0,L_0$ and $\gamma>0$ with the following property. If the depth is at least $d_0$, the side $L$ is at least $L_0$, and $B$ and $C$ have at least $b_0$ rows, then
+
+$$
+\Pr\left\{S_\infty(\rho_A)<\frac{\gamma}{2\log2}\,|\partial A|\right\}\le e^{-\gamma|\partial A|/2}.
+$$
+
+This is clause (ii) of A43 for strips. Together with the Clifford theorem above, it shows that the Clifford moment clause (i) fails on its own at every depth $d\ge d_0$, also on the thicker strips. The Haar moment clause stays open.
+
+The proof is on paper. Lean checks only one finite induction inequality, and the constants give no useful value for the critical depth. OpenAI Codex developed the proof. Anthropic Claude checked it and edited the text. No one outside the project has reviewed it. Run `./verify-entropy.sh` for the finite checks and the Lean step.
 
 ---
 

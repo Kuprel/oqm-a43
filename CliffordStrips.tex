@@ -27,6 +27,8 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\ket}[1]{|#1\rangle}
 \newcommand{\checked}[1]{{\small\nolinkurl{#1}}}
+% Same style, for the declarations of Section 10, which verify-thick.sh checks.
+\newcommand{\thick}[1]{{\small\nolinkurl{#1}}}
 \begin{document}
 \color{ink}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
@@ -34,7 +36,7 @@
 \setlength{\abovedisplayshortskip}{2pt}
 \setlength{\belowdisplayshortskip}{3pt}
 \titleline{The Clifford Scrooge conjecture fails on three strips}
-{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft with a complete Lean proof\quad $\cdot$\quad 19 December 2026\par}
+{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft with a complete Lean proof\quad $\cdot$\quad 19 December 2026, revised 22 December\par}
 
 The catalogue entry A43 now reads the min-entropy clause only for strip tripartitions, and states the same conjecture for random Clifford gates with the stabilizer Scrooge ensemble. For that Clifford version on strips, we show that both clauses cannot hold together at any depth. This holds in the catalogue's convention, where the whole circuit is fixed, and in the convention of \paper{2}{Liu et al., Eq.~(1)}, where the gates outside the backward light cone of $A\cup B$ are resampled inside the ensemble. Every step is checked in Lean~4 with Mathlib from the matrix definitions, with only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It completes Section~7 of the companion draft \emph{Three strips refute the Clifford Scrooge hypothesis}, where the stabilizer and circuit reductions were proved on paper.
 
@@ -114,7 +116,27 @@ Eq.~(1) fixes one outcome $x_C$ and notes that the ensemble does not depend on i
 
 \lead{Relation to the companion draft.} The cut selection and the gap follow its Section~7. The rank comparisons, the product structure and the light cone are now derived. The ideal score is bounded through (1) instead of computed from Lemma~2 of Liu et al. For the fixed convention alone, its Section~8 gives a shorter two-copy argument on any geometry. That argument cannot handle a fresh suffix, which is where the strips are needed.
 
-\lead{Not covered.} The Haar version is untouched. The purity identity of Section~3 fails for non-stabilizer states. We formalized Definition~3 of Liu et al.\ directly and did not formalize their Lemma~3. The grid has open boundaries. The family is thin: $\ell_C=\dist(A,C)-1=m=\Theta(n^{1/4})$ while $|\partial A|=\Theta(\sqrt n)$. The catalogue's error bound tends to zero on this family, so the conjecture applies to it. Strips whose heights are comparable to $\sqrt n$ are not addressed. Nor is the moment clause alone on outcomes with low min-entropy.
+\lead{Not covered.} The Haar version is untouched. The purity identity of Section~3 fails for non-stabilizer states. We formalized Definition~3 of Liu et al.\ directly and did not formalize their Lemma~3. The grid has open boundaries. The family of Section~1 is thin: $\ell_C=\dist(A,C)-1=m=\Theta(n^{1/4})$ while $|\partial A|=\Theta(\sqrt n)$. The catalogue's error bound tends to zero on this family, so the conjecture applies to it. Section~10 covers heights up to a fixed fraction of $\sqrt n$. The moment clause alone is not addressed on outcomes with low min-entropy.
+\newpage
+\titleline{Thicker strips}
+\heading{10\quad Heights proportional to the side}
+This section is checked in Lean too, in \nolinkurl{A43/Thick}, except for its last paragraph. Take an open grid of any side $L$ and let $B\cup C$ be its lowest $H$ rows, $0<H<L$, with $C$ below $B$ and $A$ the remaining rows. Sections 2--4 do not depend on the geometry. The other steps change as follows.
+
+\lead{Splitting the gates.} In Section~5 replace $2m$ by $H$. A gate of $V$ then has a site in row $y$ with $y+\ell+1<H+d$, so $V$ acts on the rows below $H+d$. A gate of $W$ at layer $\ell$ has both sites in rows at least $H+d-\ell-1\ge H$, so $W$ still acts inside $A$ (\thick{A43.Thick.evolve_split}, \thick{A43.Thick.Rest_sites}). A vertical line crosses at most $d(H+d)$ gates of $V$ and at most $d^2$ gates of $W$ (\thick{A43.Thick.V_cross}, \thick{A43.Thick.Rest_cross}). The gates outside the light cone of $A\cup B$ act only on $C$, so they still belong to $V$ (\thick{A43.Thick.noncone_sites}).
+
+\lead{One cut.} Section~6 holds with $Q=2d(H+d)$ and $P=Q+4d^2+2$ (\thick{A43.Thick.gap}).
+
+\lead{Finding the cut.} Still only $d$ rows of $A$ differ from $\ket0$ in $\psi_V$. Section~7 therefore holds with the same $w$ (\thick{A43.Thick.block_card}, \thick{A43.Thick.sweep}), and its condition $cL\ge2P+w$ reads
+\[
+   cL\ \ge\ 4dH+12d^2+4+d\,(\lfloor L/R\rfloor+1). \tag{2}
+\]
+Under (2), on every circuit of depth $d$ and every outcome with $S_\infty(\rho)\ge cL$, one of the $R-1$ internal tests fails at every relative error $\epsilon<1$ (\thick{A43.Thick.per_outcome}).
+
+\lead{Consequence.} Fix $d\ge0$, a ratio $\eta$ with $4d\eta<c$ and an integer $R\ge2$ with $R>d/(c-4d\eta)$. Then (2) holds for all large $L$ and all $H\le\eta L$ at once (\thick{A43.Thick.big_eventually}), and the probability bound of Section~1 follows with this $R$ (\thick{A43.Thick.uniform_failure}). So both conventions fail along every family of strips with $L\to\infty$ and $H\le\eta L$ (\thick{A43.Thick.refutation_family}). In particular $B$ and $C$ may have $\lfloor\eta L\rfloor$ rows each if $8d\eta<c$ and $\eta<\frac12$ (\thick{A43.Thick.refutation_proportional}). For $d\ge1$ and $c<8d$ this allows $\lfloor cL/(16d)\rfloor$ rows each (\thick{A43.Thick.refutation_sixteenth}). Both heights are then proportional to $\sqrt n$, and the error allowed by the catalogue is $\mathrm{poly}(n)e^{-\Omega(\sqrt n)}$. Hence at no depth does one entropy constant $c>0$ serve all fixed proportions (\thick{A43.Thick.refutation_every_depth}, \thick{A43.Thick.refutation}). For one given proportion $\eta$, constants $c\le8d\eta$ are not excluded.
+
+\lead{Checked.} The case $L=2m^2$, $H=2m$ gives back \checked{A43.Strip.per_outcome} and the refutation of Section~1, with unchanged statements (\thick{A43.Thick.thin_per_outcome} and \thick{A43.Thick.thin_refutation_every_depth}). Running \texttt{verify-thick.sh} makes the checks of Section~9 for the three modules of this section and for every declaration named in it.
+
+\lead{Limit of the argument (on paper).} Three equal strips have $H=2L/3$, and (2) would need $c>8d/3$. No circuit has that much entropy. At most $dL$ gates join $A$ to $B$, and each raises the Schmidt rank by a factor at most $4$, so $S_\infty(\rho)\le2dL$. Equal strips need another idea.
 
 \subcaption{Claude Code (Anthropic) wrote the Lean formalization and this note. Neither has been independently reviewed.}
 

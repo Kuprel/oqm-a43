@@ -1,0 +1,10 @@
+# ./verify-entropy.sh on Linux x86_64, 22 December 2026
+Signed interfaces passed for all 4096 colorings and 652 oriented paths.
+Paired Pauli propagation and swap domination passed on 64 restricted tests.
+All 350 frontier removals passed with exact rational weights.
+All 40 entangled inputs matched the filtered readout for the nine product bases.
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [3006/3006] Built A43.Frontier (4.9s)
+Build completed successfully (3006 jobs).
+'A43.Frontier.induction_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+The finite checks and the Lean induction step passed.

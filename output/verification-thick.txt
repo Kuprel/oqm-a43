@@ -1,0 +1,328 @@
+# Verification of the refutation on strips of any height
+# ./verify-thick.sh on Linux x86_64, 22 December 2026. Linter warnings and their hints are removed.
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+⚠ [2697/2717] Replayed A43.Clifford.Symplectic
+⚠ [2708/2717] Replayed A43.Clifford.Bridge
+⚠ [2710/2717] Replayed A43.Clifford.Product
+⚠ [2712/2717] Replayed A43.Clifford.Scrooge
+⚠ [2713/2717] Replayed A43.Clifford.Comparison
+Build completed successfully (2717 jobs).
+structure A43.Thick.Shape : Type
+number of parameters: 0
+fields:
+  A43.Thick.Shape.L : ℕ
+  A43.Thick.Shape.h : ℕ
+  A43.Thick.Shape.H : ℕ
+  A43.Thick.Shape.le : self.h ≤ self.H
+constructor:
+  A43.Thick.Shape.mk (L h H : ℕ) (le : h ≤ H) : A43.Thick.Shape
+def A43.Thick.A : (m : A43.Thick.Shape) → Finset (A43.Thick.Point m) :=
+fun m => {p | m.H ≤ ↑p.2}
+def A43.Thick.B : (m : A43.Thick.Shape) → Finset (A43.Thick.Point m) :=
+fun m => {p | m.h ≤ ↑p.2 ∧ ↑p.2 < m.H}
+def A43.Thick.C : (m : A43.Thick.Shape) → Finset (A43.Thick.Point m) :=
+fun m => {p | ↑p.2 < m.h}
+def A43.Thick.branchOf : {m : A43.Thick.Shape} →
+  List (A43.Circuit.Layer m.L) →
+    (↥(A43.Thick.B m) → Bool) → Matrix (↥(A43.Thick.A m) → Bool) (↥(A43.Thick.C m) → Bool) ℂ :=
+fun {m} ls x =>
+  A43.Circuit.branch (A43.Thick.A m) (A43.Thick.C m) (A43.Circuit.evolve ls A43.Circuit.vacuum)
+    (A43.Circuit.extend (A43.Thick.B m) x)
+@[reducible] def A43.Thick.Obs : A43.Thick.Shape → Type :=
+fun m => Matrix (Fin 4 → A43.Circuit.Word ↥(A43.Thick.A m)) (Fin 4 → A43.Circuit.Word ↥(A43.Thick.A m)) ℂ
+def A43.Thick.Good : (m : A43.Thick.Shape) →
+  ℝ → ℝ → ℂ → ℂ → Matrix (↥(A43.Thick.A m) → Bool) (↥(A43.Thick.A m) → Bool) ℂ → Prop :=
+fun m c ε χE χD ρ => ‖χE - χD‖ ≤ ε * ‖χD‖ ∧ c * ↑(A43.boundary (A43.Thick.A m)).card ≤ A43.minEntropy ρ
+def A43.Thick.fixedMass : {m : A43.Thick.Shape} → ℝ → ℝ → List (A43.Circuit.Layer m.L) → A43.Thick.Obs m → ℝ :=
+fun {m} c ε ls O =>
+  ∑ x,
+    if
+        A43.Thick.Good m c ε (A43.Clifford.ensembleMoment 4 O (A43.Thick.branchOf ls x))
+          (A43.Clifford.scrooge 4 O (A43.background (A43.Thick.branchOf ls x)))
+          (A43.background (A43.Thick.branchOf ls x)) then
+      A43.weight (A43.Thick.branchOf ls x)
+    else 0
+def A43.Thick.freshMass : {m : A43.Thick.Shape} →
+  ℝ →
+    ℝ →
+      List (A43.Circuit.Layer m.L) →
+        {Ω' : Type} → [Fintype Ω'] → (Ω' → ℝ) → (Ω' → List (A43.Circuit.Layer m.L)) → A43.Thick.Obs m → ℝ :=
+fun {m} c ε ls {Ω'} [Fintype Ω'] ν ls' O =>
+  ∑ x,
+    if
+        A43.Thick.Good m c ε (∑ ω', ↑(ν ω') * A43.Clifford.ensembleMoment 4 O (A43.Thick.branchOf (ls' ω') x))
+          (A43.Clifford.scrooge 4 O (A43.background (A43.Thick.branchOf ls x)))
+          (A43.background (A43.Thick.branchOf ls x)) then
+      A43.weight (A43.Thick.branchOf ls x)
+    else 0
+def A43.Thick.fixedAt : (ℕ → A43.Thick.Shape) → ℝ → ℕ → Prop :=
+fun s c d =>
+  ∃ ε,
+    Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        ∃ Ω x μ ls,
+          (∀ (ω : Ω), 0 ≤ μ ω) ∧
+            ∑ ω, μ ω = 1 ∧
+              (∀ (ω : Ω), A43.Strip.Valid d (ls ω)) ∧
+                ∀ (O : A43.Thick.Obs (s i)),
+                  Matrix.PosSemidef O → 1 - ε i ≤ ∑ ω, μ ω * A43.Thick.fixedMass c (ε i) (ls ω) O
+def A43.Thick.freshAt : (ℕ → A43.Thick.Shape) → ℝ → ℕ → Prop :=
+fun s c d =>
+  ∃ ε,
+    Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        ∃ Ω x μ ls Ω' x_1 ν ls',
+          (∀ (ω : Ω), 0 ≤ μ ω) ∧
+            ∑ ω, μ ω = 1 ∧
+              (∀ (ω : Ω), A43.Strip.Valid d (ls ω)) ∧
+                (∀ (ω : Ω) (ω' : Ω'), 0 ≤ ν ω ω') ∧
+                  (∀ (ω : Ω), ∑ ω', ν ω ω' = 1) ∧
+                    (∀ (ω : Ω) (ω' : Ω'),
+                        A43.Strip.Valid d (ls' ω ω') ∧
+                          A43.Strip.Resample (ls ω) (ls' ω ω') (A43.Thick.A (s i) ∪ A43.Thick.B (s i))) ∧
+                      ∀ (O : A43.Thick.Obs (s i)),
+                        Matrix.PosSemidef O → 1 - ε i ≤ ∑ ω, μ ω * A43.Thick.freshMass c (ε i) (ls ω) (ν ω) (ls' ω) O
+def A43.Thick.proportional : ℝ → ℕ → A43.Thick.Shape :=
+fun η L => { L := L, h := ⌊η * ↑L⌋₊, H := 2 * ⌊η * ↑L⌋₊, le := ⋯ }
+def A43.Thick.fixedClaim : Prop :=
+∃ d₀, ∀ d > d₀, ∃ c > 0, ∀ (η : ℝ), 0 < η → 2 * η < 1 → A43.Thick.fixedAt (A43.Thick.proportional η) c d
+def A43.Thick.freshClaim : Prop :=
+∃ d₀, ∀ d > d₀, ∃ c > 0, ∀ (η : ℝ), 0 < η → 2 * η < 1 → A43.Thick.freshAt (A43.Thick.proportional η) c d
+def A43.Thick.thin : ℕ → A43.Thick.Shape :=
+fun m => { L := A43.Comb.L m, h := m, H := 2 * m, le := ⋯ }
+def A43.Thick.P : A43.Thick.Shape → ℕ → ℕ :=
+fun m d => A43.Thick.Q m d + 4 * d ^ 2 + 2
+def A43.Thick.Q : A43.Thick.Shape → ℕ → ℕ :=
+fun m d => 2 * d * (m.H + d)
+A43.Thick.strips {m : A43.Thick.Shape} (h0 : 0 < m.H) (hl : m.H < m.L) :
+  Disjoint (A43.Thick.A m) (A43.Thick.B m) ∧
+    Disjoint (A43.Thick.B m) (A43.Thick.C m) ∧
+      Disjoint (A43.Thick.A m) (A43.Thick.C m) ∧
+        A43.Thick.A m ∪ A43.Thick.B m ∪ A43.Thick.C m = Finset.univ ∧
+          A43.square m.L 0 m.h ⊆ A43.Thick.C m ∧
+            (∀ u ∈ A43.Thick.A m, ∀ v ∈ A43.Thick.C m, m.H - m.h + 1 ≤ A43.gridDist u v) ∧
+              (A43.boundary (A43.Thick.A m)).card = m.L
+A43.Thick.evolve_split (m : A43.Thick.Shape) (d : ℕ) (ls : List (A43.Circuit.Layer m.L))
+  (φ : A43.Circuit.Wave (A43.Thick.Point m)) :
+  A43.Circuit.evolve ls φ =
+    A43.Circuit.run (A43.Thick.gatesRest m d ls)
+      (A43.Circuit.run (A43.Thick.gatesT m d ls) (A43.Circuit.run (A43.Thick.gatesV m d ls) φ))
+A43.Thick.V_cross {m : A43.Thick.Shape} {d : ℕ} {ls : List (A43.Circuit.Layer m.L)} (hd : ls.length ≤ d) (c : ℕ) :
+  (List.filter (A43.Circuit.Gate.crosses (A43.Thick.left m c)) (A43.Thick.gatesV m d ls)).length ≤ d * (m.H + d)
+A43.Thick.Rest_cross {m : A43.Thick.Shape} {d : ℕ} {ls : List (A43.Circuit.Layer m.L)} (hd : ls.length ≤ d) (c : ℕ) :
+  (List.filter (A43.Circuit.Gate.crosses (A43.Thick.left m c)) (A43.Thick.gatesRest m d ls)).length ≤ d ^ 2
+A43.Thick.gap {m : A43.Thick.Shape} {d R j : ℕ} {ls : List (A43.Circuit.Layer m.L)} (hls : A43.Strip.Valid d ls)
+  {x : ↥(A43.Thick.B m) → Bool} (hw : 0 < A43.weight (A43.Thick.branchOf ls x))
+  (hE : A43.Clifford.pur (A43.Clifford.lift (A43.Thick.Ecut m R j)) (A43.Thick.psiV m d ls x) ≤ (2 ^ A43.Thick.P m d)⁻¹)
+  (hF :
+    A43.Clifford.pur (A43.Clifford.lift (A43.Thick.Ecut m R j)ᶜ) (A43.Thick.psiV m d ls x) ≤ (2 ^ A43.Thick.P m d)⁻¹) :
+  ∃ κ,
+    0 < κ ∧
+      (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+              (A43.background (A43.Thick.branchOf ls x))).im =
+          0 ∧
+        0 ≤
+            (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+                (A43.background (A43.Thick.branchOf ls x))).re ∧
+          2 *
+                (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+                    (A43.background (A43.Thick.branchOf ls x))).re ≤
+              κ ∧
+            ∀ (ls' : List (A43.Circuit.Layer m.L)),
+              A43.Strip.Valid d ls' →
+                A43.Strip.Resample ls ls' (A43.Thick.A m ∪ A43.Thick.B m) →
+                  (A43.Clifford.ensembleMoment 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+                          (A43.Thick.branchOf ls' x)).im =
+                      0 ∧
+                    κ ≤
+                      (A43.Clifford.ensembleMoment 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+                          (A43.Thick.branchOf ls' x)).re
+A43.Thick.sweep {m : A43.Thick.Shape} {d R : ℕ} (hR : 1 ≤ R) {ls : List (A43.Circuit.Layer m.L)}
+  (hls : A43.Strip.Valid d ls) {x : ↥(A43.Thick.B m) → Bool} (hw : 0 < A43.weight (A43.Thick.branchOf ls x)) {c : ℝ}
+  (hent : c * ↑m.L ≤ A43.minEntropy (A43.background (A43.Thick.branchOf ls x)))
+  (hbig : ↑(2 * A43.Thick.P m d + d * (m.L / R + 1)) ≤ c * ↑m.L) :
+  ∃ j,
+    1 ≤ j ∧
+      j < R ∧
+        A43.Clifford.pur (A43.Clifford.lift (A43.Thick.Ecut m R j)) (A43.Thick.psiV m d ls x) ≤
+            (2 ^ A43.Thick.P m d)⁻¹ ∧
+          A43.Clifford.pur (A43.Clifford.lift (A43.Thick.Ecut m R j)ᶜ) (A43.Thick.psiV m d ls x) ≤
+            (2 ^ A43.Thick.P m d)⁻¹
+A43.Thick.big_eventually (d : ℕ) {R : ℕ} {c η : ℝ} (hη : 4 * ↑d * η < c) (hR : ↑d / (c - 4 * ↑d * η) < ↑R) :
+  ∀ᶠ (L : ℕ) in Filter.atTop,
+    ∀ (m : A43.Thick.Shape), m.L = L → ↑m.H ≤ η * ↑m.L → ↑(2 * A43.Thick.P m d + d * (m.L / R + 1)) ≤ c * ↑m.L
+A43.Thick.count_bound {m : A43.Thick.Shape} {d R : ℕ} (h0 : 0 < m.H) (hl : m.H < m.L) (hR : 2 ≤ R) {c ε : ℝ}
+  (hε : ε < 1) (hbig : ↑(2 * A43.Thick.P m d + d * (m.L / R + 1)) ≤ c * ↑m.L) {ls : List (A43.Circuit.Layer m.L)}
+  (hls : A43.Strip.Valid d ls) {Ω' : Type} [Fintype Ω'] (ν : Ω' → ℝ) (hν : ∀ (ω' : Ω'), 0 ≤ ν ω') (hν1 : ∑ ω', ν ω' = 1)
+  (ls' : Ω' → List (A43.Circuit.Layer m.L))
+  (hls' : ∀ (ω' : Ω'), A43.Strip.Valid d (ls' ω') ∧ A43.Strip.Resample ls (ls' ω') (A43.Thick.A m ∪ A43.Thick.B m)) :
+  ∑ j ∈ Finset.Ico 1 R, A43.Thick.freshMass c ε ls ν ls' (A43.Clifford.test (A43.Thick.Ecut m R j)) ≤ ↑R - 2
+A43.Thick.fixedAt_freshAt {s : ℕ → A43.Thick.Shape} {c : ℝ} {d : ℕ} (h : A43.Thick.fixedAt s c d) :
+  A43.Thick.freshAt s c d
+A43.Thick.per_outcome {m : A43.Thick.Shape} {d R : ℕ} (h0 : 0 < m.H) (hl : m.H < m.L) (hR : 2 ≤ R)
+  {ls : List (A43.Circuit.Layer m.L)} (hls : A43.Strip.Valid d ls) (x : ↥(A43.Thick.B m) → Bool)
+  (hw : 0 < A43.weight (A43.Thick.branchOf ls x)) {c ε : ℝ} (hε : ε < 1)
+  (hbig : ↑(2 * A43.Thick.P m d + d * (m.L / R + 1)) ≤ c * ↑m.L) {Ω' : Type} [Fintype Ω'] (ν : Ω' → ℝ)
+  (hν : ∀ (ω' : Ω'), 0 ≤ ν ω') (hν1 : ∑ ω', ν ω' = 1) (ls' : Ω' → List (A43.Circuit.Layer m.L))
+  (hls' : ∀ (ω' : Ω'), A43.Strip.Valid d (ls' ω') ∧ A43.Strip.Resample ls (ls' ω') (A43.Thick.A m ∪ A43.Thick.B m)) :
+  ∃ j,
+    1 ≤ j ∧
+      j < R ∧
+        ¬A43.Thick.Good m c ε
+            (∑ ω',
+              ↑(ν ω') *
+                A43.Clifford.ensembleMoment 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+                  (A43.Thick.branchOf (ls' ω') x))
+            (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Thick.Ecut m R j))
+              (A43.background (A43.Thick.branchOf ls x)))
+            (A43.background (A43.Thick.branchOf ls x))
+A43.Thick.uniform_failure (d : ℕ) {R : ℕ} {c η : ℝ} (hη : 4 * ↑d * η < c) (hR2 : 2 ≤ R)
+  (hR : ↑d / (c - 4 * ↑d * η) < ↑R) :
+  ∀ᶠ (L : ℕ) in Filter.atTop,
+    ∀ (m : A43.Thick.Shape),
+      m.L = L →
+        0 < m.H →
+          m.H < m.L →
+            ↑m.H ≤ η * ↑m.L →
+              ∀ ε < 1,
+                ∀ {Ω : Type} [inst : Fintype Ω] (μ : Ω → ℝ) (ls : Ω → List (A43.Circuit.Layer m.L)) {Ω' : Type}
+                  [inst_1 : Fintype Ω'] (ν : Ω → Ω' → ℝ) (ls' : Ω → Ω' → List (A43.Circuit.Layer m.L)),
+                  (∀ (ω : Ω), 0 ≤ μ ω) →
+                    ∑ ω, μ ω = 1 →
+                      (∀ (ω : Ω), A43.Strip.Valid d (ls ω)) →
+                        (∀ (ω : Ω) (ω' : Ω'), 0 ≤ ν ω ω') →
+                          (∀ (ω : Ω), ∑ ω', ν ω ω' = 1) →
+                            (∀ (ω : Ω) (ω' : Ω'),
+                                A43.Strip.Valid d (ls' ω ω') ∧
+                                  A43.Strip.Resample (ls ω) (ls' ω ω') (A43.Thick.A m ∪ A43.Thick.B m)) →
+                              ∃ j,
+                                1 ≤ j ∧
+                                  j < R ∧
+                                    ∑ ω,
+                                        μ ω *
+                                          A43.Thick.freshMass c ε (ls ω) (ν ω) (ls' ω)
+                                            (A43.Clifford.test (A43.Thick.Ecut m R j)) ≤
+                                      1 - 1 / (↑R - 1)
+A43.Thick.refutation_family (s : ℕ → A43.Thick.Shape) (d : ℕ) {c η : ℝ} (hη : 4 * ↑d * η < c)
+  (hL : Filter.Tendsto (fun i => (s i).L) Filter.atTop Filter.atTop)
+  (hs : ∀ᶠ (i : ℕ) in Filter.atTop, 0 < (s i).H ∧ (s i).H < (s i).L ∧ ↑(s i).H ≤ η * ↑(s i).L) :
+  ¬A43.Thick.fixedAt s c d ∧ ¬A43.Thick.freshAt s c d
+A43.Thick.proportional_strips {η : ℝ} (h0 : 0 < η) (h1 : 2 * η < 1) :
+  ∀ᶠ (L : ℕ) in Filter.atTop,
+    0 < ⌊η * ↑L⌋₊ ∧
+      (A43.Thick.proportional η L).H < L ∧
+        ↑(A43.Thick.proportional η L).H ≤ 2 * η * ↑L ∧
+          A43.square L 0 ⌊η * ↑L⌋₊ ⊆ A43.Thick.C (A43.Thick.proportional η L) ∧
+            (∀ u ∈ A43.Thick.A (A43.Thick.proportional η L),
+                ∀ v ∈ A43.Thick.C (A43.Thick.proportional η L), ⌊η * ↑L⌋₊ + 1 ≤ A43.gridDist u v) ∧
+              (A43.boundary (A43.Thick.A (A43.Thick.proportional η L))).card = L
+A43.Thick.refutation_proportional (d : ℕ) {c η : ℝ} (h0 : 0 < η) (h1 : 2 * η < 1) (hη : 8 * ↑d * η < c) :
+  ¬A43.Thick.fixedAt (A43.Thick.proportional η) c d ∧ ¬A43.Thick.freshAt (A43.Thick.proportional η) c d
+A43.Thick.refutation_sixteenth {d : ℕ} (hd : 1 ≤ d) {c : ℝ} (hc : 0 < c) (hcd : c < 8 * ↑d) :
+  ¬A43.Thick.fixedAt (A43.Thick.proportional (c / (16 * ↑d))) c d ∧
+    ¬A43.Thick.freshAt (A43.Thick.proportional (c / (16 * ↑d))) c d
+A43.Thick.refutation_every_depth (d : ℕ) {c : ℝ} (hc : 0 < c) :
+  ∃ η,
+    0 < η ∧
+      2 * η < 1 ∧ ¬A43.Thick.fixedAt (A43.Thick.proportional η) c d ∧ ¬A43.Thick.freshAt (A43.Thick.proportional η) c d
+A43.Thick.refutation : ¬A43.Thick.fixedClaim ∧ ¬A43.Thick.freshClaim
+A43.Thick.thin_per_outcome {m d R : ℕ} (hm : 3 ≤ m) (hR : 2 ≤ R) {ls : List (A43.Circuit.Layer (A43.Comb.L m))}
+  (hls : A43.Strip.Valid d ls) (x : ↥(A43.Strip.B m) → Bool) (hw : 0 < A43.weight (A43.Strip.branchOf ls x)) {c ε : ℝ}
+  (hε : ε < 1) (hbig : ↑(2 * A43.Strip.P m d + d * (A43.Comb.L m / R + 1)) ≤ c * ↑(A43.Comb.L m)) {Ω' : Type}
+  [Fintype Ω'] (ν : Ω' → ℝ) (hν : ∀ (ω' : Ω'), 0 ≤ ν ω') (hν1 : ∑ ω', ν ω' = 1)
+  (ls' : Ω' → List (A43.Circuit.Layer (A43.Comb.L m)))
+  (hls' : ∀ (ω' : Ω'), A43.Strip.Valid d (ls' ω') ∧ A43.Strip.Resample ls (ls' ω') (A43.Strip.A m ∪ A43.Strip.B m)) :
+  ∃ j,
+    1 ≤ j ∧
+      j < R ∧
+        ¬A43.Strip.Good m c ε
+            (∑ ω',
+              ↑(ν ω') *
+                A43.Clifford.ensembleMoment 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+                  (A43.Strip.branchOf (ls' ω') x))
+            (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+              (A43.background (A43.Strip.branchOf ls x)))
+            (A43.background (A43.Strip.branchOf ls x))
+A43.Thick.thin_refutation_every_depth (d : ℕ) : ¬A43.Strip.fixedAt d ∧ ¬A43.Strip.freshAt d
+'A43.Thick.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.evolve_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.V_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.Rest_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.big_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.fixedAt_freshAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.per_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.uniform_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.refutation_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.proportional_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.refutation_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.refutation_sixteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.refutation_every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.thin_per_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Thick.thin_refutation_every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A43.Basic
+auditing A43.Grid
+auditing A43.State
+auditing A43.Rank
+auditing A43.Circuit
+auditing A43.Cut
+auditing A43.Clifford.Reorder
+auditing A43.Clifford.Pauli
+auditing A43.Clifford.Symplectic
+auditing A43.BranchMass
+auditing A43.Born
+auditing A43.CircuitMass
+auditing A43.Clifford.Discrete
+auditing A43.Clifford.Flat
+auditing A43.Clifford.GateRank
+auditing A43.Comb
+auditing A43.Clifford.Geometry
+auditing A43.Thick.Geometry
+auditing A43.Clifford.Bridge
+auditing A43.Clifford.Purity
+auditing A43.Clifford.Product
+auditing A43.Clifford.Moment
+auditing A43.Clifford.Scrooge
+auditing A43.Clifford.Comparison
+auditing A43.Thick.Comparison
+auditing A43.Clifford.Gates
+auditing A43.Clifford.Main
+auditing A43.Thick.Main
+Checked 1525 declarations in 28 modules.
+replaying A43.Thick.Main
+replaying A43.Thick.Geometry
+replaying A43.Thick.Comparison
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Project modules in the closure: 28, declarations: 1525
+A43.Thick.per_outcome: 37344 reachable constants, 27204 theorems, 8172 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.uniform_failure: 37400 reachable constants, 27247 theorems, 8185 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.refutation_family: 37422 reachable constants, 27266 theorems, 8188 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.proportional_strips: 13467 reachable constants, 8618 theorems, 3696 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.refutation_proportional: 37436 reachable constants, 27279 theorems, 8189 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.refutation_sixteenth: 37438 reachable constants, 27281 theorems, 8189 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.refutation_every_depth: 37438 reachable constants, 27281 theorems, 8189 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.refutation: 37442 reachable constants, 27283 theorems, 8191 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.thin_per_outcome: 37382 reachable constants, 27227 theorems, 8187 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Thick.thin_refutation_every_depth: 37467 reachable constants, 27292 theorems, 8207 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+The refutation reaches all 39 model declarations.
+Checked 18 references in CliffordStrips.tex against the dependency graph.
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 37495 declarations.
+All 19 dependency checks and the kernel replay passed.
