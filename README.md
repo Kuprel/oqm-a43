@@ -1,4 +1,34 @@
-# A43 · A moving cut for the Scrooge entropy bound
+# A43 · Counterexamples to the Scrooge hypothesis
+
+**22 December 2026: the Clifford version fails on three consecutive strips.** [Paper](output/pdf/A43-clifford-strips.pdf) · [Lean statement and proof](A43/Clifford/Main.lean) · [Verification log](output/verification-clifford.txt)
+
+The [current statement of A43](https://github.com/jpbruneton/open_quantum_problems/blob/38dacfbf/app/data/cat-complexity.js) reads the min-entropy clause (ii) for tripartitions into consecutive full rows, and states the same conjecture for random Clifford gates. That Clifford conjecture is false at every depth. The Haar version stays open.
+
+Take the open grid of side $L=2m^2$ with $C$ the lowest $m$ rows, $B$ the next $m$ rows and $A$ the rest. Then $|\partial A|=L$, $\ell_C=m$ and $\mathrm{dist}(A,C)=m+1$, so the allowed error tends to zero. Fix a depth $d$ and an entropy constant $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For all large $m$, one of $R-1$ fixed positive four-copy observables satisfies, for every relative error $\epsilon<1$,
+
+$$
+\Pr\{\text{(i) holds for this observable and (ii) holds with constant } c\}\le 1-\frac1{R-1}.
+$$
+
+The conjecture needs this probability to tend to one.
+
+| Statement | Lean theorem |
+|---|---|
+| The probability bound, for every finite law of depth- $d$ Clifford circuits | [`A43.Strip.uniform_failure`](A43/Clifford/Main.lean) |
+| The conjecture fails at every depth, in both conventions | [`A43.Strip.refutation_every_depth`](A43/Clifford/Main.lean) |
+| No depth threshold exists | [`A43.Strip.refutation`](A43/Clifford/Main.lean) |
+
+The two conventions are the catalogue's, where the whole circuit is fixed, and that of [Liu et al., Eq. (1)](https://arxiv.org/pdf/2608.12255v1#page=2), where the gates outside the backward light cone of $A\cup B$ are redrawn inside the ensemble. The proof is formalized from the matrix definitions of Pauli strings, Clifford gates, circuits, Born weights, projected ensembles and the stabilizer Scrooge ensemble.
+
+**Scope.** The strips $B$ and $C$ are thin, of height $m=\Theta(n^{1/4})$. Strips whose heights are proportional to the side of the grid are not covered. The moment clause is not refuted on its own. The paper mentions a companion draft, which is not published here. The Lean proof does not depend on it.
+
+Run `lake exe cache get` and then `./verify-clifford.sh`. The last line should be `All 17 dependency checks and the Clifford kernel replay passed.` On a busy machine it took eight minutes.
+
+Anthropic Claude wrote this Lean formalization and the paper, following an argument developed with OpenAI Codex. Neither has been independently reviewed.
+
+---
+
+# Earlier result: a moving cut for the entropy bound
 
 **Brett Kuprel** · [Paper](output/pdf/A43-interface.pdf) · [Threshold theorem](A43/Catalogue.lean) · [Finite theorem](A43/Interface.lean) · [Verification](output/verification-interface.txt) · [Additional geometries](output/pdf/A43-supplement.pdf) · [Clifford note](output/pdf/A43-Clifford.pdf)
 

@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.04in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{light}{HTML}{B4E2D9}
+\definecolor{sand}{HTML}{F3C694}
+\definecolor{grid}{HTML}{CFDCDD}
+\definecolor{rust}{HTML}{9E4615}
+\definecolor{slate}{HTML}{435E6A}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={The Clifford Scrooge conjecture fails on three strips},pdfauthor={Brett Kuprel}}
+\pagestyle{empty}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
+\newcommand{\subcaption}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\tile}[3]{\color{#1}\rule{#2\unitlength}{#3\unitlength}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/pdf/2608.12255v1\#page=#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pur}{\operatorname{pur}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\checked}[1]{{\small\nolinkurl{#1}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\titleline{The Clifford Scrooge conjecture fails on three strips}
+{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft with a complete Lean proof\quad $\cdot$\quad 19 December 2026\par}
+
+The catalogue entry A43 now reads the min-entropy clause only for strip tripartitions, and states the same conjecture for random Clifford gates with the stabilizer Scrooge ensemble. For that Clifford version on strips, we show that both clauses cannot hold together at any depth. This holds in the catalogue's convention, where the whole circuit is fixed, and in the convention of \paper{2}{Liu et al., Eq.~(1)}, where the gates outside the backward light cone of $A\cup B$ are resampled inside the ensemble. Every step is checked in Lean~4 with Mathlib from the matrix definitions, with only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It completes Section~7 of the companion draft \emph{Three strips refute the Clifford Scrooge hypothesis}, where the stabilizer and circuit reductions were proved on paper.
+
+\heading{1\quad The statement checked in Lean}
+Take the open square grid of side $L=2m^2$, $m\ge3$, input $\ket{0^n}$, and count rows from zero at the bottom. Put the lowest $m$ rows in $C$, the next $m$ in $B$ and the rest in $A$. Then $|\partial A|=L$, $C$ contains an $m\times m$ square and $\dist(A,C)=m+1$ (\checked{A43.Strip.strips}), so the error $\epsilon=\mathrm{poly}(n)e^{-\Omega(m)}$ allowed by the catalogue tends to zero.
+
+A circuit of depth $d$ is a list of $d$ layers. Each layer is a matching of nearest-neighbour pairs, and each gate is a two-qubit unitary that conjugates every two-qubit Pauli to $\pm$ a Pauli. The uniform brickwork law is one finite law on such circuits. Lean checks that $H$ and $S$ on either qubit, CNOT and SWAP, all their products and all their phase multiples meet this condition (\checked{A43.Clifford.cliffordMat_of_mem_closure}, \checked{A43.Strip.valid_of_generators}). These gates generate the two-qubit Clifford group up to phase. Fix an outcome $x$ on $B$ with positive Born weight. Let $\rho$ be the normalized state of $A$, and let $T(O)$ be the four-copy moment of the projected ensemble obtained by also measuring $C$. For the ideal value $T_*(O)$ we use \paper{34}{Liu et al., Definition~3}: draw a uniform pure stabilizer state $\phi$, retry if $\rho\ket\phi=0$, and output $\rho\ket\phi$ normalized. Lemma~3 there identifies this with their stabilizer Scrooge distribution.
+
+\lead{Theorem} (\checked{A43.Strip.uniform_failure}). Fix $d\ge0$ and $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For every sufficiently large $m$ (the threshold depends only on $d$ and $c$), every finite law of depth-$d$ Clifford circuits and, in the second convention, every law of resampled gates outside the light cone of $A\cup B$, one of $R-1$ fixed positive four-copy observables $O$ on $A$ satisfies, for every $\epsilon<1$,
+\[
+ \Pr_{U,x}\bigl\{\,|T(O)-T_*(O)|\le\epsilon\, T_*(O)\ \text{and}\ S_\infty(\rho)\ge c|\partial A|\,\bigr\}\le1-\frac1{R-1} .
+\]
+Every allowed error $\epsilon_m$ tends to zero, so neither convention holds at any depth (\checked{A43.Strip.refutation_every_depth}). What fails is the conjunction of the two clauses, as the catalogue states them. The Lean hypothesis asks only for $k=4$, one observable at a time, some vanishing error, some finite gate law and some entropy constant, so the conjecture implies it.
+
+The observables are $O_{E_j}$ for $1\le j<R$, where $E_j$ is the part of $A$ left of column $c_j=\lfloor jL/R\rfloor$ and
+\[
+   O_E=2^{-|E|}\sum_{a\in\supp E}P_a^{\otimes4},\qquad O_E^2=2^{|E|}O_E,
+\]
+which is positive (\checked{A43.Clifford.test_posSemidef}).
+\newpage
+\titleline{Purity, rank and the two scores}
+\heading{2\quad Discrete states}
+Pauli labels are pairs $a=(x,z)$ of bit strings, with symplectic form $\omega$. Call an unnormalized state $\psi$ \emph{discrete} if every Pauli mean $\langle\psi|P_a|\psi\rangle$ is $0$ or $\pm\|\psi\|^2$. The vacuum is discrete, and discreteness survives Clifford gates and computational projections (\checked{A43.Clifford.Discrete.act}, \checked{A43.Clifford.Discrete.proj}). For a discrete $\psi\ne0$ the labels with mean $\pm\|\psi\|^2$ form a group $S$ with $S=S^\perp$. For a set $E$ of qubits, put
+\[
+  \pur_E\psi=2^{-|E|}\!\!\sum_{a\in\supp E}\frac{|\langle\psi|P_a|\psi\rangle|^2}{\|\psi\|^4}=2^{-|E|}\,|S\cap\supp E| .
+\]
+This is the purity of the marginal on $E$. A discrete marginal $X$ satisfies $X^2=\lambda X$, so it is a multiple of a projector (\checked{A43.Clifford.flat}). Hence
+\[
+   \pur_E\psi\cdot\rk_E\psi=1,
+\]
+where $\rk_E$ is the Schmidt rank across $E$ (\checked{A43.Clifford.pur_mul_rank}). Counting with characters gives $|S^\perp\cap\supp E|\,|S|=4^{|E|}|S\cap\supp E^c|$ for any subgroup $S$ (\checked{A43.Clifford.card_perp_inter}), and then $\pur_{E^c}=\pur_E$ (\checked{A43.Clifford.pur_compl}). Purity is supermultiplicative over disjoint sets, and qubits frozen in a basis state do not change it (\checked{A43.Clifford.pur_union}, \checked{A43.Clifford.pur_frozen}).
+
+\heading{3\quad The actual score is a purity}
+Fourth powers cancel Pauli phases. For a normalized discrete $\sigma$ the means are $0$ or $\pm1$, so
+\[
+  \tr(O_E\sigma^{\otimes4})=2^{-|E|}\sum_{a\in\supp E}\tr(P_a\sigma)^4=\pur_E\sigma
+\]
+(\checked{A43.Clifford.moment_test_eq}). Thus $T(O_E)$ is the Born average of $\pur_E$ over the completed branches.
+
+\heading{4\quad An upper bound on the Scrooge score}
+Let $\rho$ be a normalized discrete state with stabilizer group $S$. We show
+\[
+  0\le T_*(O_E)\le\pur_E\rho+\pur_{E^c}\rho \tag{1}
+\]
+(\checked{A43.Clifford.scrooge_test}). This weaker form of Eq.~(1) of the companion draft needs neither Lemma~2 of Liu et al.\ nor the design property. Labels in $S$ contribute $1$. Labels outside $S^\perp$ contribute $0$, since then $\rho P_a\rho=0$. For $w\in S^\perp$ the transvection $(1+iP_w)/\sqrt2$ commutes with $\rho$, permutes the accepted stabilizer states and sends label $a$ to $a+\omega(a,w)w$ up to sign. These moves and the trivial relation $a\sim a+s$ for $s\in S$ connect all of $S^\perp\setminus S$ (\checked{A43.Clifford.exists_both}). Every such label therefore has the same mean fourth power $f$ (\checked{A43.Clifford.symmetric}). A pure output has $|\tr(P_a\sigma)|\le1$ and $\sum_a\tr(P_a\sigma)^2=2^n$. Hence $(|S^\perp|-|S|)f\le2^n-|S|$, so $f\le|S|/(2^n+|S|)$. The counting identity of Section~2 turns the contribution of $S^\perp\cap\supp E$ into at most $\pur_{E^c}\rho$.
+\newpage
+\titleline{Three parts of the circuit}
+\heading{5\quad Splitting the gates}
+Sort the gate occurrences $(\ell,g)$, with layer $\ell<d$. Put $(\ell,g)$ in $V$ if a site of $g$ in row $y$ has $y+\ell+1<2m+d$. Put it in $T$ if both sites have rows at least $2m+d+\ell$. The rest form $W$. Both $V$ and $T$ contain every earlier gate that shares a site with one of their gates, so the circuit equals $W\circ T\circ V$ (\checked{A43.Strip.evolve_split}). $V$ acts on the rows below $2m+d$, $T$ on the rows above, and $W$ inside $A$. A vertical line crosses at most $d(2m+d)$ gates of $V$ and at most $d^2$ gates of $W$ (\checked{A43.Strip.V_cross}, \checked{A43.Strip.Rest_cross}).
+
+A gate across a cut multiplies the Schmidt rank by at most $4$, and so does its inverse (\checked{A43.Clifford.rank_run_le}, \checked{A43.Clifford.rank_run_ge}). By Section~2 the same factor bounds purity ratios (\checked{A43.Strip.pur_le_of_rank}).
+
+Write $f$ for $V$ applied to zeros on the low rows and $\Omega$ for $T$ applied to zeros on the high rows. The state after $V$, $T$ and the measurement of $B$ is $\Pi_xf\otimes\Omega$. Let $\psi_V$ be the state after $V$ and the measurement alone. With $E$ left of the cut and $F=A\setminus E$, put $\pi_E=\pur_E\psi_V$ and $\pi_F=\pur_F\psi_V$. Since $\Omega$ is pure on the high rows, its purities on $E$ and on $F$ there agree; call them $\tau$ (\checked{A43.Strip.tau_eq}).
+
+\heading{6\quad The gap at one cut}
+Set $Q=2d(2m+d)$ and $P=Q+4d^2+2$.
+
+\lead{Ideal score.} The marginal of $\rho$ on $E$ has the purity of the branch state on $E$ (\checked{A43.Clifford.purM_gram}). Removing $W$ costs a factor $4^{d^2}$, and the product structure splits off $\tau$ (\checked{A43.Strip.pur_factor}). By (1),
+\[
+  T_*\le4^{d^2}\tau\,(\pi_E+\pi_F).
+\]
+\lead{Actual score.} A completed branch is $W$ applied to $h\otimes\Omega$, where $h$ is $f$ projected on the outcomes of $B\cup C$. These qubits are frozen in $h$, so its purity on $E$ equals its purity on the whole half-plane left of the cut. That purity is at least $1/\rk\ge2^{-Q}$, because only gates of $V$ cross there. Hence every completed branch has purity at least $\kappa=4^{-d^2}2^{-Q}\tau$ on $E$, and $T\ge\kappa$.
+
+If $\pi_E,\pi_F\le2^{-P}$ then $2T_*\le4^{d^2}\tau\,2^{2-P}=\kappa\le T$ (\checked{A43.Strip.gap}). Then $|T-T_*|\ge T_*$, and $T>0$, so relative error $\epsilon<1$ fails (\checked{A43.Strip.fail_of_gap}).
+
+\heading{7\quad Finding the cut}
+Only $d$ rows of $A$ differ from $\ket0$ in $\psi_V$. Moving the cut by one block therefore lowers $\pi$ by a factor at most $2^{-w}$ with $w=d(\lfloor L/R\rfloor+1)$ (\checked{A43.Strip.block_card}). Also $\pi_E\pi_F\le\pur_A\psi_V$ and $S_\infty(\rho)\le-\log_2\pur_A\psi_V$ (\checked{A43.Strip.entropy_le}). Suppose $S_\infty(\rho)\ge cL\ge2P+w$. The first cut with $\pi_{E_j}\le2^{-P}$ is internal, and its complement also has $\pi_F\le2^{-P}$ (\checked{A43.Strip.sweep}). The condition $cL\ge2P+w$ holds for large $m$, since $P=O_d(m)$ and $w\le cL/2+d$ for our $R$. So on every outcome either the entropy clause fails or one internal test fails (\checked{A43.Strip.per_outcome}). Summing over the $R-1$ fixed tests gives the theorem (\checked{A43.Strip.count_bound}, \checked{A43.Strip.uniform_failure}).
+\newpage
+\titleline{Fresh gates outside the light cone}
+\heading{8\quad Both conventions at once}
+Liu et al.\ resample $U_C$, all gates outside the backward light cone of $A\cup B$. In Lean, a gate at layer $\ell$ is in the cone if it touches a site from which $A\cup B$ can be reached through layers $\ell+1,\dots$. A resampled circuit keeps exactly these gates in place and may change all others (\checked{A43.Strip.Resample}). Gates outside the cone act only on $C$ (\checked{A43.Strip.noncone_sites}). Moving them last shows that the Born weight of every outcome on $B$ and the state $\rho$ do not change (\checked{A43.Strip.weight_resample}). The gates of $T$ and $W$ act in $A$, so they lie in the cone and are kept. Only $V$ can change, and the lower bound of Section~6 used nothing about $V$ beyond its crossing count. Hence $T\ge\kappa$ for every resampled circuit, with the same $\kappa$, and also for their average. The fixed convention is the case of no resampling (\checked{A43.Strip.fixedAt_freshAt}).
+
+Eq.~(1) fixes one outcome $x_C$ and notes that the ensemble does not depend on it. As in the companion draft, we average over its Born law given $x_B$. If every outcome gave relative error at most $\epsilon$, so would the average.
+
+\heading{9\quad Scope and verification}
+\lead{Checked.} The theorem is \checked{A43.Strip.uniform_failure} in \nolinkurl{A43/Clifford/Main.lean}. Its consequences \checked{A43.Strip.refutation_every_depth} and \checked{A43.Strip.refutation} refute both conventions. Its proof uses only the definitions of Pauli strings, Clifford gates, circuits, Born weights, projected ensembles, the stabilizer Scrooge sampler and min-entropy. Running \texttt{verify-clifford.sh} builds the fifteen modules and rejects \texttt{sorry}. It prints every axiom report, replays the modules with \texttt{leanchecker}, and replays the dependency closure of the refutation in an empty kernel. It also checks that the statement reaches each model definition and that every declaration named here is in that closure.
+
+\lead{Relation to the companion draft.} The cut selection and the gap follow its Section~7. The rank comparisons, the product structure and the light cone are now derived. The ideal score is bounded through (1) instead of computed from Lemma~2 of Liu et al. For the fixed convention alone, its Section~8 gives a shorter two-copy argument on any geometry. That argument cannot handle a fresh suffix, which is where the strips are needed.
+
+\lead{Not covered.} The Haar version is untouched. The purity identity of Section~3 fails for non-stabilizer states. We formalized Definition~3 of Liu et al.\ directly and did not formalize their Lemma~3. The grid has open boundaries. The family is thin: $\ell_C=\dist(A,C)-1=m=\Theta(n^{1/4})$ while $|\partial A|=\Theta(\sqrt n)$. The catalogue's error bound tends to zero on this family, so the conjecture applies to it. Strips whose heights are comparable to $\sqrt n$ are not addressed. Nor is the moment clause alone on outcomes with low min-entropy.
+
+\subcaption{Claude Code (Anthropic) wrote the Lean formalization and this note. Neither has been independently reviewed.}
+
+{\small Y. Liu, M. McGinley, T. Schuster and D. Gosset. \emph{Conditional dependence and Scrooge ensembles in shallow random quantum circuits}. \href{https://arxiv.org/abs/2608.12255v1}{arXiv:2608.12255v1} (2026).}
+\end{document}

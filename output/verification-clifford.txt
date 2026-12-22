@@ -1,0 +1,356 @@
+# Verification of the Clifford strip refutation
+# ./verify-clifford.sh on Linux x86_64, 22 December 2026. Linter warnings and their hints are removed.
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [2700/2714] Built A43.Clifford.Reorder (6.1s)
+✔ [2701/2714] Built A43.Clifford.Pauli (9.2s)
+⚠ [2702/2714] Built A43.Clifford.Symplectic (3.7s)
+✔ [2703/2714] Built A43.Clifford.Discrete (4.5s)
+✔ [2704/2714] Built A43.Clifford.Flat (5.6s)
+✔ [2705/2714] Built A43.Clifford.Moment (8.2s)
+⚠ [2706/2714] Built A43.Clifford.Bridge (10s)
+✔ [2707/2714] Built A43.Clifford.GateRank (10s)
+⚠ [2708/2714] Built A43.Clifford.Scrooge (12s)
+✔ [2709/2714] Built A43.Clifford.Geometry (12s)
+✔ [2710/2714] Built A43.Clifford.Purity (13s)
+⚠ [2711/2714] Built A43.Clifford.Product (9.8s)
+⚠ [2712/2714] Built A43.Clifford.Comparison (26s)
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [2713/2714] Built A43.Clifford.Gates (181s)
+✔ [2714/2714] Built A43.Clifford.Main (7.4s)
+Build completed successfully (2714 jobs).
+def A43.Clifford.sigma : Bool × Bool → Matrix Bool Bool ℂ :=
+fun p =>
+  Matrix.of fun i j =>
+    if i = j + p.1 then (if (p.1 && p.2) = true then Complex.I else 1) * A43.Clifford.sgn (p.2 && j) else 0
+def A43.Clifford.pauli : {W : Type} →
+  [Fintype W] → A43.Clifford.Label W → Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ :=
+fun {W} [Fintype W] a => Matrix.of fun s t => ∏ w, A43.Clifford.sigma (a.1 w, a.2 w) (s w) (t w)
+def A43.Clifford.pauli2 : Bool × Bool → Bool × Bool → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ :=
+fun p q => Matrix.of fun s t => A43.Clifford.sigma p s.1 t.1 * A43.Clifford.sigma q s.2 t.2
+def A43.Clifford.CliffordMat : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ → Prop :=
+fun G =>
+  G.conjTranspose * G = 1 ∧
+    ∀ (p q : Bool × Bool),
+      ∃ p' q' e, G.conjTranspose * A43.Clifford.pauli2 p q * G = A43.Clifford.sgn e • A43.Clifford.pauli2 p' q'
+def A43.Circuit.Gate.clifford : {W : Type} → A43.Circuit.Gate W → Prop :=
+fun {W} g => g.u ≠ g.v ∧ A43.Clifford.CliffordMat g.mat
+def A43.Strip.Valid : {L : ℕ} → ℕ → List (A43.Circuit.Layer L) → Prop :=
+fun {L} d ls => ls.length = d ∧ ∀ l ∈ ls, ∀ g ∈ l.gates, g.clifford
+def A43.Clifford.kpow : {I : Type} → (k : ℕ) → Matrix I I ℂ → Matrix (Fin k → I) (Fin k → I) ℂ :=
+fun {I} k σ => Matrix.of fun i j => ∏ c, σ (i c) (j c)
+def A43.Clifford.moment : {I : Type} → [Fintype I] → (k : ℕ) → Matrix (Fin k → I) (Fin k → I) ℂ → Matrix I I ℂ → ℂ :=
+fun {I} [Fintype I] k O σ => (O * A43.Clifford.kpow k σ).trace
+def A43.Clifford.ensembleMoment : {I : Type} →
+  [Fintype I] → {J : Type} → [Fintype J] → (k : ℕ) → Matrix (Fin k → I) (Fin k → I) ℂ → Matrix I J ℂ → ℂ :=
+fun {I} [Fintype I] {J} [Fintype J] k O M =>
+  ∑ j, ↑(A43.Born.prob M j) * A43.Clifford.moment k O (A43.background (A43.Born.column M j))
+def A43.Clifford.DiscreteM : {W : Type} →
+  [Fintype W] → [DecidableEq W] → Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ → Prop :=
+fun {W} [Fintype W] [DecidableEq W] X =>
+  ∀ (a : A43.Clifford.Label W),
+    (A43.Clifford.pauli a * X).trace = 0 ∨
+      (A43.Clifford.pauli a * X).trace = X.trace ∨ (A43.Clifford.pauli a * X).trace = -X.trace
+def A43.Clifford.IsStab : {W : Type} →
+  [Fintype W] → [DecidableEq W] → Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ → Prop :=
+fun {W} [Fintype W] [DecidableEq W] ϕ => ϕ.IsHermitian ∧ ϕ * ϕ = ϕ ∧ ϕ.trace = 1 ∧ A43.Clifford.DiscreteM ϕ
+def A43.Clifford.stabStates : {W : Type} →
+  [Fintype W] → [DecidableEq W] → Finset (Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ) :=
+fun {W} [Fintype W] [DecidableEq W] => ⋯.toFinset
+def A43.Clifford.accepted : {W : Type} →
+  [Fintype W] →
+    [DecidableEq W] →
+      Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ →
+        Finset (Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ) :=
+fun {W} [Fintype W] [DecidableEq W] ρ => {ϕ ∈ A43.Clifford.stabStates | (ρ * ϕ * ρ).trace ≠ 0}
+def A43.Clifford.output : {W : Type} →
+  [Fintype W] →
+    [DecidableEq W] →
+      Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ →
+        Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ → Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ :=
+fun {W} [Fintype W] [DecidableEq W] ρ ϕ => (ρ * ϕ * ρ).trace⁻¹ • (ρ * ϕ * ρ)
+def A43.Clifford.scrooge : {W : Type} →
+  [Fintype W] →
+    [DecidableEq W] →
+      (k : ℕ) →
+        Matrix (Fin k → A43.Circuit.Word W) (Fin k → A43.Circuit.Word W) ℂ →
+          Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ → ℂ :=
+fun {W} [Fintype W] [DecidableEq W] k O ρ =>
+  (↑(A43.Clifford.accepted ρ).card)⁻¹ * ∑ ϕ ∈ A43.Clifford.accepted ρ, A43.Clifford.moment k O (A43.Clifford.output ρ ϕ)
+def A43.Strip.A : (m : ℕ) → Finset (A43.Strip.Point m) :=
+fun m => {p | 2 * m ≤ ↑p.2}
+def A43.Strip.B : (m : ℕ) → Finset (A43.Strip.Point m) :=
+fun m => {p | m ≤ ↑p.2 ∧ ↑p.2 < 2 * m}
+def A43.Strip.C : (m : ℕ) → Finset (A43.Strip.Point m) :=
+fun m => {p | ↑p.2 < m}
+def A43.Strip.past : {L : ℕ} → List (A43.Circuit.Layer L) → Finset (A43.Site L) → Finset (A43.Site L) :=
+fun {L} x x_1 => List.brecOn (motive := fun x => Finset (A43.Site L) → Finset (A43.Site L)) x A43.Strip.past._f x_1
+def A43.Strip.inCone : {L : ℕ} →
+  List (A43.Circuit.Layer L) → Finset (A43.Site L) → ℕ × A43.Circuit.Gate (A43.Site L) → Bool :=
+fun {L} ls S x =>
+  decide (x.2.u ∈ A43.Strip.past (List.drop (x.1 + 1) ls) S ∨ x.2.v ∈ A43.Strip.past (List.drop (x.1 + 1) ls) S)
+def A43.Strip.Resample : {L : ℕ} →
+  List (A43.Circuit.Layer L) → List (A43.Circuit.Layer L) → Finset (A43.Site L) → Prop :=
+fun {L} ls ls' S =>
+  ls'.length = ls.length ∧
+    ∀ (ℓ : ℕ) (h : ℓ < ls.length) (h' : ℓ < ls'.length),
+      List.filter (fun g => A43.Strip.inCone ls S (ℓ, g)) ls'[ℓ].gates =
+        List.filter (fun g => A43.Strip.inCone ls S (ℓ, g)) ls[ℓ].gates
+def A43.Strip.branchOf : {m : ℕ} →
+  List (A43.Circuit.Layer (A43.Comb.L m)) →
+    (↥(A43.Strip.B m) → Bool) → Matrix (↥(A43.Strip.A m) → Bool) (↥(A43.Strip.C m) → Bool) ℂ :=
+fun {m} ls x =>
+  A43.Circuit.branch (A43.Strip.A m) (A43.Strip.C m) (A43.Circuit.evolve ls A43.Circuit.vacuum)
+    (A43.Circuit.extend (A43.Strip.B m) x)
+@[reducible] def A43.Strip.Obs : ℕ → Type :=
+fun m => Matrix (Fin 4 → A43.Circuit.Word ↥(A43.Strip.A m)) (Fin 4 → A43.Circuit.Word ↥(A43.Strip.A m)) ℂ
+def A43.Strip.Good : (m : ℕ) → ℝ → ℝ → ℂ → ℂ → Matrix (↥(A43.Strip.A m) → Bool) (↥(A43.Strip.A m) → Bool) ℂ → Prop :=
+fun m c ε χE χD ρ => ‖χE - χD‖ ≤ ε * ‖χD‖ ∧ c * ↑(A43.boundary (A43.Strip.A m)).card ≤ A43.minEntropy ρ
+def A43.Strip.fixedMass : {m : ℕ} → ℝ → ℝ → List (A43.Circuit.Layer (A43.Comb.L m)) → A43.Strip.Obs m → ℝ :=
+fun {m} c ε ls O =>
+  ∑ x,
+    if
+        A43.Strip.Good m c ε (A43.Clifford.ensembleMoment 4 O (A43.Strip.branchOf ls x))
+          (A43.Clifford.scrooge 4 O (A43.background (A43.Strip.branchOf ls x)))
+          (A43.background (A43.Strip.branchOf ls x)) then
+      A43.weight (A43.Strip.branchOf ls x)
+    else 0
+def A43.Strip.freshMass : {m : ℕ} →
+  ℝ →
+    ℝ →
+      List (A43.Circuit.Layer (A43.Comb.L m)) →
+        {Ω' : Type} → [Fintype Ω'] → (Ω' → ℝ) → (Ω' → List (A43.Circuit.Layer (A43.Comb.L m))) → A43.Strip.Obs m → ℝ :=
+fun {m} c ε ls {Ω'} [Fintype Ω'] ν ls' O =>
+  ∑ x,
+    if
+        A43.Strip.Good m c ε (∑ ω', ↑(ν ω') * A43.Clifford.ensembleMoment 4 O (A43.Strip.branchOf (ls' ω') x))
+          (A43.Clifford.scrooge 4 O (A43.background (A43.Strip.branchOf ls x)))
+          (A43.background (A43.Strip.branchOf ls x)) then
+      A43.weight (A43.Strip.branchOf ls x)
+    else 0
+def A43.Strip.fixedAt : ℕ → Prop :=
+fun d =>
+  ∃ c ε,
+    0 < c ∧
+      Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ Ω x μ ls,
+            (∀ (ω : Ω), 0 ≤ μ ω) ∧
+              ∑ ω, μ ω = 1 ∧
+                (∀ (ω : Ω), A43.Strip.Valid d (ls ω)) ∧
+                  ∀ (O : A43.Strip.Obs m),
+                    Matrix.PosSemidef O → 1 - ε m ≤ ∑ ω, μ ω * A43.Strip.fixedMass c (ε m) (ls ω) O
+def A43.Strip.freshAt : ℕ → Prop :=
+fun d =>
+  ∃ c ε,
+    0 < c ∧
+      Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+        ∀ᶠ (m : ℕ) in Filter.atTop,
+          ∃ Ω x μ ls Ω' x_1 ν ls',
+            (∀ (ω : Ω), 0 ≤ μ ω) ∧
+              ∑ ω, μ ω = 1 ∧
+                (∀ (ω : Ω), A43.Strip.Valid d (ls ω)) ∧
+                  (∀ (ω : Ω) (ω' : Ω'), 0 ≤ ν ω ω') ∧
+                    (∀ (ω : Ω), ∑ ω', ν ω ω' = 1) ∧
+                      (∀ (ω : Ω) (ω' : Ω'),
+                          A43.Strip.Valid d (ls' ω ω') ∧
+                            A43.Strip.Resample (ls ω) (ls' ω ω') (A43.Strip.A m ∪ A43.Strip.B m)) ∧
+                        ∀ (O : A43.Strip.Obs m),
+                          Matrix.PosSemidef O → 1 - ε m ≤ ∑ ω, μ ω * A43.Strip.freshMass c (ε m) (ls ω) (ν ω) (ls' ω) O
+def A43.Strip.fixedClaim : Prop :=
+∃ d₀, ∀ d > d₀, A43.Strip.fixedAt d
+def A43.Strip.freshClaim : Prop :=
+∃ d₀, ∀ d > d₀, A43.Strip.freshAt d
+def A43.Clifford.generators : Set (Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ) :=
+{A43.Clifford.cnot, A43.Clifford.swapM, A43.Clifford.onFirst A43.Clifford.hadamard,
+  A43.Clifford.onSecond A43.Clifford.hadamard, A43.Clifford.onFirst A43.Clifford.phaseS,
+  A43.Clifford.onSecond A43.Clifford.phaseS}
+A43.Clifford.cliffordMat_of_mem_closure {G : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+  (hG : G ∈ Submonoid.closure A43.Clifford.generators) : A43.Clifford.CliffordMat G
+A43.Circuit.Gate.clifford_of_closure {W : Type} [Fintype W] [DecidableEq W] (g : A43.Circuit.Gate W) (huv : g.u ≠ g.v)
+  {c : ℂ} (hc : star c * c = 1) {G : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+  (hG : G ∈ Submonoid.closure A43.Clifford.generators) (hmat : g.mat = c • G) : g.clifford
+A43.Strip.valid_of_generators {L d : ℕ} (ls : List (A43.Circuit.Layer L)) (hlen : ls.length = d)
+  (hg :
+    ∀ l ∈ ls,
+      ∀ g ∈ l.gates, g.u ≠ g.v ∧ ∃ c, star c * c = 1 ∧ ∃ G ∈ Submonoid.closure A43.Clifford.generators, g.mat = c • G) :
+  A43.Strip.Valid d ls
+A43.Strip.strips {m : ℕ} (hm : 3 ≤ m) :
+  Disjoint (A43.Strip.A m) (A43.Strip.B m) ∧
+    Disjoint (A43.Strip.B m) (A43.Strip.C m) ∧
+      Disjoint (A43.Strip.A m) (A43.Strip.C m) ∧
+        A43.Strip.A m ∪ A43.Strip.B m ∪ A43.Strip.C m = Finset.univ ∧
+          A43.square (A43.Comb.L m) 0 m ⊆ A43.Strip.C m ∧
+            (∀ u ∈ A43.Strip.A m, ∀ v ∈ A43.Strip.C m, m + 1 ≤ A43.gridDist u v) ∧
+              (A43.boundary (A43.Strip.A m)).card = A43.Comb.L m
+A43.Clifford.test_posSemidef {W : Type} [Fintype W] [DecidableEq W] (E : Finset W) : (A43.Clifford.test E).PosSemidef
+A43.Clifford.scrooge_test {W : Type} [Fintype W] [DecidableEq W]
+  {ρ : Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ} (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)
+  (hd : A43.Clifford.DiscreteM ρ) (E : Finset W) :
+  (A43.Clifford.scrooge 4 (A43.Clifford.test E) ρ).im = 0 ∧
+    0 ≤ (A43.Clifford.scrooge 4 (A43.Clifford.test E) ρ).re ∧
+      (A43.Clifford.scrooge 4 (A43.Clifford.test E) ρ).re ≤ A43.Clifford.purM E ρ + A43.Clifford.purM Eᶜ ρ
+A43.Strip.gap {m d R j : ℕ} {ls : List (A43.Circuit.Layer (A43.Comb.L m))} (hls : A43.Strip.Valid d ls)
+  {x : ↥(A43.Strip.B m) → Bool} (hw : 0 < A43.weight (A43.Strip.branchOf ls x))
+  (hE : A43.Clifford.pur (A43.Clifford.lift (A43.Strip.Ecut m R j)) (A43.Strip.psiV m d ls x) ≤ (2 ^ A43.Strip.P m d)⁻¹)
+  (hF :
+    A43.Clifford.pur (A43.Clifford.lift (A43.Strip.Ecut m R j)ᶜ) (A43.Strip.psiV m d ls x) ≤ (2 ^ A43.Strip.P m d)⁻¹) :
+  ∃ κ,
+    0 < κ ∧
+      (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+              (A43.background (A43.Strip.branchOf ls x))).im =
+          0 ∧
+        0 ≤
+            (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+                (A43.background (A43.Strip.branchOf ls x))).re ∧
+          2 *
+                (A43.Clifford.scrooge 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+                    (A43.background (A43.Strip.branchOf ls x))).re ≤
+              κ ∧
+            ∀ (ls' : List (A43.Circuit.Layer (A43.Comb.L m))),
+              A43.Strip.Valid d ls' →
+                A43.Strip.Resample ls ls' (A43.Strip.A m ∪ A43.Strip.B m) →
+                  (A43.Clifford.ensembleMoment 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+                          (A43.Strip.branchOf ls' x)).im =
+                      0 ∧
+                    κ ≤
+                      (A43.Clifford.ensembleMoment 4 (A43.Clifford.test (A43.Strip.Ecut m R j))
+                          (A43.Strip.branchOf ls' x)).re
+A43.Strip.sweep {m d R : ℕ} (hR : 1 ≤ R) {ls : List (A43.Circuit.Layer (A43.Comb.L m))} (hls : A43.Strip.Valid d ls)
+  {x : ↥(A43.Strip.B m) → Bool} (hw : 0 < A43.weight (A43.Strip.branchOf ls x)) {c : ℝ}
+  (hent : c * ↑(A43.Comb.L m) ≤ A43.minEntropy (A43.background (A43.Strip.branchOf ls x)))
+  (hbig : ↑(2 * A43.Strip.P m d + d * (A43.Comb.L m / R + 1)) ≤ c * ↑(A43.Comb.L m)) :
+  ∃ j,
+    1 ≤ j ∧
+      j < R ∧
+        A43.Clifford.pur (A43.Clifford.lift (A43.Strip.Ecut m R j)) (A43.Strip.psiV m d ls x) ≤
+            (2 ^ A43.Strip.P m d)⁻¹ ∧
+          A43.Clifford.pur (A43.Clifford.lift (A43.Strip.Ecut m R j)ᶜ) (A43.Strip.psiV m d ls x) ≤
+            (2 ^ A43.Strip.P m d)⁻¹
+A43.Strip.fixedAt_freshAt {d : ℕ} (h : A43.Strip.fixedAt d) : A43.Strip.freshAt d
+A43.Strip.not_freshAt (d : ℕ) : ¬A43.Strip.freshAt d
+A43.Strip.not_fixedAt (d : ℕ) : ¬A43.Strip.fixedAt d
+A43.Strip.refutation : ¬A43.Strip.fixedClaim ∧ ¬A43.Strip.freshClaim
+def A43.Strip.tests : ℕ → ℝ → ℕ :=
+fun d c => ⌊2 * ↑d / c⌋₊ + 2
+A43.Strip.uniform_failure (d : ℕ) {c : ℝ} (hc : 0 < c) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ∀ ε < 1,
+      ∀ {Ω : Type} [inst : Fintype Ω] (μ : Ω → ℝ) (ls : Ω → List (A43.Circuit.Layer (A43.Comb.L m))) {Ω' : Type}
+        [inst_1 : Fintype Ω'] (ν : Ω → Ω' → ℝ) (ls' : Ω → Ω' → List (A43.Circuit.Layer (A43.Comb.L m))),
+        (∀ (ω : Ω), 0 ≤ μ ω) →
+          ∑ ω, μ ω = 1 →
+            (∀ (ω : Ω), A43.Strip.Valid d (ls ω)) →
+              (∀ (ω : Ω) (ω' : Ω'), 0 ≤ ν ω ω') →
+                (∀ (ω : Ω), ∑ ω', ν ω ω' = 1) →
+                  (∀ (ω : Ω) (ω' : Ω'),
+                      A43.Strip.Valid d (ls' ω ω') ∧
+                        A43.Strip.Resample (ls ω) (ls' ω ω') (A43.Strip.A m ∪ A43.Strip.B m)) →
+                    ∃ j,
+                      1 ≤ j ∧
+                        j < A43.Strip.tests d c ∧
+                          ∑ ω,
+                              μ ω *
+                                A43.Strip.freshMass c ε (ls ω) (ν ω) (ls' ω)
+                                  (A43.Clifford.test (A43.Strip.Ecut m (A43.Strip.tests d c) j)) ≤
+                            1 - 1 / (↑(A43.Strip.tests d c) - 1)
+A43.Strip.refutation_every_depth (d : ℕ) : ¬A43.Strip.fixedAt d ∧ ¬A43.Strip.freshAt d
+'A43.Strip.strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Clifford.test_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Clifford.scrooge_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.weight_resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.per_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.fixedAt_freshAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.not_freshAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.not_fixedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.uniform_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.refutation_every_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Clifford.cliffordMat_of_mem_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Strip.valid_of_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A43.Basic
+auditing A43.Grid
+auditing A43.State
+auditing A43.Rank
+auditing A43.Circuit
+auditing A43.Cut
+auditing A43.Clifford.Reorder
+auditing A43.Clifford.Pauli
+auditing A43.Clifford.Symplectic
+auditing A43.BranchMass
+auditing A43.Born
+auditing A43.CircuitMass
+auditing A43.Clifford.Discrete
+auditing A43.Clifford.Flat
+auditing A43.Clifford.GateRank
+auditing A43.Comb
+auditing A43.Clifford.Geometry
+auditing A43.Clifford.Bridge
+auditing A43.Clifford.Purity
+auditing A43.Clifford.Product
+auditing A43.Clifford.Moment
+auditing A43.Clifford.Scrooge
+auditing A43.Clifford.Comparison
+auditing A43.Clifford.Gates
+auditing A43.Clifford.Main
+Checked 1208 declarations in 25 modules.
+replaying A43.Clifford.Symplectic
+replaying A43.Clifford.Scrooge
+replaying A43.Clifford.Reorder
+replaying A43.Clifford.Purity
+replaying A43.Clifford.Product
+replaying A43.Clifford.Pauli
+replaying A43.Clifford.Moment
+replaying A43.Clifford.Main
+replaying A43.Clifford.Geometry
+replaying A43.Clifford.Gates
+replaying A43.Clifford.GateRank
+replaying A43.Clifford.Flat
+replaying A43.Clifford.Discrete
+replaying A43.Clifford.Comparison
+replaying A43.Clifford.Bridge
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Project modules in the closure: 25, declarations: 1208
+A43.Strip.refutation: 37444 reachable constants, 27284 theorems, 8194 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.not_freshAt: 37435 reachable constants, 27281 theorems, 8188 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.not_fixedAt: 37439 reachable constants, 27283 theorems, 8190 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.fixedAt_freshAt: 28397 reachable constants, 19999 theorems, 6664 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Clifford.scrooge_test: 35587 reachable constants, 25775 theorems, 7875 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.gap: 36705 reachable constants, 26660 theorems, 8083 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.sweep: 36954 reachable constants, 26868 theorems, 8120 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.valid_of_generators: 15018 reachable constants, 9709 theorems, 4079 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.uniform_failure: 37421 reachable constants, 27268 theorems, 8187 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Strip.refutation_every_depth: 37440 reachable constants, 27284 theorems, 8190 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+The refutation reaches all 37 model declarations.
+Checked 42 references in CliffordStrips.tex against the dependency graph.
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 37477 declarations.
+All 17 dependency checks and the Clifford kernel replay passed.
