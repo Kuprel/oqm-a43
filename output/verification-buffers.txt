@@ -1,0 +1,129 @@
+# Verification of the Lean algebra of the two-buffer obstruction (TwoBuffers.tex)
+# ./verify-buffers.sh on Linux x86_64, 22 December 2026.
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Build completed successfully (2573 jobs).
+def A43.TwoBuffers.Form : {I : Type} → [Fintype I] → ℕ → ((I → ℂ) → ℂ) → Prop :=
+fun {I} [Fintype I] k f => ∃ c, ∀ (v : I → ℂ), f v = A43.TwoBuffers.evalCopies c v
+structure A43.TwoBuffers.Encoding (U V I : Type) (G : (I → ℂ) → I × I → ℂ) : Type
+number of parameters: 4
+fields:
+  A43.TwoBuffers.Encoding.J : (U × V → ℂ) → I → ℂ
+  A43.TwoBuffers.Encoding.L : ((U × V) × U × V → ℂ) →ₗ[ℂ] I × I → ℂ
+  A43.TwoBuffers.Encoding.inj : Function.Injective ⇑self.L
+  A43.TwoBuffers.Encoding.tensor : ∀ (w : U × V → ℂ), A43.TwoBuffers.pair (self.J w) = self.L (A43.TwoBuffers.pair w)
+  A43.TwoBuffers.Encoding.c : (U × V → ℂ) → ℂ
+  A43.TwoBuffers.Encoding.corrected : ∀ (w : U × V → ℂ), G (self.J w) = self.c w • self.L (A43.TwoBuffers.exchange w)
+constructor:
+  A43.TwoBuffers.Encoding.mk {U V I : Type} {G : (I → ℂ) → I × I → ℂ} (J : (U × V → ℂ) → I → ℂ)
+    (L : ((U × V) × U × V → ℂ) →ₗ[ℂ] I × I → ℂ) (inj : Function.Injective ⇑L)
+    (tensor : ∀ (w : U × V → ℂ), A43.TwoBuffers.pair (J w) = L (A43.TwoBuffers.pair w)) (c : (U × V → ℂ) → ℂ)
+    (corrected : ∀ (w : U × V → ℂ), G (J w) = c w • L (A43.TwoBuffers.exchange w)) : A43.TwoBuffers.Encoding U V I G
+def A43.TwoBuffers.exchange : {U V : Type} → (U × V → ℂ) → (U × V) × U × V → ℂ :=
+fun {U V} w p => w (p.2.1, p.1.2) * w (p.1.1, p.2.2)
+def A43.TwoBuffers.splits : {U V : Type} → (U × V → ℂ) → Prop :=
+fun {U V} w => ∃ u v, ∀ (p : U × V), w p = u p.1 * v p.2
+def A43.TwoBuffers.score : {I : Type} → {k : ℕ} → [Fintype I] → Matrix (Fin k → I) (Fin k → I) ℂ → (I → ℂ) → ℝ :=
+fun {I} {k} [Fintype I] Q v => (Q * Matrix.vecMulVec (A43.TwoBuffers.ket k v) (star (A43.TwoBuffers.ket k v))).trace.re
+@A43.TwoBuffers.reference_minors : ∀ {B : Type} {k : ℕ} [inst : Fintype B] [inst_1 : DecidableEq B] {X : B → Type}
+  (a : (i : B) → Fin k → X i) (b : (i : B) → X i → Fin k → ℂ),
+  (∀ (i : B), (A43.TwoBuffers.rows b a i).det ≠ 0) →
+    A43.TwoBuffers.alternate a (A43.TwoBuffers.slice b A43.TwoBuffers.diagonal) ≠ 0
+@A43.TwoBuffers.alternate_form : ∀ {I B : Type} {k : ℕ} [inst : Fintype B] [inst_1 : DecidableEq B] {X : B → Type}
+  [inst_2 : Fintype I] (a : (i : B) → Fin k → X i) (l : Fin k → ((i : B) → X i) → I → ℂ),
+  A43.TwoBuffers.Form k fun v => A43.TwoBuffers.alternate a fun j x => ∑ q, l j x q * v q
+@A43.TwoBuffers.separation : ∀ {I U V : Type} {n : ℕ} [inst : Fintype I] {G : (I → ℂ) → I × I → ℂ},
+  (∀ (x : I × I), A43.TwoBuffers.Form n fun v => G v x) →
+    ∀ (E : A43.TwoBuffers.Encoding U V I G) {w : U × V → ℂ},
+      ¬A43.TwoBuffers.splits w →
+        E.c w ≠ 0 →
+          ∃ Q,
+            Q.PosSemidef ∧
+              Q.rank ≤ 1 ∧
+                0 < A43.TwoBuffers.score Q (E.J w) ∧
+                  (∀ (D : A43.TwoBuffers.Encoding U V I G) (μ : MeasureTheory.Measure (I → ℂ)),
+                      (∀ᵐ (x : I → ℂ) ∂μ, ∃ v, A43.TwoBuffers.splits v ∧ x = D.J v) →
+                        ∫ (x : I → ℂ), A43.TwoBuffers.score Q x ∂μ = 0) ∧
+                    ∀ (ν : MeasureTheory.Measure (I → ℂ)),
+                      MeasureTheory.Integrable (A43.TwoBuffers.score Q) ν →
+                        (∃ x ∈ ν.support, 0 < A43.TwoBuffers.score Q x) → 0 < ∫ (x : I → ℂ), A43.TwoBuffers.score Q x ∂ν
+'A43.TwoBuffers.Form.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.finite_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.Form.prod_linears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.select_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.parallel_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.factor_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.reference_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.alternate_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.product_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.entangled_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.minor_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.minor_entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.fixed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.positive_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.TwoBuffers.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A43.Basic
+auditing A43.Buffers.TwoBuffers
+Checked 63 declarations in 2 modules.
+replaying A43.Buffers.TwoBuffers
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Project modules in the closure: 2, declarations: 63
+A43.TwoBuffers.Form.constant: 5991 reachable constants, 3506 theorems, 1844 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.coord: 6961 reachable constants, 4103 theorems, 2146 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.sub: 5908 reachable constants, 3454 theorems, 1823 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.mul: 6425 reachable constants, 3778 theorems, 1970 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.finite_sum: 7364 reachable constants, 4244 theorems, 2342 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.finite_prod: 6810 reachable constants, 3957 theorems, 2121 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.linear: 8057 reachable constants, 4749 theorems, 2514 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.Form.prod_linears: 8089 reachable constants, 4773 theorems, 2520 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.select_det: 9564 reachable constants, 5789 theorems, 2873 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.parallel_minors: 9588 reachable constants, 5806 theorems, 2880 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.factor_diagonal: 15462 reachable constants, 10068 theorems, 4151 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.reference_minors: 15694 reachable constants, 10247 theorems, 4204 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.alternate_form: 8839 reachable constants, 5272 theorems, 2719 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.product_exchange: 5036 reachable constants, 2893 theorems, 1570 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.entangled_exchange: 13942 reachable constants, 8965 theorems, 3796 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.minor_product: 5151 reachable constants, 2940 theorems, 1611 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.minor_entangled: 14004 reachable constants, 9007 theorems, 3810 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.fixed_witness: 14897 reachable constants, 9647 theorems, 4034 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.observable: 20847 reachable constants, 13973 theorems, 5407 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.positive_mean: 30384 reachable constants, 21679 theorems, 6905 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.TwoBuffers.separation: 30577 reachable constants, 21826 theorems, 6941 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+The separation theorem reaches all 9 declarations.
+Checked 3 references in TwoBuffers.tex against the dependency graph.
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 31215 declarations.
+80 rectangular layouts with 944 residual sets, including both physical edges.
+200 simultaneous holomorphic minors at local ranks two and three.
+15 corrected swap identities with orthogonal and oblique maps, 30 product/entangled tests.
+All 21 dependency checks, the kernel replay and the finite checks passed.

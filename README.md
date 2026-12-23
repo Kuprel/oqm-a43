@@ -2,6 +2,8 @@
 
 **22 December 2026: the Clifford version fails on three consecutive strips.** [Paper](output/pdf/A43-clifford-strips.pdf) · [Lean statement and proof](A43/Clifford/Main.lean) · [Verification log](output/verification-clifford.txt)
 
+**Also new: the Haar moment clause (i) fails as printed when $C$ has two components.** This does not cover three strips. [Details](#the-haar-moment-clause-fails-when-c-has-two-components) · [Paper](output/pdf/A43-two-buffers.pdf) · [Verification log](output/verification-buffers.txt)
+
 The [current statement of A43](https://github.com/jpbruneton/open_quantum_problems/blob/38dacfbf/app/data/cat-complexity.js) reads the min-entropy clause (ii) for tripartitions into consecutive full rows, and states the same conjecture for random Clifford gates. That Clifford conjecture is false at every depth. The Haar version stays open.
 
 Take the open grid of side $L=2m^2$ with $C$ the lowest $m$ rows, $B$ the next $m$ rows and $A$ the rest. Then $|\partial A|=L$, $\ell_C=m$ and $\mathrm{dist}(A,C)=m+1$, so the allowed error tends to zero. Fix a depth $d$ and an entropy constant $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For all large $m$ there are $R-1$ fixed positive four-copy observables such that, on **every Clifford circuit of depth $d$ and every possible outcome**, clause (ii) with constant $c$ implies that at least one of them violates clause (i) at every relative error $\epsilon<1$. Hence, for every law of the circuit, one of the observables satisfies
@@ -70,6 +72,20 @@ The constants give no useful value for the critical depth. Not in Lean are the s
 Run `./verify-entropy-lean.sh`. The last line should be `All 47 dependency checks and the kernel replay passed.` ([log](output/verification-entropy-lean.txt)) The older `./verify-entropy.sh` runs finite checks for the first version of the proof, which used a signed sum over paths.
 
 OpenAI Codex developed the first version of the proof. Anthropic Claude wrote the Lean proof and revised the paper to follow it. No one outside the project has reviewed either.
+
+## The Haar moment clause fails when $C$ has two components
+
+[Paper](output/pdf/A43-two-buffers.pdf) · [Lean](A43/Buffers/TwoBuffers.lean) · [Finite checks](check_buffers.py) · [Verification log](output/verification-buffers.txt)
+
+**Clause (i) fails for Haar gates at every depth $d\ge4$ when $C$ has two components.** Take five bands of full rows $C_+,B_+,A,B_-,C_-$ on the open grid of side $L=80dm$. Here $A$ has $64d$ rows and the other four bands have $h=(L-64d)/4$ rows each, with $B=B_+\cup B_-$ and $C=C_+\cup C_-$. Then $C$ contains an $h\times h$ square and $\mathrm{dist}(A,C)=h+1$, so the allowed error tends to zero. There is a copy number $k(d)$ and, for each grid, a fixed rank-one positive test $O$ chosen before sampling. Almost surely its projected-ensemble score is exactly $0$ and its Scrooge score is positive, so the relative error is $1$. This holds with the whole circuit fixed and with a fresh suffix.
+
+**Why.** The gates in the backward cones of $B_\pm\cup C_\pm$ form two separate circuits. So every state in the projected ensemble has the form $J(u\otimes v)$: a product input on the outer rows of $A$, passed through the remaining circuit on $A$. The average state is $J(\rho_U\otimes\rho_V)J^\dagger$, and the Scrooge ensemble also contains entangled inputs. Local linear equations on boxes of size $O(d)$ correct the exchange of the top half of $A$ between two copies. Their solutions are rational in local exterior coordinates of the state. These coordinates can be read off extra copies of the state, shared across the whole width, so the number of copies depends only on $d$. A $2\times2$ minor then gives one fixed polynomial that vanishes on all products and not on the support of the average state.
+
+**Scope.** The catalogue statement asks only that $C$ contain a square, as does [Eq. (5) of Liu et al.](https://arxiv.org/pdf/2608.12255v1#page=3). The [conditions of their Appendix B](https://arxiv.org/pdf/2608.12255v1#page=17) require $C$ to be connected, and this example does not meet them. It does not apply to three consecutive strips, where $B$ and $C$ are single bands. An unpublished companion note argues that on strips the two moment operators have the same image, so no exact test of this kind exists there. The copy number is astronomically large: the paper's bound is about $2^{7000d^2}$. The quantifiers allow this, because the depth threshold is chosen before $k$.
+
+**What is checked.** Lean checks the final algebra: the shared-copy minors, the degree count and the separation by one fixed bra. The main statements are `A43.TwoBuffers.reference_minors`, `alternate_form` and `separation`, and their input is the hypothesis `A43.TwoBuffers.Encoding`. The geometry, the genericity arguments and the construction of the corrected exchange are on paper only. Run `./verify-buffers.sh`. The last line should be `All 21 dependency checks, the kernel replay and the finite checks passed.` On a busy machine it took seven minutes.
+
+OpenAI Codex developed the argument, the finite checks and the Lean file. Anthropic Claude checked the paper argument step by step, rewrote one step of Section 5 and wrote the audit scripts. No one outside the project has reviewed it.
 
 ---
 
@@ -176,6 +192,7 @@ These contradictions use $k=4$ for Clifford gates. They leave the separate $k=2$
 | [Symmetry](A43/Symmetry.lean), [Encoding](A43/Encoding.lean) and [Benchmark](A43/Benchmark.lean) | Derivation from finite permutation symmetries, transport to a code and evaluation of both partial traces. |
 | [Strips](A43/Strips.lean) | `A43.Four.joint_condition` combines the two scores for a fixed branch. `A43.Four.half` bounds success for two independent copies of a finite distribution. |
 | [Sweep](A43/Sweep.lean) | Prefix boundary size and circuit rank, balanced cut, entropy threshold and extraction of a fixed test. |
+| [Buffers/TwoBuffers](A43/Buffers/TwoBuffers.lean) | `A43.TwoBuffers.reference_minors` and `alternate_form` check the exterior coordinates on shared copies. `A43.TwoBuffers.separation` gives one fixed rank-one test with zero mean on encoded products and a positive mean when the support contains a positive-score point. Checked by `verify-buffers.sh`, not by `verify.sh`. |
 | [Library entry point](A43.lean) | This imports the revised results and preserves the first proof. `A43.counterexample` and `A43.refutation` are the original result on a small $C$ for arbitrary amplitudes. |
 
 The [pointwise result](A43/Interface.lean) allows an arbitrary distribution on circuits and outcomes at each size, with a fixed depth bound and constants. A full bit string records the outcome on $B$. Its $A,C$ entries are overwritten when forming the branch matrix. The gate matrices need not be unitary, so the empty-event theorem applies to both unitary laws without defining a sampler. Taking a brickwork depth unit to comprise a fixed number of matching layers only changes the constant.

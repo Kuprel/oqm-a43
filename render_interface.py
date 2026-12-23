@@ -39,6 +39,14 @@ def build(source, filename, subject, sections):
         writer.write(f)
 
 
+def two_buffers():
+    build("TwoBuffers", "A43-two-buffers.pdf",
+          "A fixed rank-one test for the Haar moment clause with two measured buffers",
+          ["The Haar obstruction", "A hidden product", "Local corrections",
+           "Clearing a band", "Correcting the swap", "Solutions by minors",
+           "Sharing copies", "The two ranks", "A fixed positive test"])
+
+
 def main():
     build("Interface", "A43-interface.pdf",
           "A depth lower bound for the Scrooge entropy condition on equal interfaces",
@@ -49,6 +57,7 @@ def main():
     build("Clifford", "A43-Clifford.pdf",
           "A fixed positive observable for the joint Clifford hypothesis",
           ["Straight bands", "The purity observable", "Connected regions"])
+    two_buffers()
 
 
 if __name__ == "__main__":

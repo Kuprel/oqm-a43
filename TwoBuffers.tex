@@ -1,0 +1,245 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1.04in,left=1.02in,right=1.02in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152938}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{light}{HTML}{B4E2D9}
+\definecolor{sand}{HTML}{F3C694}
+\definecolor{grid}{HTML}{CFDCDD}
+\definecolor{rust}{HTML}{9E4615}
+\definecolor{slate}{HTML}{435E6A}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={An exact Haar moment obstruction with two buffers},pdfauthor={Brett Kuprel}}
+\pagestyle{empty}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
+\newcommand{\subcaption}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\tile}[3]{\color{#1}\rule{#2\unitlength}{#3\unitlength}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/pdf/2608.12255v1\#page=#1}{#2}}
+\newcommand{\catalogue}{\href{https://github.com/jpbruneton/open_quantum_problems/blob/2f68b02421bd8b4fafd4565182e30bcc292bce64/app/data/cat-complexity.js\#L1908-L1925}{18 December formulation of A43}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\scg}{\mathcal D_\rho}
+\newcommand{\checked}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\len}{\mathcal L}
+\newcommand{\sw}{\mathsf S}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\uk}{\mathcal U}
+\newcommand{\GL}{\operatorname{GL}}
+\titleline{An exact Haar moment obstruction}
+{\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft\quad $\cdot$\quad 18 December 2026, revised 22 December\par}
+
+\heading{1\quad Two measured buffers}
+Consider the moment clause (i) of \paper{3}{the Scrooge hypothesis of Liu et al.} with the tripartition as printed there. The gates are independent Haar two-qubit unitaries, with the repeating four matchings on the open square lattice. Fix any integer depth $d\ge4$.
+
+\lead{Theorem.} There is a finite $k=k(d)$ and a sequence of partitions and fixed rank-one positive $k$-copy observables $O$, chosen before sampling, for which almost surely
+\[
+                  \chi_{\cE_A}^{(k)}[O]=0,
+       \qquad     \chi_{\mathcal S_{\rho_A}}^{(k)}[O]>0 .               \tag{1}
+\]
+Both lengths in \paper{3}{Eq.~(5)} grow linearly with the grid width. This refutes (i) for unrestricted tripartitions. It applies both with the whole circuit fixed inside the projected ensemble and with a fresh suffix as in \paper{19}{Eq.~(B16)}.
+
+\begin{minipage}[c]{.34\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(126,127)
+\put(0,102){\tile{sand}{124}{24}}
+\put(0,79){\tile{grid}{124}{23}}
+\put(0,47){\tile{light}{124}{32}}
+\put(0,24){\tile{grid}{124}{23}}
+\put(0,0){\tile{sand}{124}{24}}
+\put(0,0){\color{ink}\linethickness{.45pt}\framebox(124,126){}}
+\put(0,113){\makebox(124,0){$C_+$}}
+\put(0,90){\makebox(124,0){$B_+$}}
+\put(0,63){\makebox(124,0){$A$}}
+\put(0,35){\makebox(124,0){$B_-$}}
+\put(0,12){\makebox(124,0){$C_-$}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}
+Take $L=80dm$, $m\to\infty$. Use five bands of full rows as at left. The central band $A$ has height $64d$ and the other four have height
+\[
+                       h=(L-64d)/4 .
+\]
+Put $B=B_+\cup B_-$ and $C=C_+\cup C_-$. Then $C$ contains an $h\times h$ square and the distance is $h+1$. The error in (5) tends to zero for every fixed polynomial prefactor and every positive exponential rate.
+\end{minipage}
+
+\lead{Scope.} The \catalogue{} specifies three consecutive strips for the entropy question and describes the strip case as open. This example has two components each of $B$ and $C$. It does not refute the Haar claim on three consecutive strips. It addresses the moment clause independently of any entropy obstruction.
+
+\subcaption{OpenAI Codex developed the argument and checks. This is a proposed proof without independent review.}
+\newpage
+\titleline{The product hidden in the middle band}
+\heading{2\quad Before the last circuit on $A$}
+Put all gates in the backward cone of $B\cup C$ first. They form two disjoint circuits on the upper and lower sides, starting from the product input $\ket0$. They touch $A$ only within its first and last $d$ rows, called $U,V$. All remaining gates form a circuit $W$ on $A$ of depth at most $d$. Write
+\[
+      J:\calH_U\otimes\calH_V\longrightarrow\calH_A,\qquad
+                  Jw=W(w\otimes\ket{0}_{A\setminus(U\cup V)}) .
+\]
+Tensor factors will always be put in the appropriate wire order. Conditional on a positive $B$ outcome and any positive completion on $C$, the vector on $A$ is
+\[
+                             \psi=J(u\otimes v).                       \tag{2}
+\]
+Before reading $C$, the background is $J(\rho_U\otimes\rho_V)J^\dagger$. The two ranks are at least two almost surely, as proved on page 8. The suffix acting only on $C$ can be omitted when computing that background. It acts separately on the two sides and leaves (2) valid.
+
+\heading{Why (2) alone does not give the test}
+If $W$ were known, one could decode and use the antisymmetric projector on two copies of $U$. The observable would then depend on sampled gates. A physical swap on the top half of $A$ also exchanges some of the entanglement made in the middle by $W$.
+
+We will use extra copies to construct a \emph{fixed} homogeneous polynomial $P$ in the amplitudes of $\psi$. It will vanish on all the products (2) but be nonzero at some vector in the support of the background. It must be holomorphic, so complex conjugates of the amplitudes cannot be used in the polynomial. In particular we cannot simply take the orthogonal projector onto the support of a measured marginal.
+
+The construction first corrects the physical swap using local linear equations. We then express their solutions by minors of local subspaces and obtain all those minors with a bounded number of copies in parallel. The size of the bound can depend arbitrarily strongly on $d$.
+\newpage
+\titleline{Supports and local equations}
+\heading{3\quad A common support on a small box}
+Use maximum distance, writing $N_s(D)$ for the closed $s$-neighborhood of $D$ clipped to $A$. Let $R$ be any box in the middle band with $N_d(R)$ disjoint from $U,V$. On $R$ let $K_R$ be the support of the reduced density of $Jw$ for a unit vector $w$. It is independent of $w$ by the past cone and the fixed zero inputs there. On several such boxes with disjoint $d$-neighborhoods the joint reduction is a product, even when $w$ is entangled. Hence the joint support is the tensor product of the $K_R$.
+
+A linear operator supported on $R$ kills $Jw$ if and only if it kills $K_R$ on that box, by Schmidt decomposition. Thus equality of actions on the whole image of $J$ can be expressed by linear equations on a basis of $K_R$. We will only use this fact for local operators.
+
+\heading{4\quad Correcting a local error up to a smaller region}
+Suppose $D$ is a set of possible error sites and $D_0\subseteq D$ the part being cleared. Put
+\[
+       X=N_d(D_0),\qquad R_0=N_d(X),\qquad
+       D_1=N_d\big(N_d(D\cap R_0)\setminus X\big).
+\]
+Use a box $R$ containing $R_0\cup D_1$, in the range of Section 3. Seek a linear operator $Q$ supported on $R_0$ and, for each element $E$ of a fixed operator basis on $D\cap R_0$, an operator $E'$ on $D_1$, satisfying
+\[
+            Q|_{K_R}=I|_{K_R},\qquad
+                      (QE-E')|_{K_R}=0.                              \tag{3}
+\]
+These equations are jointly linear in the unknowns. Empty error sets allow scalar operators.
+
+\lead{Existence.} Take $Q=W\Pi_X W^\dagger$, with $\Pi_X$ projecting the inputs on $X$ onto all zeros. It is supported on $R_0$ and fixes the code $\operatorname{im}J$. The decoded error $W^\dagger E W$ lives on $N_d(D\cap R_0)$. Between the zero input on $X$ and $\Pi_X$ it can be replaced by its matrix element in that zero vector. Re-encoding leaves support within $D_1$. Section 3 now gives (3).
+\newpage
+\titleline{Two rounds along the horizontal cut}
+\heading{5\quad Clearing an entire band with small boxes}
+Let $D$ be the middle $6d$ rows of $A$. Divide the $L$ columns into alternating intervals of $40d$ columns, called blocks and gaps. Start with a block and end with a gap.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(352,67)
+\put(0,29){\tile{grid}{352}{17}}
+\multiput(0,29)(88,0){4}{\tile{light}{44}{17}}
+\multiput(0,24)(88,0){4}{\color{accent}\linethickness{.7pt}\framebox(48,27){}}
+\multiput(40,19)(88,0){4}{\color{rust}\linethickness{.6pt}\framebox(48,37){}}
+\put(0,62){\makebox(44,0){\scriptsize\sffamily block}}
+\put(44,62){\makebox(44,0){\scriptsize\sffamily gap}}
+\put(0,7){\makebox(352,0){\scriptsize\sffamily Box families in the two rounds, schematic}}
+\end{picture}
+\end{center}
+In round one take $D_0$ to be the part of $D$ in a block and use $R=N_{4d}(D_0)$. This contains the sets in Section 4. In each $D_1$ the horizontal coordinates must lie in a gap enlarged by $d$ at each end. Indeed the vertical coordinate before the last enlargement lies within $d$ of the band, so leaving $X$ requires leaving the block enlarged by $d$ horizontally. The vertical coordinates in $D_1$ are within $2d$ of the band.
+
+Let $D^*$ be the union of the gap rectangles just described, with $d$ horizontal and $2d$ vertical padding. It also contains the part of $D$ outside all the first supports $R_0$. Within round one the boxes $R$ have disjoint $d$-neighborhoods. Moreover a new error in one box misses the other supports. Thus for any solution of (3) the product of the first $Q$'s carries an error on $D$ acting on $Jw$ to an error on $D^*$ acting on $Jw$. Expand the original error into products of a factor $E_j$ on each portion $D\cap R_0$ and a factor $E_{\rm rest}$ on the remainder. The remainder misses every $R_0$, so move it to the left of all the $Q$'s first. It may overlap the new errors, so it cannot stay on the right. Then use (3) to replace $Q_jE_j$ by $E'_j$ one box at a time. The other factors present have supports disjoint from those in (3) for that box, so they commute with it. The result $E_{\rm rest}\prod_j E'_j$ is supported in $D^*$ and independent of $w$.
+
+In round two use each padded gap rectangle for both $D$ and $D_0$ in Section 4. Now $D_1$ is empty. Use $R=N_{2d}(D_0)$. These boxes again have disjoint $d$-neighborhoods. Their entire past cones stay away from $U,V$, as do those of round one. Applying (3) on products of errors in the gap rectangles gives, for the ordered product $Q_{\rm all}$ of the two rounds,
+\[
+                 Q_{\rm all} E J=c(E)J\qquad
+                    (\text{every operator }E\text{ on the band}).     \tag{4}
+\]
+\newpage
+\titleline{Recovering a swap up to a scalar}
+\heading{6\quad A proportionality test}
+Let $S$ exchange the top half of $A$ between two copies. Let $T$ exchange $U$ between the two inputs to $J$. The operator $W^{\dagger\otimes2} S W^{\otimes2} S$ is supported within $d$ layers of the midline. To see this, commute $S$ backward one layer at a time. Gates wholly on one side, applied identically in both copies, commute with the exchange. The new discrepancy can arise only at crossings and within one step of the previous discrepancy. Conjugating back by $W^{\otimes2}$ grows the support by at most a further $d$. Therefore
+\[
+                S J^{\otimes2}=E_* J^{\otimes2}T
+\]
+for an operator $E_*$ on the two copies of the band on page 4. Here the middle zero inputs are unchanged by exchange. Expanding $E_*$ into a sum of products between copies, (4) gives
+\[
+                Q_{\rm all}^{\otimes2} S J^{\otimes2}
+                                 =c J^{\otimes2}T.                    \tag{5}
+\]
+For the specific solutions $W\Pi_X W^\dagger$ in the two rounds, $c\ne0$. Indeed $J^\dagger Q_{\rm all}=J^\dagger$ for this choice. Evaluate (5) between two copies of a normalized product input and its encoding. The scalar is the expectation of $S$, which is the strictly positive purity of the top half.
+
+If $\psi=J(u\otimes v)$, (5) implies the two vectors
+\[
+                Q_{\rm all}^{\otimes2} S\psi^{\otimes2},
+                 \qquad \psi^{\otimes2}                               \tag{6}
+\]
+are linearly dependent. If instead $\psi=Jw$ with $w$ entangled and $c\ne0$, the vectors are independent. In fact $\langle w^{\otimes2},Tw^{\otimes2}\rangle$ for a unit $w$ is the reduced purity across $U,V$, strictly between zero and one, while $T$ preserves norm. Thus some two-row minor of (6) separates these cases.
+
+\lead{The remaining issue.} So far $Q_{\rm all}$ can depend on the circuit. The next two pages turn the minor into a fixed polynomial on copies of the state.
+\newpage
+\titleline{Selecting a solution by minors}
+\heading{7\quad Local rational formulas}
+Fix a grid. For each of the finitely many boxes $R$, let $r_R$ be the maximum dimension of $K_R$ over the permitted gates $W$. It is attained almost surely. Use the matrix of the encoded all-zero vector flattened between $R$ and its complement. Its column space is $K_R$, and the nonvanishing of a maximal minor holds off a null set. Here and below we use that a nonidentically zero real analytic function on a connected product of unitary groups has a Haar-null zero set.
+
+For a basis $b_1,\ldots,b_{r_R}$ write $\omega_R=b_1\wedge\cdots\wedge b_{r_R}$. It is determined by $K_R$ up to nonzero scalar. Fix a list of $r_R$ coordinate rows on which the corresponding minor is generically nonzero. Normalizing the basis to the identity on those rows expresses every entry as a ratio of coordinates of $\omega_R$, by Cramer's rule. These ratios, on the open chart, involve no conjugations.
+
+Use this basis in (3). At generic $W$ the resulting coefficient matrix has its maximum rank on the chart, by the same argument after clearing denominators. Fix row and column pivots giving that rank. There are finitely many choices across the grid and we can impose all chosen nonzero pivots simultaneously on a full-measure set.
+
+\lead{Reference circuit.} Fix one $W_*$ in that set. For each linear system fix its free coordinates to the values of the particular solution of Section 4 at $W_*$. Solve the pivot equations by Cramer's rule at variable $W$. The equations are consistent by Section 4, and solving the independent rows solves every row. The resulting $Q$ is rational in the coordinates of $\omega_R$. At $W_*$ we recover the particular solutions and hence $c\ne0$ in (5).
+
+Clear the denominators locally by multiplying each $Q$ by a nonzero scalar depending on $\omega_R$. The resulting $\widehat Q_R$ has entries which are homogeneous polynomials of the same degree $g_R$ in that vector, with all multipliers nonzero at $W_*$. Indeed the chart entries have a common linear denominator, and the pivot determinants after multiplying each row by that denominator are homogeneous. For example put $B_0=2^{700d^2}$, an upper bound on the dimension of a box since the two sizes are at most $48d$ by $14d$ and $46d$ by $14d$. The number of unknowns is at most $N_0=B_0^2+B_0^4$. We can take $g_R\le N_0$, since each entry in a pivot system with denominators cleared is linear in the coordinates of $\omega_R$. Constants and pivots may depend on the box and the grid.
+\newpage
+\titleline{A bounded number of shared copies}
+\heading{8\quad Extracting all the local coordinates at once}
+Group the boxes by round, rank $r_R=b$ and degree $g_R=g$. The number of groups is bounded solely in terms of $d$. In each group $\mathcal G$ the $d$-neighborhoods are disjoint.
+
+On $b$ copies of the state, apply exterior multiplication separately at each box of the group, in the same copies. This fixed linear operation has output in
+\[
+        \bigotimes_{R\in\mathcal G}\bigwedge^b K_R
+              \ \otimes\ \calH_{\rm rest}^{\otimes b}
+\]
+for any encoded state on the chart. The first tensor factor is one-dimensional. The output is nonzero at any nonzero encoded vector for $W_*$. Indeed its single-copy flattening onto the union of boxes has image $\bigotimes_R K_R$ by Section 3. On $b$ copies it therefore has image $(\bigotimes_R K_R)^{\otimes b}$. The tensor of exterior multiplications is nonzero on that space. This proves the assertion even though all boxes use the same $b$ copies.
+
+Choose a nonzero reference vector $\psi_*=J_* w_*$ with an entangled $w_*$ in the support to be specified on page 8. Fix a bra on the rest that leaves a nonzero output there. On any encoded vector in the generic set the resulting polynomial vector equals
+\[
+                         \lambda(\psi)\bigotimes_{R\in\mathcal G}\omega_R ,
+\]
+where the scalar may vanish away from the reference. Use $2g$ repetitions with new groups of $b$ copies to realize the entries of all $\widehat Q_R^{\otimes2}$ jointly, by fixed multilinear contraction. Products of degree zero need no copies. Tensor the groups, order the maps as on page 4 and apply them after $S$ on two additional copies. The resulting vector is a scalar multiple of the first vector in (6) on the generic set, with scalar nonzero at the reference.
+
+Using two more copies, take a two-row minor nonzero at the reference. This gives a fixed homogeneous polynomial $P$ of degree
+\[
+                    4+\sum_{\mathcal G}2g b
+\]
+in $\psi$. It vanishes on all encoded products for generic gates, including cases where the scalar vanishes. This construction shares copies across the width of the lattice. Using new copies at every box would not suffice.
+\newpage
+\titleline{Testing the support of the background}
+\heading{9\quad Two independent logical directions on each side}
+Take first the all-zero string on $B$. On either side of the two disjoint cones in Section 2, the state after this projection has Schmidt rank at least two between the outer $d$ rows of $A$ and the corresponding end of $C$, almost surely.
+
+Here is a direct verification. In the network of the cone there is a path of wires from an output in the outer rows to one in $C$. In a fixed column use the crossing gates between successive rows from $A$ through $B$ to $C$, available in the four matchings. The gates on each intervening wire are connected along it. Moreover the gate at each end can be taken on the edge incident to $B$, so it belongs to the cone. Follow those wires out to their last gates in the cone and take a simple path.
+
+Temporarily allow arbitrary complex four-leg tensors at these gates. Set the two legs along the path equal to a free bit and all other legs to zero, using entries one for the allowed assignments and zero otherwise. At unused gates require all legs zero. This gives a nonzero rank-two minor by transmitting the free bit. The minor is a holomorphic polynomial in the gate entries, so it cannot vanish on all unitaries. In fact a polynomial vanishing there vanishes after substitution of products of exponentials of a real basis of skew-Hermitian matrices, first with real parameters and then with complex ones by analytic continuation. Their complex span gives a neighborhood of the identity by the inverse function theorem. Apply this to each gate. The real analytic zero-set argument now proves the rank claim.
+
+\lead{Fixing the witness.} Choose a reference realization of both cones with these two ranks and use $W_*$ from page 6. In each conditional coefficient matrix choose two independent columns. Their paired sum of tensor products gives the required entangled $w_*$ in the support. Use this choice to finish page 7. Pad the degree of $P$ to a common $k(d)$ by powers of a fixed linear form nonzero at $\psi_*$. For instance there are at most $2B_0(N_0+1)$ groups, so $k(d)=4+4B_0^2N_0(N_0+1)$ suffices. All choices are made once for the grid.
+\newpage
+\titleline{Zero versus strictly positive}
+\heading{10\quad A fixed positive observable}
+Represent the polynomial of degree $k=k(d)$ as
+\[
+                        P(\psi)=\langle q,\psi^{\otimes k}\rangle
+\]
+for a fixed symmetric vector $q$, and take $O=|q\rangle\langle q|$, scaling to a projector if desired. All genuine completions in Section 2 have zero score for generic $W$, by (6) and the polynomial construction. This holds for every product input, so also for every completion after varying the suffix.
+
+At the all-zero string on $B$, take the same paired sum of unnormalized columns as on page 8, now with variable gates, and apply $J$. Its polynomial value is real analytic in the gates and nonzero at the reference. Thus it is nonzero almost surely. At every realization where this holds, the resulting vector is in the support of the conditional background, since the columns of a coefficient matrix span the support of its reduced state. In particular that string has positive probability there.
+
+The conclusion holds with the \emph{same} $P$ for each other string on $B$. Absorb the desired bit flips on $B$ into the last gates touching those wires. This preserves the gate law and identifies the two conditional states. There are only finitely many strings per grid. The support statement is also independent of the choice of suffix, because tracing $C$ removes its unitary.
+
+The Scrooge law has full support on the rays of the support of $\rho_A$. For example, the standard Gaussian construction maps $g$ to the normalization of $\sqrt{\rho_A}g$ with the positive weight $\|\sqrt{\rho_A}g\|^2$. An open set of rays where the continuous score $|P|^2$ is positive therefore has positive probability. This proves (1).
+
+\heading{Which quantifiers matter}
+The copy count may be extremely large. The depth threshold in the question precedes the choice of fixed $k$. Choosing $d$ above any proposed threshold and then $k(d)$ suffices. The score on the ideal ensemble need only be positive because the error requested is relative. The construction gives no estimate of that score in absolute size.
+
+\heading{Checked algebra and the strip case}
+{\raggedright Lean checks the factorization on shared copies and a nonzero choice of exterior coordinates in \checked{A43.TwoBuffers.reference_minors}. The degree bound for the alternating operation is \checked{A43.TwoBuffers.alternate_form}. Given a homogeneous corrected exchange and a nonzero scalar at the reference, \checked{A43.TwoBuffers.separation} supplies a single positive observable, vanishing mean on products and positivity under the support condition. Geometry, genericity and construction of the corrected exchange remain paper arguments.\par}
+
+\subcaption{The separate note \emph{Which tests can vanish on three strips?} explains why this exact obstruction cannot work on the three consecutive strips for fixed $k$ and sufficiently tall $C$.}
+\end{document}
