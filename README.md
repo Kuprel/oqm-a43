@@ -1,6 +1,6 @@
 # A43 · Counterexamples to the Scrooge hypothesis
 
-**22 December 2026: the Clifford version fails on three consecutive strips.** [Paper](output/pdf/A43-clifford-strips.pdf) · [Lean statement and proof](A43/Clifford/Main.lean) · [Verification log](output/verification-clifford.txt)
+**22 December 2026: the Clifford version fails on thin strips.** [Paper](output/pdf/A43-clifford-strips.pdf) · [Lean statement and proof](A43/Clifford/Main.lean) · [Verification log](output/verification-clifford.txt)
 
 **Also new: the Haar moment clause (i) fails as printed when $C$ has two components.** This does not cover three strips. [Details](#the-haar-moment-clause-fails-when-c-has-two-components) · [Paper](output/pdf/A43-two-buffers.pdf) · [Verification log](output/verification-buffers.txt)
 
