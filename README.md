@@ -44,17 +44,32 @@ Anthropic Claude wrote this Lean formalization and the paper, following an argum
 
 ## The min-entropy clause holds on strips
 
-[Paper](output/pdf/A43-strip-entropy.pdf) · [Finite checks](check_entropy.py) · [Lean induction step](A43/Frontier.lean) · [Log](output/verification-entropy.txt)
+[Paper](output/pdf/A43-strip-entropy.pdf) · [Lean statement and proof](A43/Entropy/Haar.lean) · [Verification log](output/verification-entropy-lean.txt)
 
-For Haar gates and for uniform Clifford gates in the four repeating matchings of [Liu et al., Fig. 7](https://arxiv.org/pdf/2608.12255v1#page=40), there are absolute constants $d_0,b_0,L_0$ and $\gamma>0$ with the following property. If the depth is at least $d_0$, the side $L$ is at least $L_0$, and $B$ and $C$ have at least $b_0$ rows, then
+Let the gates be independent, either all Haar random or all uniform two-qubit Clifford gates. The layers may be arranged in any way in which every four consecutive layers contain every edge of the grid, for example as the four repeating matchings of [Liu et al., Fig. 7](https://arxiv.org/pdf/2608.12255v1#page=40). There are absolute constants $d_0,b_0,L_0$ and $\gamma>0$ with the following property. If the depth is at least $d_0$, the side $L$ is at least $L_0$, and $B$ and $C$ have at least $b_0$ rows, then
 
 $$
-\Pr\left\{S_\infty(\rho_A)<\frac{\gamma}{2\log2}\,|\partial A|\right\}\le e^{-\gamma|\partial A|/2}.
+\Pr\left\{S_\infty(\rho_A)<\gamma\,|\partial A|\right\}\le 2^{-\gamma|\partial A|}.
 $$
 
-This is clause (ii) of A43 for strips. Together with the Clifford theorem above, it shows that the Clifford moment clause (i) fails on its own at every depth $d\ge d_0$, also on the thicker strips. The Haar moment clause stays open.
+This is clause (ii) of A43 for strips. It also shows that the Clifford moment clause (i) fails on its own at every depth $d\ge d_0$, on strips up to a fixed fraction of the side. The Haar moment clause stays open. The paper proves the comparison for typical orientations of a test, but not for every prescribed test.
 
-The proof is on paper. Lean checks only one finite induction inequality, and the constants give no useful value for the critical depth. OpenAI Codex developed the proof. Anthropic Claude checked it and edited the text. No one outside the project has reviewed it. Run `./verify-entropy.sh` for the finite checks and the Lean step.
+All six theorems of the paper are proved in Lean, and its steps name the Lean theorems.
+
+| Statement | Lean theorem |
+|---|---|
+| The min-entropy bound, for both gate laws | [`A43.Entropy.entropy_tail`](A43/Entropy/Haar.lean) |
+| The Clifford moment clause fails on its own, in both conventions | [`A43.Entropy.moment_failure_fixed`](A43/Entropy/Main.lean) and [`moment_failure`](A43/Entropy/Main.lean) |
+| The variance of a test score under a common random rotation | [`A43.Typical.variance_le`](A43/Typical/Variance.lean) |
+| Typical tests have small relative error, for both gate laws | [`A43.Entropy.typical_test`](A43/Entropy/Rotated.lean) |
+| All tests on a typical subspace at once | [`A43.Entropy.typical_subspace`](A43/Entropy/Rotated.lean) |
+| A prescribed four-copy test fails for Clifford gates and the ordinary Scrooge ensemble | [`A43.Entropy.prescribed_test_fails`](A43/Entropy/FixedTest.lean) |
+
+The constants give no useful value for the critical depth. Not in Lean are the step from the theorem to the wording of the catalogue, which absorbs bounded length scales in the prefactor of the error, and the comments on the conjectures.
+
+Run `./verify-entropy-lean.sh`. The last line should be `All 47 dependency checks and the kernel replay passed.` ([log](output/verification-entropy-lean.txt)) The older `./verify-entropy.sh` runs finite checks for the first version of the proof, which used a signed sum over paths.
+
+OpenAI Codex developed the first version of the proof. Anthropic Claude wrote the Lean proof and revised the paper to follow it. No one outside the project has reviewed either.
 
 ---
 
@@ -165,7 +180,7 @@ These contradictions use $k=4$ for Clifford gates. They leave the separate $k=2$
 
 The [pointwise result](A43/Interface.lean) allows an arbitrary distribution on circuits and outcomes at each size, with a fixed depth bound and constants. A full bit string records the outcome on $B$. Its $A,C$ entries are overwritten when forming the branch matrix. The gate matrices need not be unitary, so the empty-event theorem applies to both unitary laws without defining a sampler. Taking a brickwork depth unit to comprise a fixed number of matching layers only changes the constant.
 
-For the square example in the [supplement](Supplement.tex), the formalization starts from a coefficient matrix. Lean takes as input a normalized product matrix followed by local unitaries and small crossing steps, a decomposition into outcome blocks and a positive probability parameter. The square geometry, identification of the local matrix units, independence and support of the gate laws, and the passage to the joint probability are explained on paper. The wide-teeth variant and Appendix B check are also on paper. They play no role in the submitted equal-interface argument. Neither the Haar Scrooge moment integral nor a gate sampler is formalized.
+For the square example in the [supplement](Supplement.tex), the formalization starts from a coefficient matrix. Lean takes as input a normalized product matrix followed by local unitaries and small crossing steps, a decomposition into outcome blocks and a positive probability parameter. The square geometry, identification of the local matrix units, independence and support of the gate laws, and the passage to the joint probability are explained on paper. The wide-teeth variant and Appendix B check are also on paper. They play no role in the submitted equal-interface argument. These earlier results use neither the Haar Scrooge moment integral nor a gate sampler, and `A43.lean` contains neither.
 
 For the [Clifford note](Clifford.tex), Lean checks algebra and inequalities under stated assumptions. The stabilizer interpretation, the permutations induced by Pauli and Clifford conjugation, the separation of the three cones, the outer-rank law and the geometry of the interleaved regions are arguments on paper. The sweep uses the one-qubit rank increment, marginal rank subadditivity and the score comparison as inputs. The joint Clifford argument is partially formalized.
 

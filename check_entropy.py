@@ -2,7 +2,8 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Independent finite checks for StripEntropy.tex. All arithmetic is exact."""
+"""Finite checks for the first version of StripEntropy.tex, which used a signed sum over
+interfaces. The current proof is checked in Lean. All arithmetic is exact."""
 from collections import defaultdict
 from fractions import Fraction as F
 from itertools import combinations, product

@@ -1,0 +1,1114 @@
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+✔ [3242/3286] Built A43.Basic (4.7s)
+✔ [3243/3289] Built A43.Entropy.Average (8.8s)
+✔ [3244/3289] Built A43.Frontier (11s)
+✔ [3245/3289] Built A43.State (9.8s)
+✔ [3246/3293] Built A43.Grid (12s)
+✔ [3247/3293] Built A43.Entropy.Words (19s)
+✔ [3248/3293] Built A43.Rank (17s)
+✔ [3249/3295] Built A43.Comb (18s)
+✔ [3250/3302] Built A43.Circuit (7.9s)
+✔ [3251/3302] Built A43.Entropy.Lattice (8.4s)
+✔ [3252/3302] Built A43.BranchMass (7.0s)
+✔ [3253/3302] Built A43.Entropy.Interface (47s)
+✔ [3254/3302] Built A43.Cut (7.9s)
+✔ [3255/3302] Built A43.Clifford.Pauli (13s)
+✔ [3256/3302] Built A43.Born (7.8s)
+✔ [3257/3302] Built A43.Clifford.Reorder (7.5s)
+⚠ [3258/3302] Built A43.Entropy.Twirl (8.0s)
+warning: A43/Entropy/Twirl.lean:127:68: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3259/3302] Built A43.Entropy.Tiles (16s)
+⚠ [3260/3334] Built A43.Clifford.Symplectic (5.6s)
+warning: A43/Clifford/Symplectic.lean:250:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Symplectic.lean:250:23: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Symplectic.lean:250:69: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3373/3416] Built A43.CircuitMass (5.2s)
+✔ [3375/3433] Built A43.Entropy.Order (5.7s)
+✔ [3460/3519] Built A43.Typical.Basic (6.4s)
+✔ [3461/3519] Built A43.Clifford.Discrete (7.1s)
+✔ [3462/3519] Built A43.Typical.Group (7.5s)
+✔ [3463/3519] Built A43.Clifford.Flat (7.5s)
+✔ [3464/3519] Built A43.Entropy.Signs (8.5s)
+✔ [3465/3519] Built A43.Entropy.LatticeLemmas (41s)
+✔ [3466/3519] Built A43.Clifford.Moment (6.0s)
+✔ [3467/3519] Built A43.Typical.Moments (9.5s)
+✔ [3468/3519] Built A43.Clifford.GateRank (7.0s)
+⚠ [3469/3519] Built A43.Clifford.Bridge (8.5s)
+warning: A43/Clifford/Bridge.lean:260:41: Variable name `hPQ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hPQ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3470/3519] Built A43.Entropy.Cone (9.1s)
+⚠ [3471/3519] Built A43.Clifford.Scrooge (13s)
+warning: A43/Clifford/Scrooge.lean:212:60: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Scrooge.lean:241:25: Variable name `hρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Scrooge.lean:241:45: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Scrooge.lean:241:64: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Scrooge.lean:431:38: Variable name `hϕ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hϕ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3472/3519] Built A43.Typical.PairForm (8.4s)
+✔ [3473/3519] Built A43.Typical.Scrooge (14s)
+✔ [3474/3519] Built A43.Clifford.Purity (7.3s)
+✔ [3475/3519] Built A43.Clifford.Geometry (8.7s)
+✔ [3476/3519] Built A43.Entropy.Decay (8.1s)
+✔ [3477/3519] Built A43.Typical.PairSquare (8.9s)
+⚠ [3478/3519] Built A43.Clifford.Product (9.2s)
+warning: A43/Clifford/Product.lean:522:5: Variable name `hf0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Product.lean:522:19: Variable name `hχ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hχ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3479/3519] Built A43.Thick.Geometry (11s)
+✔ [3480/3519] Built A43.Typical.FourCopy (19s)
+✔ [3481/3519] Built A43.Typical.PairRotate (7.4s)
+✔ [3482/3519] Built A43.Typical.Pair (10s)
+⚠ [3483/3519] Built A43.Clifford.Comparison (21s)
+warning: A43/Clifford/Comparison.lean:677:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: A43/Clifford/Comparison.lean:685:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: A43/Clifford/Comparison.lean:644:21: Variable name `hπpos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hπpos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3484/3519] Built A43.Typical.Variance (25s)
+✔ [3485/3519] Built A43.Thick.Comparison (18s)
+✔ [3486/3519] Built A43.Typical.Subspace (12s)
+✔ [3487/3519] Built A43.Typical.Typical (7.4s)
+✔ [3488/3519] Built A43.Typical.Family (15s)
+✔ [3489/3519] Built A43.Typical.Projected (9.6s)
+✔ [3490/3519] Built A43.Clifford.Gates (199s)
+✔ [3491/3519] Built A43.Clifford.Main (9.9s)
+✔ [3492/3519] Built A43.Thick.Main (11s)
+✔ [3493/3519] Built A43.Entropy.Law (61s)
+✔ [3494/3519] Built A43.Entropy.Waves (8.7s)
+✔ [3495/3519] Built A43.Entropy.Exists (9.4s)
+⚠ [3496/3519] Built A43.Entropy.Twist (21s)
+warning: A43/Entropy/Twist.lean:44:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3497/3519] Built A43.Entropy.Kinds (7.5s)
+⚠ [3498/3519] Built A43.Entropy.Product (8.0s)
+warning: A43/Entropy/Product.lean:27:12: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3499/3519] Built A43.Entropy.Start (9.3s)
+✔ [3500/3519] Built A43.Entropy.Norm (13s)
+✔ [3501/3519] Built A43.Entropy.Filters (6.5s)
+✔ [3502/3519] Built A43.Entropy.Contact (11s)
+✔ [3503/3519] Built A43.Entropy.Link (9.6s)
+✔ [3504/3519] Built A43.Entropy.Kept (8.9s)
+✔ [3505/3519] Built A43.Entropy.Term (10s)
+✔ [3506/3519] Built A43.Entropy.TwoClass (22s)
+✔ [3507/3519] Built A43.Entropy.Random (6.7s)
+✔ [3508/3519] Built A43.Entropy.Bands (25s)
+✔ [3509/3519] Built A43.Entropy.Selected (11s)
+✔ [3510/3519] Built A43.Entropy.Expand (7.1s)
+✔ [3511/3519] Built A43.Entropy.Params (90s)
+✔ [3512/3519] Built A43.Entropy.Fine (10s)
+✔ [3513/3519] Built A43.Entropy.Total (10s)
+✔ [3514/3519] Built A43.Entropy.Circuits (16s)
+✔ [3515/3519] Built A43.Entropy.Suffix (7.1s)
+✔ [3516/3519] Built A43.Entropy.Haar (11s)
+✔ [3517/3519] Built A43.Entropy.Main (16s)
+✔ [3518/3519] Built A43.Entropy.Rotated (17s)
+✔ [3519/3519] Built A43.Entropy.FixedTest (10s)
+Build completed successfully (3519 jobs).
+def A43.Entropy.edges : (L : ℕ) → Finset (A43.Site L × A43.Site L) :=
+fun L => {e | ↑e.2.1 = ↑e.1.1 + 1 ∧ ↑e.2.2 = ↑e.1.2 ∨ ↑e.2.1 = ↑e.1.1 ∧ ↑e.2.2 = ↑e.1.2 + 1}
+def A43.Entropy.Apart : {V : Type} → List (V × V) → Prop :=
+fun {V} l => List.Pairwise (fun e f => e.1 ≠ f.1 ∧ e.1 ≠ f.2 ∧ e.2 ≠ f.1 ∧ e.2 ≠ f.2) l
+structure A43.Entropy.Pattern (L d : ℕ) : Type
+number of parameters: 2
+fields:
+  A43.Entropy.Pattern.layer : ℕ → List (A43.Site L × A43.Site L)
+  A43.Entropy.Pattern.mem : ∀ (s : ℕ), ∀ e ∈ self.layer s, e ∈ A43.Entropy.edges L
+  A43.Entropy.Pattern.apart : ∀ (s : ℕ), A43.Entropy.Apart (self.layer s)
+  A43.Entropy.Pattern.cover : ∀ (s : ℕ),
+      s + 4 ≤ d → ∀ e ∈ A43.Entropy.edges L, ∃ r, s ≤ r ∧ r < s + 4 ∧ e ∈ self.layer r
+constructor:
+  A43.Entropy.Pattern.mk {L d : ℕ} (layer : ℕ → List (A43.Site L × A43.Site L))
+    (mem : ∀ (s : ℕ), ∀ e ∈ layer s, e ∈ A43.Entropy.edges L) (apart : ∀ (s : ℕ), A43.Entropy.Apart (layer s))
+    (cover : ∀ (s : ℕ), s + 4 ≤ d → ∀ e ∈ A43.Entropy.edges L, ∃ r, s ≤ r ∧ r < s + 4 ∧ e ∈ layer r) :
+    A43.Entropy.Pattern L d
+structure A43.Entropy.Uniform {ι : Type} (mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ) : Prop
+number of parameters: 2
+fields:
+  A43.Entropy.Uniform.clifford : ∀ (i : ι), A43.Clifford.CliffordMat (mat i)
+  A43.Entropy.Uniform.complete : ∀ (G : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ),
+      A43.Clifford.CliffordMat G → ∃! i, ∃ c, mat i = c • G
+constructor:
+  A43.Entropy.Uniform.mk {ι : Type} {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+    (clifford : ∀ (i : ι), A43.Clifford.CliffordMat (mat i))
+    (complete :
+      ∀ (G : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ), A43.Clifford.CliffordMat G → ∃! i, ∃ c, mat i = c • G) :
+    A43.Entropy.Uniform mat
+@[reducible] def A43.Entropy.Op : ℕ → ℕ → Type :=
+fun L d => Fin d × A43.Site L × A43.Site L
+def A43.Entropy.gates : {L : ℕ} →
+  {l : List (A43.Site L × A43.Site L)} →
+    (∀ e ∈ l, e ∈ A43.Entropy.edges L) →
+      A43.Entropy.Apart l →
+        (A43.Site L × A43.Site L → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ) → A43.Circuit.Layer L :=
+fun {L} {l} h1 h2 G => { gates := List.map (fun e => A43.Entropy.fixed e (G e)) l, adjacent := ⋯, matching := ⋯ }
+def A43.Entropy.Pattern.circuit : {L d : ℕ} →
+  A43.Entropy.Pattern L d →
+    (A43.Entropy.Op L d → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ) → List (A43.Circuit.Layer L) :=
+fun {L d} P G => List.ofFn fun s => A43.Entropy.gates ⋯ ⋯ fun e => G (s, e)
+def A43.Entropy.mean : {ι : Type} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] f => (↑(Fintype.card ι))⁻¹ * ∑ i, f i
+def A43.Entropy.haarGates : (L d : ℕ) →
+  MeasureTheory.Measure (A43.Entropy.Op L d → ↥(A43.Typical.UG A43.Circuit.Pair)) :=
+fun L d => MeasureTheory.Measure.pi fun x => A43.Typical.haarU A43.Circuit.Pair
+def A43.Entropy.mats : {L d : ℕ} →
+  (A43.Entropy.Op L d → ↥(A43.Typical.UG A43.Circuit.Pair)) →
+    A43.Entropy.Op L d → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ :=
+fun {L d} G o => ↑(G o)
+def A43.Entropy.cliffordGates : {ι : Type} →
+  [Fintype ι] →
+    {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} →
+      A43.Entropy.Uniform mat →
+        (L d : ℕ) → MeasureTheory.Measure (A43.Entropy.Op L d → ↥(A43.Typical.UG A43.Circuit.Pair)) :=
+fun {ι} [Fintype ι] {mat} hU L d =>
+  (↑(Fintype.card (A43.Entropy.Op L d → ι)))⁻¹ • ∑ ω, MeasureTheory.Measure.dirac (A43.Entropy.pick hU ω)
+inductive A43.Entropy.GateLaw : (L d : ℕ) →
+  MeasureTheory.Measure (A43.Entropy.Op L d → ↥(A43.Typical.UG A43.Circuit.Pair)) → Prop
+number of parameters: 2
+constructors:
+A43.Entropy.GateLaw.clifford : ∀ {L d : ℕ} {ι : Type} [inst : Fintype ι]
+  {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} (hU : A43.Entropy.Uniform mat),
+  A43.Entropy.GateLaw L d (A43.Entropy.cliffordGates hU L d)
+A43.Entropy.GateLaw.haar : ∀ {L d : ℕ}, A43.Entropy.GateLaw L d (A43.Entropy.haarGates L d)
+def A43.Entropy.normSum : {m : A43.Thick.Shape} → List (A43.Circuit.Layer m.L) → ℝ :=
+fun {m} ls =>
+  ∑ x,
+    √(A43.Thick.branchOf ls x * (A43.Thick.branchOf ls x).conjTranspose *
+            (A43.Thick.branchOf ls x * (A43.Thick.branchOf ls x).conjTranspose).conjTranspose).trace.re
+def A43.Entropy.lowMass : {m : A43.Thick.Shape} → ℝ → List (A43.Circuit.Layer m.L) → ℝ :=
+fun {m} s ls =>
+  ∑ x, if A43.minEntropy (A43.background (A43.Thick.branchOf ls x)) < s then A43.weight (A43.Thick.branchOf ls x) else 0
+def A43.Entropy.Close : ℝ → ℂ → ℂ → Prop :=
+fun ε χE χD => ‖χE - χD‖ ≤ ε * ‖χD‖
+def A43.Entropy.fixedMoment : {m : A43.Thick.Shape} → ℝ → List (A43.Circuit.Layer m.L) → A43.Thick.Obs m → ℝ :=
+fun {m} ε ls O =>
+  ∑ x,
+    if
+        A43.Entropy.Close ε (A43.Clifford.ensembleMoment 4 O (A43.Thick.branchOf ls x))
+          (A43.Clifford.scrooge 4 O (A43.background (A43.Thick.branchOf ls x))) then
+      A43.weight (A43.Thick.branchOf ls x)
+    else 0
+def A43.Entropy.freshMoment : {m : A43.Thick.Shape} →
+  ℝ →
+    List (A43.Circuit.Layer m.L) →
+      {Ω' : Type} → [Fintype Ω'] → (Ω' → ℝ) → (Ω' → List (A43.Circuit.Layer m.L)) → A43.Thick.Obs m → ℝ :=
+fun {m} ε ls {Ω'} [Fintype Ω'] ν ls' O =>
+  ∑ x,
+    if
+        A43.Entropy.Close ε (∑ ω', ↑(ν ω') * A43.Clifford.ensembleMoment 4 O (A43.Thick.branchOf (ls' ω') x))
+          (A43.Clifford.scrooge 4 O (A43.background (A43.Thick.branchOf ls x))) then
+      A43.weight (A43.Thick.branchOf ls x)
+    else 0
+def A43.Entropy.brick : (L d : ℕ) → A43.Entropy.Pattern L d :=
+fun L d =>
+  { layer := fun s => List.filter (fun e => decide (A43.Entropy.color e = s % 4)) (A43.Entropy.edges L).toList,
+    mem := ⋯, apart := ⋯, cover := ⋯ }
+@[reducible] def A43.Entropy.Data : A43.Thick.Shape → ℕ → Type :=
+fun m d => (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) × (↥(A43.Thick.B m) → Bool)
+def A43.Entropy.amp : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Pattern m.L d → A43.Entropy.Data m d → Matrix (↥(A43.Thick.A m) → Bool) (↥(A43.Thick.C m) → Bool) ℂ :=
+fun {d} {m} P w => A43.Thick.branchOf (P.circuit (A43.Entropy.mats w.1)) w.2
+def A43.Entropy.dataLaw : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Pattern m.L d →
+      MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) →
+        MeasureTheory.Measure (A43.Entropy.Data m d) :=
+fun {d} {m} P Γ =>
+  (Γ.prod MeasureTheory.Measure.count).withDensity fun w => ENNReal.ofReal (A43.weight (A43.Entropy.amp P w))
+def A43.Entropy.safe : {L : ℕ} →
+  {A C : Finset (A43.Site L)} → Matrix (↥A → Bool) (↥C → Bool) ℂ → Matrix (↥A → Bool) (↥C → Bool) ℂ :=
+fun {L} {A C} M => if A43.weight M = 0 then Matrix.single (fun x => false) (fun x => false) 1 else M
+def A43.Entropy.stateA : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Pattern m.L d → A43.Entropy.Data m d → Matrix (↥(A43.Thick.A m) → Bool) (↥(A43.Thick.A m) → Bool) ℂ :=
+fun {d} {m} P w => A43.background (A43.Entropy.safe (A43.Entropy.amp P w))
+inductive A43.Entropy.Suffix : Type
+number of parameters: 0
+constructors:
+A43.Entropy.Suffix.kept : A43.Entropy.Suffix
+A43.Entropy.Suffix.redrawn : A43.Entropy.Suffix
+def A43.Entropy.Suffix.mix : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Suffix →
+      A43.Entropy.Pattern m.L d →
+        (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) →
+          (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) →
+            A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair) :=
+fun {d} {m} s P G G' =>
+  match (motive := A43.Entropy.Suffix → A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) s with
+  | A43.Entropy.Suffix.kept => G
+  | A43.Entropy.Suffix.redrawn => fun o => if P.inner (A43.Thick.A m ∪ A43.Thick.B m) o then G o else G' o
+def A43.Entropy.mixed : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Pattern m.L d →
+      A43.Entropy.Suffix →
+        A43.Entropy.Data m d →
+          (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) →
+            Matrix (↥(A43.Thick.A m) → Bool) (↥(A43.Thick.C m) → Bool) ℂ :=
+fun {d} {m} P s w G' => A43.Entropy.safe (A43.Entropy.amp P (s.mix P w.1 G', w.2))
+def A43.Entropy.projectedOn : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Pattern m.L d →
+      {Γ : MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair))} →
+        A43.Entropy.GateLaw m.L d Γ →
+          A43.Entropy.Suffix →
+            A43.Entropy.Data m d →
+              A43.Typical.Ensemble (↥(A43.Thick.A m) → Bool)
+                ((A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)) × (↥(A43.Thick.C m) → Bool)) :=
+fun {d} {m} P {Γ} hΓ s w =>
+  have this := ⋯;
+  A43.Typical.projected Γ (A43.Entropy.mixed P s w) ⋯ ⋯ (A43.Entropy.zeroVec (A43.Thick.A m)) ⋯
+def A43.Entropy.scroogeOn : {d : ℕ} →
+  {m : A43.Thick.Shape} →
+    A43.Entropy.Pattern m.L d →
+      A43.Entropy.Data m d →
+        A43.Typical.Ensemble (↥(A43.Thick.A m) → Bool) ↥(A43.Typical.UG (↥(A43.Thick.A m) → Bool)) :=
+fun {d} {m} P w => A43.Typical.scrooge (A43.Entropy.stateA P w) ⋯ (A43.Entropy.zeroVec (A43.Thick.A m)) ⋯
+@[reducible] def A43.Typical.UG : (n : Type) →
+  [inst : Fintype n] → [inst_1 : DecidableEq n] → Submonoid (Matrix n n ℂ) :=
+fun n [Fintype n] [DecidableEq n] => Matrix.unitaryGroup n ℂ
+def A43.Typical.haarU : (n : Type) →
+  [inst : Fintype n] → [inst_1 : DecidableEq n] → MeasureTheory.Measure ↥(A43.Typical.UG n) :=
+fun n [Fintype n] [DecidableEq n] => MeasureTheory.Measure.haarMeasure ⊤
+def A43.Typical.rot : {n : Type} →
+  [inst : Fintype n] → [inst_1 : DecidableEq n] → ↥(A43.Typical.UG n) → (n → ℂ) → n → ℂ :=
+fun {n} [Fintype n] [DecidableEq n] V x => (↑V).mulVec x
+def A43.Typical.kvec : {n : Type} → (k : ℕ) → (n → ℂ) → (Fin k → n) → ℂ :=
+fun {n} k x I => ∏ a, x (I a)
+def A43.Typical.score : {n : Type} → [Fintype n] → {k : ℕ} → Matrix (Fin k → n) (Fin k → n) ℂ → (n → ℂ) → ℝ :=
+fun {n} [Fintype n] {k} O x => (star (A43.Typical.kvec k x) ⬝ᵥ O.mulVec (A43.Typical.kvec k x)).re
+def A43.Typical.symTr : {n : Type} → [Fintype n] → {k : ℕ} → Matrix (Fin k → n) (Fin k → n) ℂ → ℝ :=
+fun {n} [Fintype n] {k} O => (↑k.factorial)⁻¹ * ∑ π, (∑ I, O I (I ∘ ⇑π)).re
+def A43.Typical.dsym : ℕ → ℕ → ℕ :=
+fun D k => (D + k - 1).choose k
+def A43.Typical.bench : {n : Type} → [Fintype n] → {k : ℕ} → Matrix (Fin k → n) (Fin k → n) ℂ → ℝ :=
+fun {n} [Fintype n] {k} O => A43.Typical.symTr O / ↑(A43.Typical.dsym (Fintype.card n) k)
+structure A43.Typical.Ensemble (n : Type) [Fintype n] (Ω : Type) [MeasurableSpace Ω] : Type
+number of parameters: 4
+fields:
+  A43.Typical.Ensemble.law : MeasureTheory.Measure Ω
+  A43.Typical.Ensemble.prob : MeasureTheory.IsProbabilityMeasure self.law
+  A43.Typical.Ensemble.vec : Ω → n → ℂ
+  A43.Typical.Ensemble.meas : Measurable self.vec
+  A43.Typical.Ensemble.unit : ∀ (ω : Ω), A43.Typical.Normed (self.vec ω)
+constructor:
+  A43.Typical.Ensemble.mk {n : Type} [Fintype n] {Ω : Type} [MeasurableSpace Ω] (law : MeasureTheory.Measure Ω)
+    (prob : MeasureTheory.IsProbabilityMeasure law) (vec : Ω → n → ℂ) (meas : Measurable vec)
+    (unit : ∀ (ω : Ω), A43.Typical.Normed (vec ω)) : A43.Typical.Ensemble n Ω
+def A43.Typical.Ensemble.state : {n : Type} →
+  [inst : Fintype n] → {Ω : Type} → [inst_1 : MeasurableSpace Ω] → A43.Typical.Ensemble n Ω → Matrix n n ℂ :=
+fun {n} [Fintype n] {Ω} [MeasurableSpace Ω] E => Matrix.of fun i j => ∫ (ω : Ω), E.vec ω i * star (E.vec ω j) ∂E.law
+def A43.Typical.Ensemble.score : {n : Type} →
+  [inst : Fintype n] →
+    [inst_1 : DecidableEq n] →
+      {Ω : Type} →
+        [inst_2 : MeasurableSpace Ω] →
+          A43.Typical.Ensemble n Ω → {k : ℕ} → Matrix (Fin k → n) (Fin k → n) ℂ → ↥(A43.Typical.UG n) → ℝ :=
+fun {n} [Fintype n] [DecidableEq n] {Ω} [MeasurableSpace Ω] E {k} O V =>
+  ∫ (ω : Ω), A43.Typical.score O (A43.Typical.rot V (E.vec ω)) ∂E.law
+def A43.Typical.Ensemble.pur : {n : Type} →
+  [inst : Fintype n] → {Ω : Type} → [inst_1 : MeasurableSpace Ω] → A43.Typical.Ensemble n Ω → ℝ :=
+fun {n} [Fintype n] {Ω} [MeasurableSpace Ω] E => (E.state * E.state).trace.re
+def A43.Typical.pairConst : ℕ → ℝ :=
+fun k => 2 ^ k * ↑(2 * k).factorial
+def A43.Typical.varConst : ℕ → ℝ :=
+fun k => 2 * ↑k + A43.Typical.pairConst k
+def A43.Typical.Agree : {n : Type} →
+  [inst : Fintype n] →
+    [inst_1 : DecidableEq n] →
+      {Ω Ω' : Type} →
+        [inst_2 : MeasurableSpace Ω] →
+          [inst_3 : MeasurableSpace Ω'] →
+            A43.Typical.Ensemble n Ω →
+              A43.Typical.Ensemble n Ω' → {k : ℕ} → Matrix (Fin k → n) (Fin k → n) ℂ → ℝ → ↥(A43.Typical.UG n) → Prop :=
+fun {n} [Fintype n] [DecidableEq n] {Ω Ω'} [MeasurableSpace Ω] [MeasurableSpace Ω'] E F {k} O r V =>
+  |E.score O V - F.score O V| ≤ r * F.score O V
+def A43.Typical.IsState : {n : Type} → [Fintype n] → Matrix n n ℂ → Prop :=
+fun {n} [Fintype n] ρ => ρ.PosSemidef ∧ ρ.trace = 1
+def A43.Typical.unitize : {n : Type} → [Fintype n] → (n → ℂ) → (n → ℂ) → n → ℂ :=
+fun {n} [Fintype n] e x => if x = 0 then e else (↑√(star x ⬝ᵥ x).re)⁻¹ • x
+def A43.Typical.scrooge : {n : Type} →
+  [inst : Fintype n] →
+    [inst_1 : DecidableEq n] →
+      (ρ : Matrix n n ℂ) →
+        A43.Typical.IsState ρ → (e : n → ℂ) → A43.Typical.Normed e → A43.Typical.Ensemble n ↥(A43.Typical.UG n) :=
+fun {n} [Fintype n] [DecidableEq n] ρ hρ e he =>
+  {
+    law :=
+      (A43.Typical.haarU n).withDensity fun W =>
+        ENNReal.ofReal (↑(Fintype.card n) * (star (A43.Typical.rot W e) ⬝ᵥ ρ.mulVec (A43.Typical.rot W e)).re),
+    prob := ⋯, vec := fun W => A43.Typical.unitize e ((CFC.sqrt ρ).mulVec (A43.Typical.rot W e)), meas := ⋯, unit := ⋯ }
+def A43.Typical.outcomeLaw : {I J : Type} →
+  [Fintype I] →
+    [Fintype J] →
+      [inst : MeasurableSpace J] →
+        {Y : Type} →
+          [inst_1 : MeasurableSpace Y] → MeasureTheory.Measure Y → (Y → Matrix I J ℂ) → MeasureTheory.Measure (Y × J) :=
+fun {I J} [Fintype I] [Fintype J] [MeasurableSpace J] {Y} [MeasurableSpace Y] Λ M =>
+  (Λ.prod MeasureTheory.Measure.count).withDensity fun p => ENNReal.ofReal (A43.Born.prob (M p.1) p.2)
+def A43.Typical.projected : {I J : Type} →
+  [inst : Fintype I] →
+    [DecidableEq I] →
+      [inst_2 : Fintype J] →
+        [DecidableEq J] →
+          [inst_4 : MeasurableSpace J] →
+            [DiscreteMeasurableSpace J] →
+              {Y : Type} →
+                [inst_6 : MeasurableSpace Y] →
+                  (Λ : MeasureTheory.Measure Y) →
+                    [MeasureTheory.IsProbabilityMeasure Λ] →
+                      (M : Y → Matrix I J ℂ) →
+                        (∀ (i : I) (j : J), Measurable fun y => M y i j) →
+                          (∀ (y : Y), 0 < A43.weight (M y)) →
+                            (e : I → ℂ) → A43.Typical.Normed e → A43.Typical.Ensemble I (Y × J) :=
+fun {I J} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [MeasurableSpace J] [DiscreteMeasurableSpace J] {Y}
+    [MeasurableSpace Y] Λ [MeasureTheory.IsProbabilityMeasure Λ] M hM h0 e he =>
+  { law := A43.Typical.outcomeLaw Λ M, prob := ⋯, vec := fun p => A43.Typical.unitize e fun i => M p.1 i p.2, meas := ⋯,
+    unit := ⋯ }
+def A43.Typical.lift : {n : Type} →
+  {q k : ℕ} → Matrix n (Fin q) ℂ → Matrix (Fin k → Fin q) (Fin k → Fin q) ℂ → Matrix (Fin k → n) (Fin k → n) ℂ :=
+fun {n} {q k} S O =>
+  have K := Matrix.of fun I a => ∏ c, S (I c) (a c);
+  K * O * K.conjTranspose
+A43.Interface.exists_traces (w h : ℕ) (hw : 1 ≤ w) :
+  ∃ Γ tr,
+    (∀ (σ : A43.Interface.Pt → Bool),
+        A43.Interface.Bdry w h σ → ∃! γ, γ ∈ Γ ∧ (∀ p ∈ (tr γ).neg, σ p = true) ∧ ∀ p ∈ (tr γ).pos, σ p = false) ∧
+      ∀ γ ∈ Γ,
+        (tr γ).neg ⊆ A43.Interface.tiles w h ∧
+          (tr γ).pos ⊆ A43.Interface.tiles w h ∧
+            (tr γ).neg.card + (tr γ).pos.card ≤ γ.length ∧
+              (∀ q ∈ (tr γ).pairs,
+                  A43.Interface.Adj q.1 q.2 ∧
+                    1 ≤ q.1.1 ∧
+                      q.1.1 ≤ ↑w ∧
+                        1 ≤ q.2.1 ∧ q.2.1 ≤ ↑w ∧ (q.1 ∈ (tr γ).neg ∨ q.1.2 = ↑h + 1) ∧ (q.2 ∈ (tr γ).pos ∨ q.2.2 = 0)) ∧
+                2 * w - 1 ≤ (tr γ).pairs.card ∧ γ.length ≤ (tr γ).pairs.card + 4 * (h + 2)
+A43.Interface.exists_sparse (P : Finset (A43.Interface.Pt × A43.Interface.Pt)) (hP : ∀ q ∈ P, A43.Interface.Adj q.1 q.2)
+  (K : ℕ) (hK : 1 ≤ K) :
+  ∃ Q ⊆ P, P.card ≤ 6 * K ^ 2 * Q.card ∧ ∀ q ∈ Q, ∀ q' ∈ Q, q ≠ q' → ↑K ≤ |q.1.1 - q'.1.1| ∨ ↑K ≤ |q.1.2 - q'.1.2|
+A43.Entropy.Uniform.mean_image {ι : Type} [Fintype ι] {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+  (h : A43.Entropy.Uniform mat) {p : A43.Entropy.Duo} (hp : p ≠ A43.Entropy.idd) (F : A43.Entropy.Duo → ℝ) :
+  (A43.Entropy.mean fun i => F (h.image i p)) = 1 / 15 * ∑ q ∈ Finset.univ.erase A43.Entropy.idd, F q
+A43.Entropy.sum_twirl_fixed {V : Type} [Fintype V] [DecidableEq V] {e : V × V}
+  {U : Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} (he : e.1 ≠ e.2) (hU : U.conjTranspose * U = 1)
+  (c : A43.Clifford.Label V → ℝ) (ψ : A43.Circuit.Wave V) :
+  ∑ x, A43.Entropy.twirl e c x * A43.Entropy.sq ((A43.Entropy.fixed e U).act ψ) x =
+    ∑ x, A43.Entropy.twirl e c x * A43.Entropy.sq ψ x
+A43.Entropy.twirl_sw {V : Type} [Fintype V] [DecidableEq V] {e : V × V} (he : e.1 ≠ e.2) (S : A43.Entropy.Spins V)
+  (x : A43.Clifford.Label V) :
+  A43.Entropy.twirl e (A43.Entropy.sw S) x = A43.Entropy.pull e (fun S => A43.Entropy.sw S x) S
+A43.Entropy.sum_gain {V : Type} [Fintype V] [DecidableEq V] {G H : Finset (V × V)} (hG : A43.Entropy.Deg4 G)
+  (hH : H ⊆ G) {l : List (V × V)} (hl : ∀ e ∈ l, e ∈ G) (hHl : ∀ e ∈ H, e ∈ l) {a : A43.Entropy.Spins V → ℝ}
+  (ha : ∀ (S : A43.Entropy.Spins V), 0 ≤ a S) :
+  ∑ S, A43.Entropy.pushes l a S * A43.Entropy.θ ^ A43.Entropy.dis H S ≤ ∑ S, a S
+A43.Entropy.sum_loss {V : Type} [Fintype V] [DecidableEq V] {G : Finset (V × V)} (hG : A43.Entropy.Deg4 G)
+  {l : List (V × V)} (hl : ∀ e ∈ l, e ∈ G) {H : Finset (V × V)} (hH : H ⊆ G) (hHl : ∀ e ∈ H, e ∈ l)
+  {a : A43.Entropy.Spins V → ℝ} (ha : ∀ (S : A43.Entropy.Spins V), 0 ≤ a S) {m : ℕ}
+  (hm : ∀ (S : A43.Entropy.Spins V), a S ≠ 0 → m ≤ A43.Entropy.dis H S) :
+  ∑ S, A43.Entropy.pushes l a S ≤ (A43.Entropy.θ ^ m)⁻¹ * ∑ S, a S
+A43.Entropy.Sched.two_step {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {b : A43.Entropy.Box}
+  (h : A43.Entropy.Sched layer T) (v0 : A43.Site L) {k : A43.Site L → A43.Entropy.Kind}
+  (hk : ∀ (v : A43.Site L), k v ≠ A43.Entropy.Kind.meas) {M t : ℕ} (ht : t + 4 ≤ T) (hM : t ≤ M) {v₁ v₂ : ℝ}
+  (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) {δ : ℕ} (hδ : {v | M < A43.Entropy.rad b v ∧ A43.Entropy.rad b v ≤ M + 4}.card ≤ δ) :
+  (1 + (v₁ + v₂) / Real.log A43.Entropy.θ) * (Real.log (A43.Entropy.Zt b layer k (M + 4) (t + 4)) - Real.log 2) ≤
+    ↑(A43.Entropy.near L b (M + 4) \ A43.Entropy.near L b M).card +
+              ↑(A43.Entropy.near L b M \ A43.Entropy.near L b (M - t)).card * Real.exp (-v₁) +
+            ↑(A43.Entropy.near L b M).card * Real.exp (-v₂) +
+          v₁ / Real.log A43.Entropy.θ * ↑δ +
+        v₁ / Real.log A43.Entropy.θ * (Real.log (A43.Entropy.Zt b layer k M t) - Real.log 2) +
+      v₂ / Real.log A43.Entropy.θ * (Real.log (A43.Entropy.Zt b layer k (M + 4) t) - Real.log 2)
+A43.Entropy.contact {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {b : A43.Entropy.Box}
+  (h : A43.Entropy.Sched layer T) (hT : 4 ≤ T) {k : A43.Site L → A43.Entropy.Kind}
+  {f : A43.Clifford.Label (A43.Site L) → ℝ} (hf : ∀ (y : A43.Clifford.Label (A43.Site L)), f y ≤ 1) {r m : ℕ}
+  (hr : 1 ≤ r) (hrL : r < L) (hy0 : b.y0 = r - 1) (hy1 : b.y1 = r - 1) (hx : b.x0 + m ≤ b.x1 + 1) (hxL : b.x1 < L)
+  (hkA : ∀ (v : A43.Site L), A43.Entropy.rad b v ≤ 4 → r ≤ ↑v.2 → k v = A43.Entropy.Kind.keep)
+  (hkB : ∀ (v : A43.Site L), A43.Entropy.rad b v ≤ 4 → ↑v.2 < r → k v = A43.Entropy.Kind.none) :
+  A43.Entropy.Small b layer 4 4 k f (A43.Entropy.θ ^ m)⁻¹
+A43.Entropy.isolated {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {b : A43.Entropy.Box}
+  (h : A43.Entropy.Sched layer T) {n r : ℕ} (hn : 1 ≤ n) (hT : 8 * n ≤ T) {k : A43.Site L → A43.Entropy.Kind}
+  (hk : ∀ (v : A43.Site L), k v ≠ A43.Entropy.Kind.meas)
+  (hk0 : ∀ (v : A43.Site L), r < A43.Entropy.rad b v → A43.Entropy.rad b v ≤ r + 16 * n → k v = A43.Entropy.Kind.none)
+  {f : A43.Clifford.Label (A43.Site L) → ℝ} (hf : ∀ (y : A43.Clifford.Label (A43.Site L)), f y ≤ 1)
+  (hf0 :
+    ∀ (y : A43.Clifford.Label (A43.Site L)),
+      f y ≠ 0 → ∃ v, A43.Entropy.cell y v ≠ A43.Entropy.idc ∧ A43.Entropy.rad b v = 0)
+  {far : A43.Site L} (hfar : r + 8 * n < A43.Entropy.rad b far) {s : ℕ} (hx : b.x1 + 1 ≤ b.x0 + s)
+  (hy : b.y1 + 1 ≤ b.y0 + s) {v : ℝ} (hv : 0 < v) (h1 : 4 * ↑(s + 2 * (r + 16 * n)) ^ 2 * Real.exp (-v) ≤ 1)
+  (h2 : (v / Real.log A43.Entropy.θ / (1 + v / Real.log A43.Entropy.θ)) ^ n * ↑(s + 2 * (r + 16 * n)) ^ 2 ≤ 1) :
+  A43.Entropy.Small b layer (r + 16 * n) (8 * n) k f (2 * Real.exp 2 * (A43.Entropy.θ ^ n)⁻¹)
+A43.Entropy.surrounded {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {b : A43.Entropy.Box}
+  (h : A43.Entropy.Sched layer T) (hL : 2 ≤ L) {n q J : ℕ} (hn : 1 ≤ n) (hq : J + 3 ≤ q) (hT : 32 * n * 2 ^ J ≤ T)
+  (hbx : b.x0 ≤ b.x1) (hby : b.y0 ≤ b.y1) {s : ℕ} (hx : b.x1 + 1 ≤ b.x0 + s) (hy : b.y1 + 1 ≤ b.y0 + s)
+  {k : A43.Site L → A43.Entropy.Kind} (hk : ∀ (v : A43.Site L), k v ≠ A43.Entropy.Kind.meas) {Z : A43.Entropy.Box}
+  (hZk : ∀ (v : A43.Site L), A43.Entropy.rad Z v ≤ 32 * n * 2 ^ J → k v = A43.Entropy.Kind.none)
+  (hZr : ∀ v ∈ Z.sites L, A43.Entropy.rad b v ≤ 32 * n * 2 ^ q + 32 * n * 2 ^ J) (hZx : Z.x0 + 2 ^ q ≤ Z.x1 + 1)
+  (hZy : Z.y0 + 2 ^ q ≤ Z.y1 + 1) (hZL : Z.x1 < L ∧ Z.y1 < L) {f : A43.Clifford.Label (A43.Site L) → ℝ}
+  (hf : ∀ (y : A43.Clifford.Label (A43.Site L)), f y ≤ 1)
+  (hf0 :
+    ∀ (y : A43.Clifford.Label (A43.Site L)),
+      f y ≠ 0 →
+        ∀ (i : ℕ),
+          1 ≤ i →
+            i ≤ 2 ^ q →
+              ∃ v,
+                A43.Entropy.cell y v ≠ A43.Entropy.idc ∧
+                  32 * n * (i - 1) + 1 ≤ A43.Entropy.rad b v ∧ A43.Entropy.rad b v ≤ 32 * n * i)
+  {N : ℕ} (hN : N = 32 * n * 2 ^ q + 2 * (32 * n * 2 ^ J)) {v₁ v₂ : ℝ} (hv₁ : 0 ≤ v₁) (hv₂ : 0 < v₂) :
+  A43.Entropy.Small b layer N (32 * n * 2 ^ J) k f
+    ((A43.Entropy.θ ^ (J * (n * 2 ^ q)))⁻¹ *
+      (2 *
+        Real.exp
+          (A43.Entropy.rimCost s N (8 * n) v₁ v₂ +
+            ((v₁ + v₂) / Real.log A43.Entropy.θ / (1 + (v₁ + v₂) / Real.log A43.Entropy.θ)) ^ (8 * n) *
+              ↑(s + 2 * N) ^ 2)))
+A43.Entropy.exists_scales {ε : ℝ} (hε : 0 < ε) :
+  ∃ n q J,
+    1 ≤ n ∧
+      J + 3 ≤ q ∧
+        (∃ v,
+            0 < v ∧
+              4 * (4 * ↑(128 * n * 2 ^ q)) ^ 2 * Real.exp (-v) ≤ 1 ∧
+                (v / Real.log A43.Entropy.θ / (1 + v / Real.log A43.Entropy.θ)) ^ n * (4 * ↑(128 * n * 2 ^ q)) ^ 2 ≤
+                  1) ∧
+          2 ^ q * √(2 * Real.exp 2 * (A43.Entropy.θ ^ n)⁻¹) ≤ ε ∧
+            (∃ v₁ v₂,
+                0 ≤ v₁ ∧
+                  0 < v₂ ∧
+                    ∀ (s N : ℕ),
+                      s + 2 * N + 8 ≤ 4 * (128 * n * 2 ^ q) →
+                        √((A43.Entropy.θ ^ (J * (n * 2 ^ q)))⁻¹ *
+                              (2 *
+                                Real.exp
+                                  (A43.Entropy.rimCost s N (8 * n) v₁ v₂ +
+                                    ((v₁ + v₂) / Real.log A43.Entropy.θ / (1 + (v₁ + v₂) / Real.log A43.Entropy.θ)) ^
+                                        (8 * n) *
+                                      ↑(s + 2 * N) ^ 2))) ≤
+                          ε) ∧
+              √(A43.Entropy.θ ^ (128 * n * 2 ^ q - 16))⁻¹ ≤ ε
+A43.Entropy.term_bound {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {ι : Type} [Fintype ι]
+  {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} {J : Type} [Fintype J] [DecidableEq J]
+  (hU : A43.Entropy.Uniform mat) {F : ℕ × A43.Site L × A43.Site L → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+  (hF : ∀ (x : ℕ × A43.Site L × A43.Site L), (F x).conjTranspose * F x = 1) (h : A43.Entropy.Sched layer T) (hL : 2 ≤ L)
+  {A B : Finset (A43.Site L)} (hAB : Disjoint A B) {R : J → A43.Entropy.Region}
+  (hW : ∀ (i j : J), i ≠ j → Disjoint (A43.Entropy.ball L (R i).b (R i).N) (A43.Entropy.ball L (R j).b (R j).N))
+  (ht4 : ∀ (j : J), 4 ≤ (R j).t) (htT : ∀ (j : J), (R j).t ≤ T) {H : J → Finset (Finset (A43.Site L))}
+  {Ms : Finset (A43.Site L)} (hH : ∀ (j : J), ∀ U ∈ H j, ∀ v ∈ U, A43.Entropy.rad (R j).b v + 4 ≤ (R j).N) {K : J → ℝ}
+  (hK0 : ∀ (j : J), 0 ≤ K j)
+  (hS :
+    ∀ (j : J) (k : A43.Site L → A43.Entropy.Kind),
+      (∀ (v : A43.Site L), k v ≠ A43.Entropy.Kind.meas) →
+        (∀ v ∈ Ms, k v = A43.Entropy.Kind.none) →
+          (∀ v ∉ A, v ∉ B → k v = A43.Entropy.Kind.none) →
+            (∀ v ∈ A, v ∉ Ms → k v = A43.Entropy.Kind.keep) →
+              A43.Entropy.Small (R j).b layer (R j).N (R j).t k (A43.Entropy.ind (H j) ∅) (K j))
+  (ψ : A43.Circuit.Wave (A43.Site L)) :
+  A43.Entropy.avg (A43.Entropy.act mat Prod.snd F) (A43.Entropy.kept layer T R Finset.univ.toList).reverse
+      (A43.Entropy.N A B (A43.Entropy.ind (Finset.univ.biUnion H) Ms)) ψ ≤
+    √(∏ j, K j) * (A43.Clifford.norm2 ψ).re
+A43.Entropy.mean_norm_le {t : A43.Entropy.Tiling} {c : A43.Entropy.Scale} {v₀ v₁ v₂ : ℝ}
+  {layer : ℕ → List (A43.Site t.L × A43.Site t.L)} {d : ℕ} {ι : Type} [Fintype ι]
+  {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} (hU : A43.Entropy.Uniform mat)
+  {U : A43.Entropy.Op t.L d → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+  (hF' : ∀ (o : A43.Entropy.Op t.L d), (U o).conjTranspose * U o = 1) (h : A43.Entropy.Sched layer d) (hd : 0 < d)
+  (hT : c.T ≤ d) (hb : t.b = c.b) (hc : A43.Entropy.Fine c ((1 / 1024) ^ 150) v₀ v₁ v₂)
+  (φ : A43.Circuit.Wave (A43.Site t.L)) :
+  (A43.Entropy.mean fun ω =>
+      A43.Entropy.N (A43.Entropy.keptA t) (A43.Entropy.measB t) (fun x => 1) (A43.Entropy.final mat layer hd U φ ω)) ≤
+    2 ^ 32 * (1 / 4) ^ t.w * (A43.Clifford.norm2 φ).re
+A43.Entropy.norm_decay :
+  ∃ b₀ d₀ L₀ γ,
+    0 < γ ∧
+      ∀ (d : ℕ),
+        d₀ ≤ d →
+          ∀ (m : A43.Thick.Shape),
+            L₀ ≤ m.L →
+              b₀ ≤ m.h →
+                m.h + b₀ ≤ m.H →
+                  m.H < m.L →
+                    ∀ (P : A43.Entropy.Pattern m.L d) {ι : Type} [inst : Fintype ι]
+                      {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ},
+                      A43.Entropy.Uniform mat →
+                        ∀ {U : A43.Entropy.Op m.L d → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ},
+                          (∀ (o : A43.Entropy.Op m.L d), (U o).conjTranspose * U o = 1) →
+                            (A43.Entropy.mean fun ω => A43.Entropy.normSum (P.circuit fun o => mat (ω o) * U o)) ≤
+                              2 ^ (-(2 * γ * ↑m.L))
+A43.Entropy.low_entropy_le {m : A43.Thick.Shape} (ls : List (A43.Circuit.Layer m.L)) (t : ℝ) :
+  (∑ x,
+      if A43.minEntropy (A43.background (A43.Thick.branchOf ls x)) < t then A43.weight (A43.Thick.branchOf ls x)
+      else 0) ≤
+    2 ^ t * A43.Entropy.N (A43.Thick.A m) (A43.Thick.B m) (fun x => 1) (A43.Circuit.evolve ls A43.Circuit.vacuum)
+A43.Entropy.exists_uniform : ∃ n mat, A43.Entropy.Uniform mat
+A43.Entropy.Pattern.valid {L d : ℕ} (P : A43.Entropy.Pattern L d)
+  {G : A43.Entropy.Op L d → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ}
+  (hG : ∀ (o : A43.Entropy.Op L d), A43.Clifford.CliffordMat (G o)) : A43.Strip.Valid d (P.circuit G)
+A43.Entropy.entropy_tail :
+  ∃ b₀ d₀ L₀ γ,
+    0 < γ ∧
+      ∀ (d : ℕ),
+        d₀ ≤ d →
+          ∀ (m : A43.Thick.Shape),
+            L₀ ≤ m.L →
+              b₀ ≤ m.h →
+                m.h + b₀ ≤ m.H →
+                  m.H < m.L →
+                    ∀ (P : A43.Entropy.Pattern m.L d),
+                      (∀ {ι : Type} [inst : Fintype ι] {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ},
+                          A43.Entropy.Uniform mat →
+                            (A43.Entropy.mean fun ω => A43.Entropy.normSum (P.circuit fun o => mat (ω o))) ≤
+                                2 ^ (-(2 * γ * ↑m.L)) ∧
+                              (A43.Entropy.mean fun ω =>
+                                  A43.Entropy.lowMass (γ * ↑m.L) (P.circuit fun o => mat (ω o))) ≤
+                                2 ^ (-(γ * ↑m.L))) ∧
+                        ∫ (G : A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)),
+                              A43.Entropy.normSum (P.circuit (A43.Entropy.mats G)) ∂A43.Entropy.haarGates m.L d ≤
+                            2 ^ (-(2 * γ * ↑m.L)) ∧
+                          ∫ (G : A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)),
+                              A43.Entropy.lowMass (γ * ↑m.L)
+                                (P.circuit (A43.Entropy.mats G)) ∂A43.Entropy.haarGates m.L d ≤
+                            2 ^ (-(γ * ↑m.L))
+A43.Entropy.moment_failure :
+  ∃ b₀ d₀,
+    ∀ (d : ℕ),
+      d₀ ≤ d →
+        ∃ η δ R,
+          0 < η ∧
+            0 < δ ∧
+              ∀ᶠ (L : ℕ) in Filter.atTop,
+                ∀ (m : A43.Thick.Shape),
+                  m.L = L →
+                    b₀ ≤ m.h →
+                      m.h + b₀ ≤ m.H →
+                        m.H < m.L →
+                          ↑m.H ≤ η * ↑m.L →
+                            ∀ (P : A43.Entropy.Pattern m.L d) {ι : Type} [inst : Fintype ι]
+                              {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ},
+                              A43.Entropy.Uniform mat →
+                                ∀ ε < 1,
+                                  ∀ {Ω' : Type} [inst_1 : Fintype Ω'] (ν : (A43.Entropy.Op m.L d → ι) → Ω' → ℝ)
+                                    (ls' : (A43.Entropy.Op m.L d → ι) → Ω' → List (A43.Circuit.Layer m.L)),
+                                    (∀ (ω : A43.Entropy.Op m.L d → ι) (ω' : Ω'), 0 ≤ ν ω ω') →
+                                      (∀ (ω : A43.Entropy.Op m.L d → ι), ∑ ω', ν ω ω' = 1) →
+                                        (∀ (ω : A43.Entropy.Op m.L d → ι) (ω' : Ω'),
+                                            A43.Strip.Valid d (ls' ω ω') ∧
+                                              A43.Strip.Resample (P.circuit fun o => mat (ω o)) (ls' ω ω')
+                                                (A43.Thick.A m ∪ A43.Thick.B m)) →
+                                          ∃ j,
+                                            1 ≤ j ∧
+                                              j < R ∧
+                                                (A43.Clifford.test (A43.Thick.Ecut m R j)).PosSemidef ∧
+                                                  (A43.Entropy.mean fun ω =>
+                                                      A43.Entropy.freshMoment ε (P.circuit fun o => mat (ω o)) (ν ω)
+                                                        (ls' ω) (A43.Clifford.test (A43.Thick.Ecut m R j))) ≤
+                                                    1 - δ
+A43.Entropy.moment_failure_fixed :
+  ∃ b₀ d₀,
+    ∀ (d : ℕ),
+      d₀ ≤ d →
+        ∃ η δ R,
+          0 < η ∧
+            0 < δ ∧
+              ∀ᶠ (L : ℕ) in Filter.atTop,
+                ∀ (m : A43.Thick.Shape),
+                  m.L = L →
+                    b₀ ≤ m.h →
+                      m.h + b₀ ≤ m.H →
+                        m.H < m.L →
+                          ↑m.H ≤ η * ↑m.L →
+                            ∀ (P : A43.Entropy.Pattern m.L d) {ι : Type} [inst : Fintype ι]
+                              {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ},
+                              A43.Entropy.Uniform mat →
+                                ∀ ε < 1,
+                                  ∃ j,
+                                    1 ≤ j ∧
+                                      j < R ∧
+                                        (A43.Clifford.test (A43.Thick.Ecut m R j)).PosSemidef ∧
+                                          (A43.Entropy.mean fun ω =>
+                                              A43.Entropy.fixedMoment ε (P.circuit fun o => mat (ω o))
+                                                (A43.Clifford.test (A43.Thick.Ecut m R j))) ≤
+                                            1 - δ
+A43.Entropy.hypotheses_met (b₀ d : ℕ) {η : ℝ} (hη : 0 < η) :
+  (∃ n mat, A43.Entropy.Uniform mat) ∧
+    ∀ᶠ (L : ℕ) in Filter.atTop,
+      ∃ m, m.L = L ∧ b₀ ≤ m.h ∧ m.h + b₀ ≤ m.H ∧ m.H < m.L ∧ ↑m.H ≤ η * ↑m.L ∧ Nonempty (A43.Entropy.Pattern m.L d)
+A43.Entropy.gram_resample {m : A43.Thick.Shape} {ls ls' : List (A43.Circuit.Layer m.L)}
+  (hls : A43.Circuit.unitaryLayers ls) (hls' : A43.Circuit.unitaryLayers ls')
+  (hr : A43.Strip.Resample ls ls' (A43.Thick.A m ∪ A43.Thick.B m)) (x : ↥(A43.Thick.B m) → Bool) :
+  A43.Thick.branchOf ls' x * (A43.Thick.branchOf ls' x).conjTranspose =
+    A43.Thick.branchOf ls x * (A43.Thick.branchOf ls x).conjTranspose
+A43.Entropy.projectedOn_state {d : ℕ} {m : A43.Thick.Shape} (P : A43.Entropy.Pattern m.L d)
+  {Γ : MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair))}
+  (hΓ : A43.Entropy.GateLaw m.L d Γ) (s : A43.Entropy.Suffix) (w : A43.Entropy.Data m d) :
+  (A43.Entropy.projectedOn P hΓ s w).state = A43.Entropy.stateA P w
+A43.Entropy.scroogeOn_state {d : ℕ} {m : A43.Thick.Shape} (P : A43.Entropy.Pattern m.L d) (w : A43.Entropy.Data m d) :
+  (A43.Entropy.scroogeOn P w).state = A43.Entropy.stateA P w
+A43.Entropy.mean_pur_le {d : ℕ} {m : A43.Thick.Shape} (hA : m.H < m.L) (P : A43.Entropy.Pattern m.L d)
+  {Γ : MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair))}
+  (hΓ : A43.Entropy.GateLaw m.L d Γ) :
+  ∫ (w : A43.Entropy.Data m d), (A43.Entropy.scroogeOn P w).pur ∂A43.Entropy.dataLaw P Γ ≤
+    ∫ (G : A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair)),
+      A43.Entropy.normSum (P.circuit (A43.Entropy.mats G)) ∂Γ
+A43.Entropy.typical_test :
+  ∃ b₀ d₀ L₀ γ,
+    0 < γ ∧
+      ∀ (d : ℕ),
+        d₀ ≤ d →
+          ∀ (m : A43.Thick.Shape),
+            L₀ ≤ m.L →
+              b₀ ≤ m.h →
+                m.h + b₀ ≤ m.H →
+                  m.H < m.L →
+                    ∀ (P : A43.Entropy.Pattern m.L d)
+                      {Γ : MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair))}
+                      (hΓ : A43.Entropy.GateLaw m.L d Γ) (s : A43.Entropy.Suffix) {k : ℕ}
+                      {O : Matrix (Fin k → ↥(A43.Thick.A m) → Bool) (Fin k → ↥(A43.Thick.A m) → Bool) ℂ},
+                      O.PosSemidef →
+                        (A43.Typical.haarU (↥(A43.Thick.A m) → Bool)).real
+                            {V |
+                              2 ^ (-(γ * ↑m.L / 2)) <
+                                (A43.Entropy.dataLaw P Γ).real
+                                  {w |
+                                    ¬A43.Typical.Agree (A43.Entropy.projectedOn P hΓ s w) (A43.Entropy.scroogeOn P w) O
+                                        (4 * 2 ^ (-(γ * ↑m.L / 4))) V}} ≤
+                          2 * A43.Typical.varConst k * 2 ^ (-(γ * ↑m.L))
+A43.Entropy.typical_subspace :
+  ∃ b₀ d₀ L₀ γ,
+    0 < γ ∧
+      γ ≤ 1 ∧
+        ∀ (d : ℕ),
+          d₀ ≤ d →
+            ∀ (m : A43.Thick.Shape),
+              L₀ ≤ m.L →
+                b₀ ≤ m.h →
+                  m.h + b₀ ≤ m.H →
+                    m.H < m.L →
+                      ∀ (P : A43.Entropy.Pattern m.L d)
+                        {Γ : MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair))}
+                        (hΓ : A43.Entropy.GateLaw m.L d Γ) (s : A43.Entropy.Suffix) {q k : ℕ},
+                        0 < q →
+                          ↑q ^ k ≤ 2 ^ (γ * ↑m.L / 8) →
+                            ∀ {S : Matrix (↥(A43.Thick.A m) → Bool) (Fin q) ℂ},
+                              S.conjTranspose * S = 1 →
+                                (A43.Typical.haarU (↥(A43.Thick.A m) → Bool)).real
+                                    {V |
+                                      2 ^ (-(γ * ↑m.L / 2)) <
+                                        (A43.Entropy.dataLaw P Γ).real
+                                          {w |
+                                            ∃ O,
+                                              O.PosSemidef ∧
+                                                ¬A43.Typical.Agree (A43.Entropy.projectedOn P hΓ s w)
+                                                    (A43.Entropy.scroogeOn P w) (A43.Typical.lift S O)
+                                                    (4 * 2 ^ (-(γ * ↑m.L / 4))) V}} ≤
+                                  32 * A43.Typical.varConst k * 2 ^ (-(γ * ↑m.L / 2))
+A43.Entropy.exists_frame {m : A43.Thick.Shape} (hA : m.H < m.L) {q : ℕ} (hq : q ≤ 2 ^ m.L) :
+  ∃ S, S.conjTranspose * S = 1
+A43.Entropy.entropy_data :
+  ∃ b₀ d₀ L₀ γ,
+    0 < γ ∧
+      ∀ (d : ℕ),
+        d₀ ≤ d →
+          ∀ (m : A43.Thick.Shape),
+            L₀ ≤ m.L →
+              b₀ ≤ m.h →
+                m.h + b₀ ≤ m.H →
+                  m.H < m.L →
+                    ∀ (P : A43.Entropy.Pattern m.L d)
+                      {Γ : MeasureTheory.Measure (A43.Entropy.Op m.L d → ↥(A43.Typical.UG A43.Circuit.Pair))},
+                      A43.Entropy.GateLaw m.L d Γ →
+                        (A43.Entropy.dataLaw P Γ).real
+                            {w | A43.minEntropy (A43.background (A43.Entropy.amp P w)) < γ * ↑m.L} ≤
+                          2 ^ (-(γ * ↑m.L))
+A43.Entropy.score_projected {d : ℕ} {m : A43.Thick.Shape} {ι : Type} [Fintype ι]
+  {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} (hU : A43.Entropy.Uniform mat) (P : A43.Entropy.Pattern m.L d)
+  (s : A43.Entropy.Suffix) {w : A43.Entropy.Data m d}
+  (hw : ∀ (o : A43.Entropy.Op m.L d), A43.Clifford.CliffordMat (A43.Entropy.mats w.1 o))
+  (h0 : 0 < A43.weight (A43.Entropy.amp P w)) :
+  (A43.Entropy.projectedOn P ⋯ s w).score (A43.Clifford.test Finset.univ) 1 = 1
+A43.Entropy.rank_ge {W : Type} [Fintype W] [DecidableEq W] {ρ : Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ}
+  (hρ : A43.Typical.IsState ρ) (hd : A43.Clifford.DiscreteM ρ) {s : ℝ} (h : s ≤ A43.minEntropy ρ) : 2 ^ s ≤ ↑ρ.rank
+A43.Entropy.prescribed_test_fails :
+  ∃ b₀ d₀ L₀ γ,
+    0 < γ ∧
+      ∀ (d : ℕ),
+        d₀ ≤ d →
+          ∀ (m : A43.Thick.Shape),
+            L₀ ≤ m.L →
+              b₀ ≤ m.h →
+                m.h + b₀ ≤ m.H →
+                  m.H < m.L →
+                    ∀ (P : A43.Entropy.Pattern m.L d) {ι : Type} [inst : Fintype ι]
+                      {mat : ι → Matrix A43.Circuit.Pair A43.Circuit.Pair ℂ} (hU : A43.Entropy.Uniform mat)
+                      (s : A43.Entropy.Suffix),
+                      (A43.Clifford.test Finset.univ).PosSemidef ∧
+                        (A43.Entropy.dataLaw P (A43.Entropy.cliffordGates hU m.L d)).real
+                            {w |
+                              ¬((A43.Entropy.projectedOn P ⋯ s w).score (A43.Clifford.test Finset.univ) 1 = 1 ∧
+                                  (A43.Entropy.scroogeOn P w).score (A43.Clifford.test Finset.univ) 1 ≤
+                                    4 * 2 ^ (-(γ * ↑m.L)))} ≤
+                          2 ^ (-(γ * ↑m.L))
+A43.Typical.integral_entries {n : Type} [Fintype n] [DecidableEq n] {k : ℕ} {ψ : n → ℂ} (hψ : A43.Typical.Normed ψ)
+  (I J : Fin k → n) :
+  ∫ (V : ↥(A43.Typical.UG n)),
+      (∏ a, A43.Typical.rot V ψ (I a)) * star (∏ a, A43.Typical.rot V ψ (J a)) ∂A43.Typical.haarU n =
+    (↑((Fintype.card n).ascFactorial k))⁻¹ * ∑ π, if I ∘ ⇑π = J then 1 else 0
+A43.Typical.integral_score {n : Type} [Fintype n] [DecidableEq n] {k : ℕ} (O : Matrix (Fin k → n) (Fin k → n) ℂ)
+  {ψ : n → ℂ} (hψ : A43.Typical.Normed ψ) :
+  ∫ (V : ↥(A43.Typical.UG n)), A43.Typical.score O (A43.Typical.rot V ψ) ∂A43.Typical.haarU n = A43.Typical.bench O
+A43.Typical.pair_le {n : Type} [Fintype n] [DecidableEq n] {k : ℕ} (hD : 2 ≤ Fintype.card n)
+  {O : Matrix (Fin k → n) (Fin k → n) ℂ} (hO : O.PosSemidef) {ψ φ : n → ℂ} (hψ : A43.Typical.Normed ψ)
+  (hφ : A43.Typical.Normed φ) :
+  ∫ (V : ↥(A43.Typical.UG n)),
+      A43.Typical.score O (A43.Typical.rot V ψ) * A43.Typical.score O (A43.Typical.rot V φ) ∂A43.Typical.haarU n ≤
+    A43.Typical.bench O ^ 2 * (1 + ↑k / (↑(Fintype.card n) - 1) + A43.Typical.pairConst k * ‖star ψ ⬝ᵥ φ‖ ^ 2)
+A43.Typical.mean_score {n : Type} [Fintype n] [DecidableEq n] {Ω : Type} [MeasurableSpace Ω]
+  (E : A43.Typical.Ensemble n Ω) {k : ℕ} (O : Matrix (Fin k → n) (Fin k → n) ℂ) :
+  ∫ (V : ↥(A43.Typical.UG n)), E.score O V ∂A43.Typical.haarU n = A43.Typical.bench O
+A43.Typical.variance_le {n : Type} [Fintype n] [DecidableEq n] {Ω : Type} [MeasurableSpace Ω] (hD : 2 ≤ Fintype.card n)
+  (E : A43.Typical.Ensemble n Ω) {k : ℕ} {O : Matrix (Fin k → n) (Fin k → n) ℂ} (hO : O.PosSemidef) :
+  ∫ (V : ↥(A43.Typical.UG n)), (E.score O V - A43.Typical.bench O) ^ 2 ∂A43.Typical.haarU n ≤
+    A43.Typical.varConst k * A43.Typical.bench O ^ 2 * (E.state * E.state).trace.re
+A43.Typical.chebyshev {n : Type} [Fintype n] [DecidableEq n] {Ω : Type} [MeasurableSpace Ω] (hD : 2 ≤ Fintype.card n)
+  (E : A43.Typical.Ensemble n Ω) {k : ℕ} {O : Matrix (Fin k → n) (Fin k → n) ℂ} (hO : O.PosSemidef) {δ : ℝ}
+  (hδ : 0 < δ) : (A43.Typical.haarU n).real {V | ¬A43.Typical.Near E O δ V} ≤ A43.Typical.varConst k / δ ^ 2 * E.pur
+A43.Typical.near_lift {n : Type} [Fintype n] [DecidableEq n] {Ω : Type} [MeasurableSpace Ω] {q k : ℕ}
+  {E : A43.Typical.Ensemble n Ω} {S : Matrix n (Fin q) ℂ} (hS : S.conjTranspose * S = 1) {V : ↥(A43.Typical.UG n)}
+  {t : ℝ} (ht : 0 < t)
+  (h :
+    ∀ (p : (Fin k → Fin q) × (Fin k → Fin q)),
+      |E.score (A43.Typical.lift S (A43.Typical.netMat p)) V -
+            A43.Typical.bench (A43.Typical.lift S (A43.Typical.netMat p))| ≤
+        t / (4 * ↑q ^ k) * A43.Typical.bench (A43.Typical.lift S (A43.Typical.netMat p)))
+  {O : Matrix (Fin k → Fin q) (Fin k → Fin q) ℂ} (hO : O.PosSemidef) :
+  |E.score (A43.Typical.lift S O) V - A43.Typical.bench (A43.Typical.lift S O)| ≤
+    t * A43.Typical.bench (A43.Typical.lift S O)
+A43.Typical.subspace_of_near {n : Type} [Fintype n] [DecidableEq n] {Ω Ω' : Type} [MeasurableSpace Ω]
+  [MeasurableSpace Ω'] {q k : ℕ} {S : Matrix n (Fin q) ℂ} (hS : S.conjTranspose * S = 1) {t : ℝ} (ht : 0 < t)
+  (ht1 : t < 1) {E : A43.Typical.Ensemble n Ω} {F : A43.Typical.Ensemble n Ω'} {V : ↥(A43.Typical.UG n)}
+  (hE : ∀ O ∈ A43.Typical.netTests S, A43.Typical.Near E O (t / (4 * ↑q ^ k)) V)
+  (hF : ∀ O ∈ A43.Typical.netTests S, A43.Typical.Near F O (t / (4 * ↑q ^ k)) V)
+  {O : Matrix (Fin k → Fin q) (Fin k → Fin q) ℂ} (hO : O.PosSemidef) :
+  |E.score (A43.Typical.lift S O) V - F.score (A43.Typical.lift S O) V| ≤
+    2 * t / (1 - t) * F.score (A43.Typical.lift S O) V
+A43.Typical.scrooge_state {n : Type} [Fintype n] [DecidableEq n] (ρ : Matrix n n ℂ) (hρ : A43.Typical.IsState ρ)
+  (e : n → ℂ) (he : A43.Typical.Normed e) : (A43.Typical.scrooge ρ hρ e he).state = ρ
+A43.Typical.projected_state {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [MeasurableSpace J]
+  [DiscreteMeasurableSpace J] {Y : Type} [MeasurableSpace Y] {Λ : MeasureTheory.Measure Y}
+  [MeasureTheory.IsProbabilityMeasure Λ] {M : Y → Matrix I J ℂ} (hM : ∀ (i : I) (j : J), Measurable fun y => M y i j)
+  (h0 : ∀ (y : Y), 0 < A43.weight (M y)) {e : I → ℂ} (he : A43.Typical.Normed e) {ρ : Matrix I I ℂ}
+  (hρ : ∀ (y : Y), A43.background (M y) = ρ) : (A43.Typical.projected Λ M hM h0 e he).state = ρ
+A43.Typical.most_agree {n : Type} [Fintype n] [DecidableEq n] {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']
+  {W : Type} [MeasurableSpace W] {P : MeasureTheory.Measure W} [MeasureTheory.IsProbabilityMeasure P]
+  {E : W → A43.Typical.Ensemble n Ω} {F : W → A43.Typical.Ensemble n Ω'} (hD : 2 ≤ Fintype.card n)
+  (hs : ∀ (w : W), (F w).state = (E w).state) (hE : A43.Typical.JointlyMeasurable E)
+  (hF : A43.Typical.JointlyMeasurable F) (hi : MeasureTheory.Integrable (fun w => (E w).pur) P) {κ : ℝ}
+  (hκ : ∫ (w : W), (E w).pur ∂P ≤ κ) {k : ℕ} {O : Matrix (Fin k → n) (Fin k → n) ℂ} (hO : O.PosSemidef) {δ ε : ℝ}
+  (hδ : 0 < δ) (hδ1 : δ < 1) (hε : 0 < ε) :
+  (A43.Typical.haarU n).real {V | ε < P.real {w | ¬A43.Typical.Agree (E w) (F w) O (2 * δ / (1 - δ)) V}} ≤
+    2 * A43.Typical.varConst k / δ ^ 2 * κ / ε
+A43.Typical.most_agree_subspace {n : Type} [Fintype n] [DecidableEq n] {Ω Ω' : Type} [MeasurableSpace Ω]
+  [MeasurableSpace Ω'] {W : Type} [MeasurableSpace W] {P : MeasureTheory.Measure W}
+  [MeasureTheory.IsProbabilityMeasure P] {E : W → A43.Typical.Ensemble n Ω} {F : W → A43.Typical.Ensemble n Ω'}
+  (hD : 2 ≤ Fintype.card n) (hs : ∀ (w : W), (F w).state = (E w).state) (hE : A43.Typical.JointlyMeasurable E)
+  (hF : A43.Typical.JointlyMeasurable F) (hi : MeasureTheory.Integrable (fun w => (E w).pur) P) {κ : ℝ} (hκ0 : 0 ≤ κ)
+  (hκ : ∫ (w : W), (E w).pur ∂P ≤ κ) {q k : ℕ} (hq : 0 < q) {S : Matrix n (Fin q) ℂ} (hS : S.conjTranspose * S = 1)
+  {t ε : ℝ} (ht : 0 < t) (ht1 : t < 1) (hε : 0 < ε) :
+  (A43.Typical.haarU n).real
+      {V |
+        ε <
+          P.real {w | ∃ O, O.PosSemidef ∧ ¬A43.Typical.Agree (E w) (F w) (A43.Typical.lift S O) (2 * t / (1 - t)) V}} ≤
+    32 * (↑q ^ k) ^ 4 * A43.Typical.varConst k / t ^ 2 * κ / ε
+A43.Typical.scrooge_test {W : Type} [Fintype W] [DecidableEq W] {ρ : Matrix (A43.Circuit.Word W) (A43.Circuit.Word W) ℂ}
+  (hρ : A43.Typical.IsState ρ) (hd : A43.Clifford.DiscreteM ρ) {e : A43.Circuit.Word W → ℂ}
+  (he : A43.Typical.Normed e) :
+  (A43.Typical.scrooge ρ hρ e he).score (A43.Clifford.test Finset.univ) 1 = 4 / (↑ρ.rank + 3)
+A43.Typical.score_stab {W : Type} [Fintype W] [DecidableEq W] {x : A43.Circuit.Word W → ℂ}
+  (h : A43.Clifford.IsStab (Matrix.vecMulVec x (star x))) : A43.Typical.score (A43.Clifford.test Finset.univ) x = 1
+'A43.Interface.exists_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Interface.exists_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.Uniform.mean_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.sum_twirl_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.twirl_sw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.sum_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.sum_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.Sched.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.surrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.exists_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.mean_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.norm_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.low_entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.exists_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.Pattern.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.entropy_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.moment_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.moment_failure_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.hypotheses_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.gram_resample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.projectedOn_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.scroogeOn_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.mean_pur_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.typical_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.typical_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.entropy_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.score_projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.rank_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Entropy.prescribed_test_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.integral_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.integral_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.mean_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.variance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.near_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.subspace_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.scrooge_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.projected_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.most_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.most_agree_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.scrooge_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A43.Typical.score_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+auditing A43.Frontier
+auditing A43.Entropy.Words
+auditing A43.Basic
+auditing A43.Grid
+auditing A43.State
+auditing A43.Rank
+auditing A43.Circuit
+auditing A43.Clifford.Pauli
+auditing A43.Entropy.Twirl
+auditing A43.Entropy.Order
+auditing A43.Entropy.Lattice
+auditing A43.Entropy.LatticeLemmas
+auditing A43.Entropy.Cone
+auditing A43.Entropy.Decay
+auditing A43.Entropy.Average
+auditing A43.Clifford.Symplectic
+auditing A43.BranchMass
+auditing A43.Cut
+auditing A43.Born
+auditing A43.CircuitMass
+auditing A43.Clifford.Discrete
+auditing A43.Clifford.Gates
+auditing A43.Entropy.Law
+auditing A43.Entropy.Waves
+auditing A43.Clifford.Flat
+auditing A43.Clifford.Bridge
+auditing A43.Entropy.Twist
+auditing A43.Entropy.Kinds
+auditing A43.Entropy.Start
+auditing A43.Entropy.Contact
+auditing A43.Entropy.TwoClass
+auditing A43.Entropy.Bands
+auditing A43.Entropy.Params
+auditing A43.Entropy.Signs
+auditing A43.Entropy.Product
+auditing A43.Entropy.Kept
+auditing A43.Entropy.Norm
+auditing A43.Entropy.Filters
+auditing A43.Entropy.Interface
+auditing A43.Entropy.Tiles
+auditing A43.Entropy.Selected
+auditing A43.Entropy.Expand
+auditing A43.Entropy.Fine
+auditing A43.Entropy.Term
+auditing A43.Clifford.Reorder
+auditing A43.Entropy.Random
+auditing A43.Entropy.Total
+auditing A43.Clifford.GateRank
+auditing A43.Comb
+auditing A43.Clifford.Geometry
+auditing A43.Thick.Geometry
+auditing A43.Clifford.Purity
+auditing A43.Clifford.Product
+auditing A43.Clifford.Moment
+auditing A43.Clifford.Scrooge
+auditing A43.Clifford.Comparison
+auditing A43.Thick.Comparison
+auditing A43.Entropy.Link
+auditing A43.Entropy.Circuits
+auditing A43.Entropy.Exists
+auditing A43.Typical.Basic
+auditing A43.Typical.Group
+auditing A43.Entropy.Haar
+auditing A43.Clifford.Main
+auditing A43.Thick.Main
+auditing A43.Entropy.Main
+auditing A43.Entropy.Suffix
+auditing A43.Typical.Moments
+auditing A43.Typical.PairForm
+auditing A43.Typical.PairSquare
+auditing A43.Typical.PairRotate
+auditing A43.Typical.Pair
+auditing A43.Typical.Variance
+auditing A43.Typical.Subspace
+auditing A43.Typical.Typical
+auditing A43.Typical.Family
+auditing A43.Typical.Scrooge
+auditing A43.Typical.Projected
+auditing A43.Entropy.Rotated
+auditing A43.Typical.FourCopy
+auditing A43.Entropy.FixedTest
+Checked 3782 declarations in 81 modules.
+replaying A43.Typical.Variance
+replaying A43.Typical.Typical
+replaying A43.Typical.Subspace
+replaying A43.Typical.Scrooge
+replaying A43.Typical.Projected
+replaying A43.Typical.PairSquare
+replaying A43.Typical.PairRotate
+replaying A43.Typical.PairForm
+replaying A43.Typical.Pair
+replaying A43.Typical.Moments
+replaying A43.Typical.Group
+replaying A43.Typical.FourCopy
+replaying A43.Typical.Family
+replaying A43.Typical.Basic
+replaying A43.Entropy.Words
+replaying A43.Entropy.Waves
+replaying A43.Entropy.TwoClass
+replaying A43.Entropy.Twist
+replaying A43.Entropy.Twirl
+replaying A43.Entropy.Total
+replaying A43.Entropy.Tiles
+replaying A43.Entropy.Term
+replaying A43.Entropy.Suffix
+replaying A43.Entropy.Start
+replaying A43.Entropy.Signs
+replaying A43.Entropy.Selected
+replaying A43.Entropy.Rotated
+replaying A43.Entropy.Random
+replaying A43.Entropy.Product
+replaying A43.Entropy.Params
+replaying A43.Entropy.Order
+replaying A43.Entropy.Norm
+replaying A43.Entropy.Main
+replaying A43.Entropy.Link
+replaying A43.Entropy.Law
+replaying A43.Entropy.LatticeLemmas
+replaying A43.Entropy.Lattice
+replaying A43.Entropy.Kinds
+replaying A43.Entropy.Kept
+replaying A43.Entropy.Interface
+replaying A43.Entropy.Haar
+replaying A43.Entropy.FixedTest
+replaying A43.Entropy.Fine
+replaying A43.Entropy.Filters
+replaying A43.Entropy.Expand
+replaying A43.Entropy.Exists
+replaying A43.Entropy.Decay
+replaying A43.Entropy.Contact
+replaying A43.Entropy.Cone
+replaying A43.Entropy.Circuits
+replaying A43.Entropy.Bands
+replaying A43.Entropy.Average
+Lean 4.33.0
+Init declaration matches propext
+Init declaration matches Classical.choice
+Init declaration matches Quot.sound
+Project modules in the closure: 81, declarations: 3782
+A43.Entropy.entropy_tail: 39571 reachable constants, 28981 theorems, 8478 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.moment_failure: 45471 reachable constants, 33809 theorems, 9442 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.moment_failure_fixed: 45474 reachable constants, 33811 theorems, 9443 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.hypotheses_met: 19449 reachable constants, 12931 theorems, 5084 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.entropy_data: 40541 reachable constants, 29852 theorems, 8561 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.typical_test: 54099 reachable constants, 40962 theorems, 10720 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.typical_subspace: 54261 reachable constants, 41098 theorems, 10744 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.exists_frame: 14823 reachable constants, 9591 theorems, 4008 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+A43.Entropy.prescribed_test_fails: 54036 reachable constants, 40930 theorems, 10686 definitions
+  Axioms: #[propext, Classical.choice, Quot.sound]
+The moment theorem reaches all 42 model declarations.
+The typical-test theorems reach all 27 model declarations.
+Replaying in an empty kernel, trust level 0
+All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
+Replay verified every one of 56335 declarations.
+All 100 references in StripEntropy.tex point to theorems (100 distinct).
+All 47 dependency checks and the kernel replay passed.

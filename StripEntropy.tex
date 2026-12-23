@@ -14,321 +14,424 @@
 \linespread{1.06}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt plus 1pt minus 1pt}
-\newcommand{\heading}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
+\newcommand{\heading}[1]{\par\vspace{10pt plus 3pt}\pagebreak[2]{\large\sffamily\bfseries\color{accent}#1}\par\nobreak}
 \newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}}
 \newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
 \newcommand{\subcaption}[1]{{\small\sffamily\color{slate}#1\par}}
-\newcommand{\tile}[3]{\color{#1}\rule{#2\unitlength}{#3\unitlength}}
 \newcommand{\paper}[2]{\href{https://arxiv.org/pdf/2608.12255v1\#page=#1}{#2}}
 \newcommand{\catalogue}{\href{https://github.com/jpbruneton/open_quantum_problems/blob/2f68b02421bd8b4fafd4565182e30bcc292bce64/app/data/cat-complexity.js\#L1908-L1925}{18 December formulation of A43}}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\rk}{\operatorname{rank}}
 \newcommand{\ket}[1]{|#1\rangle}
-\newcommand{\scg}{\mathcal D_\rho}
-\newcommand{\checked}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\lean}[1]{{\small\color{slate}\texttt{\detokenize{#1}}}}
 \begin{document}
 \color{ink}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
 \setlength{\abovedisplayshortskip}{2pt}
 \setlength{\belowdisplayshortskip}{3pt}
+\sloppy
+\clubpenalty=10000
+\widowpenalty=10000
 
-\newcommand{\id}{\mathrm{id}}
 \newcommand{\EE}{\mathbb E}
-\newcommand{\dd}{\mathcal D}
 \newcommand{\len}{\mathcal L}
-\newcommand{\sw}{\mathsf S}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}[1]{Q_{#1}}
 \titleline{Min-entropy across a measured strip}
 {\sffamily\color{slate}Brett Kuprel\quad $\cdot$\quad Research draft\quad $\cdot$\quad 18 December 2026, revised 22 December\par}
 
 \heading{1\quad The entropy clause of A43}
-On an open $L\times L$ square of qubits, apply independent uniform two-qubit Clifford gates or independent Haar two-qubit gates to $\ket{0}^{\otimes L^2}$. A layer is one matching. Use the four repeating matchings of \paper{40}{Liu et al., Fig.~7}. In particular, every edge occurs in every four consecutive layers. Let $A,B,C$ be consecutive nonempty strips of full rows, in that order, which together make up the whole grid.
+Take an open $L\times L$ square of qubits in the state $\ket{0}^{\otimes L^2}$. A circuit of depth $d$ applies $d$ layers of two-qubit gates. The gates of one layer act on disjoint edges of the grid, and any four consecutive layers contain every edge. The four repeating matchings of \paper{40}{Liu et al., Fig.~7} are an example. The gates are independent, and either all are uniform two-qubit Clifford gates or all are Haar random. Let $A,B,C$ be consecutive nonempty strips of full rows, in that order from top to bottom, which together make up the whole grid.
 
 For computational readout $x$ on $B$, let $R_x$ be the unnormalized state on $A$ after tracing out $C$. Set $p_x=\tr R_x$ and $\rho_x=R_x/p_x$ when $p_x>0$. The quantity to bound is
 \[
- \len=\EE_U\sum_x\|R_x\|_2
+ \len=\EE\sum_x\|R_x\|_2
       =\EE_{U,x}\sqrt{\tr\rho_x^2},\qquad
  \|X\|_2=(\tr X^\dagger X)^{1/2}.
 \]
 The second expectation uses the Born law. Keeping one norm outside the square avoids any inverse probabilities.
 
-\lead{Theorem.} There are absolute constants $d_0,b_0,L_0$ and $\gamma>0$ such that for all depths $d\ge d_0$, all $L\ge L_0$ and both gate laws, if the heights of $B,C$ are at least $b_0$ then
+\lead{Theorem 1.} There are absolute constants $b_0,d_0,L_0$ and $\gamma>0$ such that the following holds for all depths $d\ge d_0$, all $L\ge L_0$, both gate laws and every arrangement of the layers as above. If $B$ and $C$ have at least $b_0$ rows each, then
 \[
- \boxed{\len\le e^{-\gamma L},\qquad
-   \Pr\left\{S_\infty(\rho_x)<\frac{\gamma L}{2\log 2}\right\}
-      \le e^{-\gamma L/2}.}
+ \boxed{\len\le 2^{-2\gamma L},\qquad
+   \Pr\{S_\infty(\rho_x)<\gamma L\}\le 2^{-\gamma L}.}
 \]
-Indeed $\|\rho_x\|_\infty\le\|\rho_x\|_2$ and Markov gives the second inequality. Entropy is in bits. Other logarithms are natural. Only the final $d_0$ layers are needed, and their input can be any state independent of those gates.
+The min-entropy $S_\infty$ is in bits, and the probability is over the gates and the outcome. Other logarithms are natural. The bound does not depend on the height of $A$. \lean{entropy_tail}
 
-Since $|\partial A|=L$ and $\ell=\min(\ell_C,\dist(A,C))\le L$, this gives clause (ii) in the \catalogue{}. The finitely bounded values of $\ell$ excluded above can be covered by increasing the constant in the failure envelope $K e^{-\gamma\ell/2}$. The bound is uniform in the height of $A$.
+\lead{Relation to the catalogue.} Here $|\partial A|=L$ and $\ell=\min(\ell_C,\operatorname{dist}(A,C))\le L$. So Theorem 1 gives clause (ii) in the \catalogue{}. The bounded values of $\ell$ excluded above are covered by increasing the constant in the failure envelope $K2^{-\gamma\ell}$.
 
 \heading{Proof strategy}
-An expansion of the measurement on $B$ singles out a path across the grid. Along that path we need a local estimate with arbitrary quantum inputs. The estimate comes from two facts. A positive sum of swap operators has controlled total weight even on a patch with uneven circuit depth. Requiring nonzero Pauli support across many concentric bands then forces enough mismatched swaps to overcome the boundary cost.
+The measured strip is cut into tiles. A Pauli string colors each tile by whether it acts there. The boundary between the two colors gives a path across the grid with many places where an active tile touches an empty one. At each such place a local estimate gains a small factor, for arbitrary quantum inputs. The estimate expands two copies of the state in swap operators with nonnegative weights. The total weight stays controlled even on a patch with uneven circuit depth. Support across many concentric bands then forces enough mismatched swaps to overcome the boundary cost.
 
-\subcaption{The proof is on paper. Lean checks the finite inequality on page 6 under explicit hypotheses. OpenAI Codex developed the argument and checks. Anthropic Claude checked the proof and revised the text. No one outside the project has reviewed it.}
+\subcaption{Every step of the proofs below is checked in Lean 4 with Mathlib. Names in this font are the Lean theorems. They live in A43/Entropy, and those starting with Typical or Thick in A43/Typical and A43/Thick. The text follows the Lean proof step by step. OpenAI Codex developed the first argument. Anthropic Claude wrote the Lean proof and this text. No one outside the project has reviewed either.}
+
 \newpage
-\titleline{A signed sum over interfaces}
-\heading{2\quad How to isolate local measurement tests}
-Choose a large constant integer $b$. Assume $L\ge20b$ and the heights of $B,C$ are at least $b$. Partition the columns and the rows of $B$ into intervals of lengths in $[b,2b)$ by merging any remainder. Write $w,h$ for the numbers of column and row intervals. A vertex represents a rectangular tile of $B$. Add a row of $w$ vertices each for $A$ and $C$, retaining the column intervals.
+\heading{2\quad Fixed unitaries followed by uniform Clifford gates}
+Let every gate be $KU$, where $U$ is an arbitrary fixed two-qubit unitary and $K$ is a uniform Clifford gate, independent for different gates. Uniform means one representative of every two-qubit Clifford unitary modulo phase, each with the same probability. Such a finite family exists. \lean{exists_uniform} All bounds up to Section 9 hold uniformly in the fixed parts. Clifford circuits are the case $U=1$. For Haar gates we average over $U$ at the end.
 
-On a set $S$ write $\dd_S$ for the channel that traces out $S$ and puts maximally mixed qubits back. Use the exact expansion on each tile before readout,
+Write $P_y$ for the Pauli string with labels $y_v\in\{I,X,Y,Z\}$ and $\supp y$ for its nonidentity sites. For a vector $\psi$, not necessarily normalized, and a function $c$ of the string put
 \[
-       \id=(\id-\dd_S)+\dd_S .
+   \Q\psi(c)=\sum_y c(y)\,\langle\psi|P_y|\psi\rangle^2 .
 \]
-Give the first summand spin $-$ and the second spin $+$. Fix the whole $A$ row to $-$ and the whole $C$ row to $+$. These two rows stand for keeping $A$ and tracing out $C$, with no expansion there.
+For an edge $e$ let $\T_ec(y)=c(y)$ if $y$ is the identity on both sites of $e$. Otherwise $\T_ec(y)$ is the mean of $c$ over the 15 nonidentity settings of the two labels on $e$, with the other labels unchanged.
 
-\begin{minipage}[c]{.34\linewidth}
+\lead{Lemma 1.} For a gate $KU$ on the edge $e$, $\EE_K \Q{KU\psi}(c)=\Q\psi(\T_ec)$. \lean{avg_sq}
+
+\lead{Proof.} Conjugation by $K$ permutes the Pauli pairs on $e$ up to sign. For two nonidentity pairs some Clifford unitary maps one to the other, and composition with it permutes the family. So a nonidentity pair goes to each of the 15 with equal probability. \lean{Uniform.mean_image} This gives the claim for $U=1$. \lean{mean_sq} Next, by Parseval on two qubits, the sum of $\langle\psi|P_y|\psi\rangle^2$ over the 16 settings on $e$ does not change when $U$ acts on $\psi$. \lean{sum_sq_fixed} The identity setting does not change either. Since $\T_ec$ is constant on the other 15 settings, $\Q{U\psi}(\T_ec)=\Q\psi(\T_ec)$. \lean{sum_twirl_fixed} $\square$
+
+We number the layers backwards from the output. For several gates the operators $\T_e$ are applied to $c$ in this order, the last gate first. Operators on disjoint edges commute.
+
+\lead{Swap words.} For a set $S$ of sites define the function
+\[
+     s_S(y)=2^{-|S|}\,1[\supp y\subseteq S].
+\]
+These are the coefficients of the swap of two copies on $S$ in the basis $P_y\otimes P_y$. We call $S$ a swap word and say that the sites in $S$ are swapped. For a kept, measured or traced site the local factors before averaging are, as functions of $y_v$,
+\[
+   \tfrac12,\qquad 1[y_v\in\{I,Z\}],\qquad 1[y_v=I].
+\]
+The first and the last are $s_{\{v\}}$ and $s_\varnothing$. If a later average $\T_e$ acts on a measured site and the other factors depend only on $\supp y$, we may first average over $X,Y,Z$ at $v$, since $\T_e$ absorbs this. \lean{twirl_rot} The measured factor becomes $\tfrac23(s_\varnothing+s_{\{v\}})$. \lean{rot_base}
+
+\lead{Lemma 2.} If $e$ has two swapped or two unswapped sites, then $\T_es_S=s_S$. Otherwise \lean{twirl_sw}
+\[
+   \T_es_S=\tfrac25\left(s_{S\setminus e}+s_{S\cup e}\right).
+\]
+Also $\Q\psi(s_S)\le\|\psi\|^4$ for all $S$ and $\psi$, since the left side is $\tr\sigma^2$ for the unnormalized reduced state $\sigma$ on $S$. \lean{sum_sw_le}
+
+If $c\le\sum_Sa(S)s_S$ pointwise with $a\ge0$, then $\T_ec$ satisfies the same bound with the weights $a$ moved by the rule of Lemma 2. We say that $c$ is dominated by $a$. Then $\Q\psi(c)\le\|\psi\|^4\sum_Sa(S)$.
+
+\heading{3\quad Filters and a bound uniform in the incoming state}
+Let $m$ be a function of the string, called a filter. For an output vector $\psi$ define
+\[
+ N_m(\psi)=\sum_x\Bigl(2^{-|A|}\sum_a\Bigl(2^{-|B|}\sum_z(-1)^{x\cdot z}\,m(a+z)\,
+     \langle\psi|P_{a+z}|\psi\rangle\Bigr)^2\Bigr)^{1/2}.
+\]
+Here $x$ runs over the outcomes on $B$, $a$ over the strings on $A$, and $z$ over the strings of $I$ and $Z$ on $B$. For $m=1$ this is $\sum_x\|R_x\|_2$. \lean{norm_one} By the triangle inequality, $N_{\sum_ic_im_i}\le\sum_i|c_i|N_{m_i}$. \lean{N_sum}
+
+The filters we use ask that $y$ is not the identity on each set of a given list and is the identity on another given set. They take the values 0 and 1.
+
+\lead{Lemma 3.} Let $\varphi$ be the state before a list of gates whose Clifford parts are averaged. Split $B$ into disjoint sets $E,M,D$ such that no listed gate touches $E$, $m$ does not depend on the $Z$ labels on $E$, and $m$ vanishes when $y$ has a $Z$ on $D$. Let $w$ be the product of the factors $\tfrac12$ on $A$, $1[y_v\in\{I,Z\}]$ on $M$ and $1[y_v=I]$ elsewhere. If the averages of the list turn $wm^2$ into a function $c$ with $\Q\phi(c)\le K\|\phi\|^4$ for all $\phi$, then \lean{avg_norm_le}
+\[
+    \EE N_m\le\sqrt K\,\|\varphi\|^2 .
+\]
+
+\lead{Proof.} Read out $E$ first. This commutes with the gates of the list and splits $\varphi$ into unnormalized vectors $\varphi_t$ with $\sum_t\|\varphi_t\|^2=\|\varphi\|^2$. \lean{sum_norm2_proj} For each $t$, Cauchy--Schwarz over the $2^{|M|}$ outcomes on $M$ and Parseval for the signs bound the contribution to $N_m$ by the square root of $\Q{}(wm^2)$ at the output. The outcomes on $D$ are uniform and add up to a factor one. \lean{norm_split} By Jensen the average goes under the root. Lemma 1 moves it to $\varphi_t$. $\square$
+
+The hypothesis asks for a bound over all inputs $\phi$. So nothing is assumed about the state before the averaged gates, in particular not that it factors. By Lemma 2, $K=\sum_Sa(S)$ works if $c$ is dominated by $a$.
+
+\heading{4\quad Four facts about swap weights}
+Let $a\ge0$ be weights on swap words, and move them by the rule of Lemma 2. Write $Z=\sum_Sa(S)$, and let $m_H(S)$ be the number of edges in a set $H$ with one swapped and one unswapped end. We say that $S$ disagrees on these edges. Put $\theta=(5/4)^{1/4}$.
+
+\lead{(a) No word has weight above one.} Suppose $\sum_Ta(T)2^{-|S\triangle T|}\le1$ for all $S$. The rule of Lemma 2 is symmetric for this pairing, and it sends a word to total weight at most one. So the property is preserved, and it gives $a(S)\le1$. \lean{Paired.pushes} \lean{Paired.le_one} It holds at the start for any product of kept, averaged measured and traced sites. For example, a measured site gives $\tfrac23(1+\tfrac12)=1$. \lean{paired_start}
+
+\lead{(b) Gain.} Let every edge of $H$ be visited by the gates, and let $a'$ be the weights after them. Then \lean{sum_gain}
+\[
+   \sum_Sa'(S)\,\theta^{m_H(S)}\le\sum_Sa(S).
+\]
+Consider one gate on $e$ and the count $m_{H\setminus e}$ before it. If $S$ agrees on $e$, nothing changes. If not, the gate flips one end, which changes at most three other edges. It costs the factor $\tfrac45\theta^3\le1$.
+
+\lead{(c) Loss.} The weight that is left from a single word $S$ is at most $\theta^{-m_H(S)}$. \lean{pulls_loss} Here a visited disagreement costs $\tfrac45$, removes at most four disagreements, and $\tfrac45\theta^4=1$. So if every word with positive weight disagrees on at least $m$ edges of $H$, the total weight drops by the factor $\theta^{-m}$. \lean{sum_loss}
+
+\lead{(d) Support.} In one layer an unswapped region shrinks by at most one site, and so does a swapped one. \lean{pushes_support} Nonidentity labels move by at most one site and never disappear. \lean{twirls_support} If all strings with $c(y)\ne0$ have a nonidentity label in a given region, words with no swapped site there can be dropped. The bound $c\le\sum_Sa(S)s_S$ stays true. \lean{Dom.filter}
+
+\heading{5\quad Relaxation in a tapered patch}
+Fix a box of sites and let $r(v)$ be the maximum coordinate distance of $v$ from it. The patch $\mathcal P(N,t)$ consists of the gates in the backward layers $s=0,\ldots,t-1$ that have an end with $r\le N-s-1$. It is closed under taking later gates on the same sites. So all other gates can be carried out before it. \lean{Sched.front} \lean{go_back} We say that an edge is \emph{near} $R$ if it has an end with $r\le R$.
+
+The patch $\mathcal P(N+4,t+4)$ contains $\mathcal P(N,t)$. If $t\le N$, the added gates visit every edge near $N$, because any four consecutive layers contain every edge. \lean{Sched.near_added}
+
+\lead{Lemma 4.} Let $Z$ and $Z'$ be the total weights after $\mathcal P(N,t)$ and $\mathcal P(N+4,t+4)$ with $t\le N$, from the same start as in (a). Suppose the words after the larger patch are unswapped where $r>R$. Put $W=\log(Z/2)$ and $W'=\log(Z'/2)$. For all $v>0$ and $\tau=v/\log\theta$, \lean{relax} \lean{Sched.relax_step}
+\[
+   (1+\tau)\,W'\le \#\{\text{edges near }R\text{ but not near }N\}
+       +e^{-v}\,\#\{\text{edges near }R\}+\tau W .                         \tag{1}
+\]
+
+\lead{Proof.} Let $a'$ be the weights after the larger patch and $p=a'/Z'$. By (a), $a'\le1$, so the entropy of $p$ is at least $\log Z'$. The grid is connected. Hence a word is determined by its value at one site and by the edges near $R$ on which it disagrees. A bit with mean $u$ has entropy at most $\log2\le1$, and at most $vu+e^{-v}$. Use the second bound on the edges $H$ near $N$. This gives
+\[
+  \log Z'\le\log2+\#\{\text{near }R,\text{ not near }N\}+e^{-v}\#\{\text{near }R\}+v\,\EE_pm_H .
+\]
+Fact (b) and Jensen give $\log\theta\;\EE_pm_H\le\log Z-\log Z'$. Insert this. $\square$
+
+After $j$ rounds of four layers with a bound $\alpha$ on the first two terms of (1), \lean{Sched.relax_chain}
+\[
+   W_j\le\alpha+\Bigl(\frac{\tau}{1+\tau}\Bigr)^j\max(0,\log Z_0).            \tag{2}
+\]
+At the start each site has total weight at most $4/3$. So $\log Z_0\le\ell^2$ if the region $r\le N$ has sides at most $\ell$. \lean{sum_start_le}
+
+\heading{6\quad Two short patches}
+Each estimate below concerns one patch. A site in it is kept, measured or traced, and $f$ is a filter with values in $[0,1]$. The claim is that after the averages of the patch, $f$ times the local factors is dominated by weights with total at most $K$.
+
+\lead{Contact with a kept region.} Let the box consist of $m$ consecutive sites in one row. Within distance 4 of it, suppose that all sites above the row are kept, and that $y$ is the identity on the row and below. Then $\mathcal P(4,4)$ gives $K=\theta^{-m}$. \lean{contact}
+
+Indeed the start is a single word, with exactly the sites above the row swapped. It disagrees on the $m$ vertical edges at the top of the box. All of them are visited in the four layers, and (c) applies.
+
+\lead{An isolated tile.} Let the region $r\le r_0+16n$ have sides at most $\ell$. Suppose $y$ is the identity where $r_0<r\le r_0+16n$, that $f(y)\neq0$ forces a nonidentity label in the box, and that some site has $r>r_0+8n$. Then $\mathcal P(r_0+16n,8n)$ gives
+\[
+    K=2e^2\,\theta^{-n},                                             \tag{3}
+\]
+provided that some $v>0$ satisfies $4\ell^2e^{-v}\le1$ and $\bigl(\frac{\tau}{1+\tau}\bigr)^n\ell^2\le1$ with $\tau=v/\log\theta$. \lean{isolated}
+
+In the first $4n$ layers use (2) on the patches $\mathcal P(r_0+12n+4j,4j)$, $j\le n$. After $4j$ layers the words are unswapped where $r>r_0+4j$, so (1) has no edges in its first term. The two conditions give $W_n\le2$, that is, total weight at most $2e^2$. In each of the next $n$ rounds, drop the words with no swapped site within distance $s$ of the box, where $s\le8n$ is the current depth. The remaining words also have an unswapped site where $r>r_0+8n$. So they disagree on some edge, and each round costs a factor $\theta$ by (c). \lean{Sched.decay}
+
+\heading{7\quad When every band is active}
+Let $D=32n$, $n_0=2^q$ and $T=D2^J$ with $J+3\le q$. Around a box with sides at most $s_0$ consider the bands $D(i-1)<r\le Di$ for $1\le i\le n_0$. Use the patch $\mathcal P(N,T)$ with $N=Dn_0+2T$, and let $\ell=s_0+2N$. Suppose that $f(y)\ne0$ forces a nonidentity label in every band. Suppose also that there is a square $Y$ of side $n_0$ in the region $r\le Dn_0+T$ such that $y$ is the identity within distance $T$ of $Y$. No other information about the surroundings is used.
+
+\lead{Lemma 5.} For all $v_1\ge0$ and $v_2>0$, with $\tau_i=v_i/\log\theta$, $\tau=\tau_1+\tau_2$ and
+\[
+  \beta=64(\ell+8)\bigl(1+8n\,e^{-v_1}+4\tau_1\bigr)+4\ell^2e^{-v_2},
+\]
+the patch gives \lean{surrounded}
+\[
+   K=\theta^{-J\,n\,n_0}\cdot2\exp\Bigl(\beta+\Bigl(\frac{\tau}{1+\tau}\Bigr)^{8n}\ell^2\Bigr).       \tag{4}
+\]
+
+\lead{The cost of the rim.} Without information about the outside, the weight near the rim of the patch does not relax. Let $W(M,t)$ be $\log(Z/2)$ for the patch $\mathcal P(M,t)$, started with all sites where $r>M$ replaced by traced ones. We compare $W(M+4,t+4)$ with two smaller patches.
+
+Going from $\mathcal P(M,t)$ to $\mathcal P(M+4,t+4)$ visits all edges near $M$. The start changes at the $\delta$ sites with $M<r\le M+4$, which costs a factor at most $4/3$ each. \lean{sum_start_reset} Going from $\mathcal P(M+4,t)$ to $\mathcal P(M+4,t+4)$ costs nothing, but it only visits the edges near $M-t$. Use the exponent $v_1$ on the first set of edges and $v_2$ on the second in the proof of Lemma 4. For $t\le M$ this gives \lean{entropy_two} \lean{Sched.two_step}
+\[
+ \begin{aligned}
+ (1+\tau)\,W(M+4,t+4)\le{}&\#\{\text{near }M+4,\text{ not near }M\}
+     +e^{-v_1}\#\{\text{near }M,\text{ not near }M-t\}\\
+   &+e^{-v_2}\#\{\text{near }M\}+\tau_1\bigl(\delta+W(M,t)\bigr)+\tau_2W(M+4,t).
+ \end{aligned}
+\]
+The first count and $\delta$ are $O(\ell)$, and the second count is $O(t\,\ell)$. \lean{card_ring_le} \lean{card_circle_le} Iterate over the first $8n$ rounds, for all $M\le N$ at once. After $D=32n$ layers, $W\le\beta+(\tau/(1+\tau))^{8n}\ell^2$. \lean{Sched.rim_chain}
+
+\lead{Disagreements forced by the bands.} Let the depth $s$ be between $D2^j$ and $D2^{j+1}$, where $0\le j<J$. By (d) we may keep only words with a swapped site within distance $s$ of each band. Take every $2^{j+3}$-th band. These are $m=n_0/2^{j+3}$ bands so far apart that the $m$ swapped sites have different values of $r$. The square $Y$ is still unswapped, since it had a margin $T$. Then at least $m$ edges disagree. \lean{bands_disagree}
+
+To see this, first suppose that some row of the region covered by the patch is completely swapped. Then each of the $m$ or more columns of $Y$ has a disagreeing vertical edge. A completely swapped column is similar. Otherwise every row and column of the region has an unswapped site. Now $r(v)$ is the larger of the vertical and the horizontal distance of $v$ from the box. For each of the $m$ swapped sites take its row if the vertical distance is $r(v)$, and its column if not. Different values of $r$ give different rows and different columns. Each of these lines has a swapped and an unswapped site, hence a disagreeing edge. \lean{many_disagree}
+
+\lead{Summing over scales.} From depth $D2^j$ to $D2^{j+1}$ there are $8n2^j$ rounds. By (c) each costs a factor $\theta^{n_0/2^{j+3}}$. The product is $\theta^{n\,n_0}$ for every $j$. The $J$ doublings of the depth together give the first factor in (4). $\square$
+
+Each doubling of the depth gains the same factor. This gain over a boundary cost proportional to the side is why the support is checked at many depths.
+
+\heading{8\quad Splitting the strings into classes}
+Let $b\ge32$ be the tile size. Assume $L\ge4b$ and that $B$ and $C$ have at least $b$ rows. Cut the columns, and the rows of $B$, into intervals of length $b$, where the last one takes the remainder. There are $w=\lfloor L/b\rfloor$ columns of tiles, and $k\le w$ rows of them in $B$. Label the tiles of $B$ by $(i,j)$ with $1\le i\le w$ and $1\le j\le k$. Row $k+1$ stands for $A$, and row $0$ for $C$.
+
+A string $y$ colors the lattice $\mathbb Z^2$. A tile of $B$ is \emph{minus} if $y$ has a nonidentity label in it, and \emph{plus} if not. All points above row $k$ in the columns $1,\ldots,w$ are minus. All other points outside the tiles are plus. Join each point to its neighbors in the directions $\pm(1,0),\pm(0,1),\pm(1,1)$. This is the triangular lattice.
+
+\begin{minipage}[c]{.36\linewidth}
 \centering
 \setlength{\unitlength}{1pt}
-\begin{picture}(142,118)
-\multiput(8,10)(24,0){6}{\color{grid}\line(0,1){96}}
-\multiput(8,10)(0,24){5}{\color{grid}\line(1,0){120}}
-\multiput(8,10)(24,0){5}{\color{grid}\line(1,1){24}}
-\multiput(8,34)(24,0){5}{\color{grid}\line(1,1){24}}
-\multiput(8,58)(24,0){5}{\color{grid}\line(1,1){24}}
-\multiput(8,82)(24,0){5}{\color{grid}\line(1,1){24}}
-\multiput(8,106)(24,0){6}{\color{accent}\circle*{5}}
-\multiput(8,82)(24,0){6}{\color{accent}\circle*{5}}
-\multiput(8,58)(24,0){2}{\color{accent}\circle*{5}}
-\multiput(56,58)(24,0){4}{\color{rust}\circle*{5}}
-\multiput(8,34)(24,0){6}{\color{rust}\circle*{5}}
-\multiput(8,10)(24,0){6}{\color{rust}\circle*{5}}
-{\linethickness{1.6pt}\color{ink}
-\put(8,46){\line(1,0){24}}\put(32,46){\line(1,1){24}}\put(56,70){\vector(1,0){72}}}
+\begin{picture}(136,96)
+\color{grid}
+\multiput(8,8)(20,0){7}{\line(0,1){80}}
+\multiput(8,8)(0,20){5}{\line(1,0){120}}
+\multiput(8,8)(20,0){6}{\line(1,1){20}}
+\multiput(8,28)(20,0){6}{\line(1,1){20}}
+\multiput(8,48)(20,0){6}{\line(1,1){20}}
+\multiput(8,68)(20,0){6}{\line(1,1){20}}
+\color{accent}
+\put(28,28){\circle*{5}}
+\put(48,48){\circle*{5}}
+\put(88,48){\circle*{5}}
+\put(28,68){\circle*{5}}
+\put(48,68){\circle*{5}}
+\put(88,68){\circle*{5}}
+\put(108,68){\circle*{5}}
+\put(28,88){\circle*{5}}
+\put(48,88){\circle*{5}}
+\put(68,88){\circle*{5}}
+\put(88,88){\circle*{5}}
+\put(108,88){\circle*{5}}
+\color{rust}
+\put(8,8){\circle*{5}}
+\put(28,8){\circle*{5}}
+\put(48,8){\circle*{5}}
+\put(68,8){\circle*{5}}
+\put(88,8){\circle*{5}}
+\put(108,8){\circle*{5}}
+\put(128,8){\circle*{5}}
+\put(8,28){\circle*{5}}
+\put(48,28){\circle*{5}}
+\put(68,28){\circle*{5}}
+\put(88,28){\circle*{5}}
+\put(108,28){\circle*{5}}
+\put(128,28){\circle*{5}}
+\put(8,48){\circle*{5}}
+\put(28,48){\circle*{5}}
+\put(68,48){\circle*{5}}
+\put(108,48){\circle*{5}}
+\put(128,48){\circle*{5}}
+\put(8,68){\circle*{5}}
+\put(68,68){\circle*{5}}
+\put(128,68){\circle*{5}}
+\put(8,88){\circle*{5}}
+\put(128,88){\circle*{5}}
+\color{ink}\linethickness{1.4pt}
+\put(18,88){\line(0,-1){10}}
+\put(18,78){\line(0,-1){10}}
+\put(18,68){\line(0,-1){10}}
+\put(18,58){\line(1,0){10}}
+\put(28,58){\line(1,0){10}}
+\put(38,58){\line(0,-1){10}}
+\put(38,48){\line(-1,-1){10}}
+\put(28,38){\line(-1,-1){10}}
+\put(18,28){\line(0,-1){10}}
+\put(18,18){\line(1,0){10}}
+\put(28,18){\line(1,1){10}}
+\put(38,28){\line(1,1){10}}
+\put(48,38){\line(1,1){10}}
+\put(58,48){\line(0,1){10}}
+\put(58,58){\line(0,1){10}}
+\put(58,68){\line(1,1){10}}
+\put(68,78){\line(1,0){10}}
+\put(78,78){\line(0,-1){10}}
+\put(78,68){\line(0,-1){10}}
+\put(78,58){\line(0,-1){10}}
+\put(78,48){\line(0,-1){10}}
+\put(78,38){\line(1,0){10}}
+\put(88,38){\line(1,1){10}}
+\put(98,48){\line(1,1){10}}
+\put(108,58){\line(1,1){10}}
+\put(118,68){\line(0,1){10}}
+\put(118,78){\line(0,1){10}}
 \end{picture}\par
-\subcaption{A directed crossing.}
+\color{ink}\subcaption{Minus points are green. The path passes between the two points of each state.}
 \end{minipage}\hfill
-\begin{minipage}[c]{.62\linewidth}
-Join horizontal and vertical neighbors and add one diagonal per square as shown. In each triangle join the midpoints of the two disagreeing edges if present. Orient the segment with $-$ on its left. Curves have no branches. At the left edge of the rectangle the number of entrances minus exits is one, since the top is $-$ and bottom $+$. Curves with both ends on the same side cancel in this count.
+\begin{minipage}[c]{.60\linewidth}
+\lead{The exploration.} A state is a pair $(u,v)$ of neighbors with $u$ minus and $v$ plus. Look at the common neighbor $g$ on the left of the step from $u$ to $v$. If $g$ is minus, go to $(g,v)$. If it is plus, go to $(u,g)$. Start at $u=(1,k+1)$, $v=(0,k+1)$, at the top left corner. Stop at $u=(w,k+1)$, $v=(w+1,k+1)$, at the top right corner. The list of answers determines the walk.
 \end{minipage}
 
-Thus the sum over crossings between opposite sides, with signs $+1$ from left to right and $-1$ in reverse, is exactly one for every coloring. Multiply each operator term by this sum and exchange the sums. A particular oriented crossing fixes precisely the colors at the ends of its crossed edges. These colors force every segment in the intervening triangles. All other tiles sum back to $\id$.
-
-A crossing through $l$ edges has $l\ge w-1$, and there are at most $2(h+1)2^l$ choices since every triangle gives at most two continuations. Apply the triangle inequality to the signed sum in the norm $\EE\sum_x\|\cdot\|_2$.
-
-\lead{Local obligations.} Each crossed edge gives either a minus tile $P$ in $B$ next to a plus tile $Q$ in $B$ or $C$, or a plus tile $Q$ against $A$. For $Q$ in $C$ take just its first $b$ rows next to $B$. For an edge against $A$, including a diagonal, the column interval of $Q$ has $A$ directly above it. No information about the other colors is needed for that contact.
-\newpage
-\titleline{Reducing a crossing to separate patches}
-\heading{3\quad A bound uniform in the incoming state}
-Select edges greedily, discarding after each choice all edges having an endpoint within 12 tile steps in maximum coordinate distance of either chosen endpoint. Bounded degree gives at least $l/J$ chosen edges for an absolute $J$. Regions extending at most $3b$ beyond these chosen pairs are disjoint. Expand every other forced minus tile of $B$ into its two terms. This costs at most $2^{2l}$ in the triangle inequality. All specified plus tiles remain depolarized.
-
-For a chosen $P,Q$ in the first case on page 2, keep $\id-\dd_P$ intact. We shall split this term further on page 7. For an edge against $A$ we use the following direct estimate.
-
-\lead{Contact with $A$.} Take the last layer crossing the $A,B$ boundary. In \paper{40}{Fig.~7} all gates joining two given adjacent rows lie in the same layer. Inside the middle half of the column interval of $Q$, this layer therefore has at least $b/3$ gates on the boundary for large $b$. Use these gates. All later layers, at most three, act separately on the two sides. On $A$ these gates preserve the norm. Descendants of the selected gates on the $B$ side only reach traced wires in $Q$, so their action disappears under the trace. One can equivalently move the selected gates and all their descendants to a final circuit patch. In two copies the final observable on this patch is the swap on $A$ and identity on the traced side. It is unchanged by all these descendants. The selected crossing gates each contribute a factor $4/5$ in the bound of page 4.
-
-\lead{Conditioning rule.} All patches used below are closed under taking later gates on their wires. Thus all other gates can be put first by commuting disjoint gates. Use as patch registers the wires touched in the final patches, including any indicated idle wires. Measure or trace the exterior $B,C$ outputs first. The conditional inputs to all patches together with the remaining exterior $A$ register form an arbitrary normalized state $\sigma$, independent of the patch gates. The probabilities of these exterior outcomes sum to one. This step is applied after expanding all signs outside the selected regions. An output on which $\dd$ is followed by measurement can be traced, since the uniform bits then contribute total mass one.
-
-Two facts ensure that $\sigma$ is a state. First, the only signed factors left are $\id-\dd_P$ and the active bands of page 7, and they act inside the core of their patch. Second, $\dd_S$ is a product over the sites of $S$. If $S$ extends beyond a patch, we apply its outer part, including any sites of $A$, with the exterior outputs. The exterior thus sees only channels, measurements and traces.
-
-\lead{Averaging in the patches.} Let $M$ be the remaining measured qubits and let $Y_z$ be the possibly signed matrix on $A$ after the indicated filters and readout $z$ on $M$. Use Cauchy--Schwarz for the strings and the independent random gates,
+\lead{Lemma 6.} There is a finite set $\Gamma$ of answer lists such that every coloring with these boundary values agrees with exactly one of them. The walk of $\gamma\in\Gamma$ records the queried minus tiles $\gamma_-$, the queried plus tiles $\gamma_+$, and a set of neighboring pairs $(u,v)$, both in the columns $1,\ldots,w$. Here $u$ is in $\gamma_-$ or in row $k+1$, and $v$ is in $\gamma_+$ or in row $0$. Let $|\gamma|$ be the number of answers. Then \lean{Interface.exists_traces}
 \[
- \EE\sum_z\|Y_z\|_2
-       \le \left(2^{|M|}\EE\sum_z\tr(Y_z^2)\right)^{1/2}.
+   |\gamma_-|+|\gamma_+|\le|\gamma|,\qquad
+   \#\text{pairs}\ge2w-1,\qquad
+   |\gamma|\le\#\text{pairs}+4(k+2).
 \]
-The expression inside the root is linear in $\sigma^{\otimes2}$. The operator paired with it factors over the patches and a swap on exterior $A$. This does not require $\sigma$ to factor.
-\newpage
-\titleline{Two nonnegative expansions}
-\heading{4\quad Alternating between Pauli strings and swaps}
-We may append independent uniform one-qubit rotations of the corresponding gate law. Conditional on these rotations they can be absorbed on the left into the last gate on each wire, preserving the joint law. Take at least four layers. All filters below are applied after these rotations.
 
-In the expression under the root on page 3, an unfiltered site of $A$ contributes the swap $\sw$ between its two copies. A traced site contributes $I$. A measured site contributes $I+Z\otimes Z$ before averaging the final rotation. The resulting local factors are
+\lead{Proof.} A state determines the previous one for a given coloring. \lean{Interface.prev_next} If a state repeats, then so does the start. The state before the start has its minus point in row $k+2$. So a walk that has stayed in rows up to $k+1$ has not repeated a state. There are finitely many such states, hence it must reach row $k+2$, and the only way there is through the final state. \lean{Interface.exists_visit} Two colorings that give the same answers follow the same walk, so the classes are disjoint. The columns of $u$ and $v$ change by at most one per step. This gives the lower bound on the number of pairs. A state is not recorded only if $v$ is in column $0$ or $w+1$. There are at most $4(k+2)$ such states. $\square$
+
+Let $1_\gamma(y)$ be the filter that asks for a nonidentity label in every tile of $\gamma_-$ and for none in $\gamma_+$. By Lemma 6, $\sum_{\gamma\in\Gamma}1_\gamma=1$. There are no signs in this sum. Therefore
 \[
- \sw=\tfrac12\sum_{P\in\{I,X,Y,Z\}}P\otimes P,\qquad
- H=\tfrac23(I+\sw),\qquad I,
+     N_1\le\sum_{\gamma\in\Gamma}N_{1_\gamma}.                              \tag{5}
 \]
-respectively for kept, measured and traced sites. Indeed $\EE (UZU^\dagger)^{\otimes2}=(X^{\otimes2}+Y^{\otimes2}+Z^{\otimes2})/3$. Depolarization on a kept qubit gives $I/2$, which we can upper bound coefficientwise by $I$.
 
-In the paired Pauli basis $P\otimes P$ for strings $P$, a filter $\id-\dd_D$ on a set $D$ requires nonidentity support somewhere in $D$. Applied to both copies it just deletes terms missing $D$. These restrictions commute. At every step the coefficients are nonnegative. On an edge, the averaged gate fixes the identity and sends any nonidentity Pauli pair to the uniform average of the 15 nonidentity pairs. For Cliffords this follows by transitivity. For Haar, invariance under Pauli signs removes unequal pairs, and Clifford symmetry and the squared norm give the same weights.
+\heading{9\quad The proof of Theorem 1}
+\lead{Selected pairs.} Fix $\gamma\in\Gamma$. Among its pairs there is a set $Q$ with at least $\#\text{pairs}/150$ elements such that the points $u$ of two different pairs in $Q$ differ by at least 5 in some coordinate. \lean{Interface.exists_sparse} The patches chosen below stay within two tiles of $u$. So the patches of different pairs are disjoint. \lean{region_near}
 
-\lead{The swap expansion.} Write $\sw_S$ for swaps precisely on a set $S$. On equal neighboring spins the twirl leaves the swap word alone. On unequal ones the rule is
+\lead{Expansion.} For each tile in $\gamma_-$ that is not in a selected pair, write the condition that it has a nonidentity label as one minus the condition that it has none. This gives at most $2^{|\gamma_-|}$ terms with signs. For a selected $u$ in $B$, sort by the number $\kappa\in\{0,\ldots,n_0\}$ of bands around the tile $u$ that have a nonidentity label before the first band without one. By the triangle inequality, $N_{1_\gamma}$ is at most the sum of the norms of all these filters. \lean{N_trace_le}
+
+\lead{One term.} The tile size is $b=128\,n\,n_0=4Dn_0$. Each selected pair $(u,v)$ falls into one of three cases. \lean{region_small}
+
+\begin{tabular}{@{}p{.20\linewidth}p{.76\linewidth}@{}}
+$u$ in $A$ & Contact, with $m\ge b-16$ sites in the middle of the top row of $v$ as the box. The plus tile $v$ carries the identity.\\[3pt]
+$u$ in $B$, $\kappa<n_0$ & Isolated tile, with $r_0=D\kappa$. The band $\kappa+1$ is empty and has width $32n$.\\[3pt]
+$u$ in $B$, $\kappa=n_0$ & Lemma 5, with the square $Y$ inside $v$. The side of $v$ is at least $b$, so there is room for the margin $T$. \lean{Tiling.zone}
+\end{tabular}
+
+Let $K_{(u,v)}$ be the constant from Section 6 or 7. Then the average of $N_m(\psi)$ for this filter $m$ is at most \lean{term_bound}
 \[
-             10,\ 01\ \longmapsto\ \tfrac25(00+11).
+     \prod_{(u,v)\in Q}\sqrt{K_{(u,v)}}\;\|\varphi\|^2 ,                                          \tag{6}
 \]
-This follows by inserting the Pauli identity above. In particular, the sum of swap coefficients loses a factor $4/5$ per mismatched update. Each swap word pairs with $\sigma^{\otimes2}$ to give a marginal purity at most one.
+for every input $\varphi$. Indeed the gates of all patches can be carried out last. Take these as the averaged gates in Lemma 3, and let $E$ be the measured sites they do not touch, apart from those where the filter asks for the identity. The averaged function factors over the disjoint patches, and the sites outside them give one fixed swap word. So it is dominated by products of the weights of the patches, and $K=\prod K_{(u,v)}$ by Lemma 2. The input need not factor. \lean{Sched.twirls_kept} \lean{cap_prod}
 
-\lead{Keeping track of a restriction.} Propagate the actual restricted Pauli sum backwards. If support must hit a set at the output, it must hit its $s$-neighborhood after $s$ layers, since an active pair never becomes empty. Propagate an upper bound in swap words starting from the unrestricted factors. At any checkpoint delete words whose swapped sites miss a required neighborhood. This is valid because a word $\sw_S$ has Pauli support confined to $S$. It preserves coefficientwise domination in the Pauli basis, also under any later twirls. The final pairing preserves this order since $\tr(P\sigma)^2\ge0$, including when $\sigma$ entangles several patches.
+\lead{Choice of scales.} For every $\eta>0$ there are $n,q,J$ such that the sum of $\sqrt{K_{(u,v)}}$ over $\kappa$ is at most $\eta$, for each pair. \lean{exists_scales} \lean{exists_fine} Take $n=2^p$, $J=cp$ and $q=(c+1)p$ with a large constant $c$, and let $p\to\infty$. All exponents $v$ are of order $p$, with $v_1=\log n$ in Lemma 5. The contact gives $\theta^{-(b-16)/2}$. The isolated tiles give $n_0\sqrt{2e^2\theta^{-n}}$, where $n_0$ is a fixed power of $n$. In Lemma 5 the rim costs $\beta=O(p\,b)$, with a constant that does not depend on $c$. The gain is $J\,n\,n_0\log\theta=c\,p\,b\log\theta/128$, which wins for large $c$.
 
-\newpage
-\titleline{Controlling the sum of swap coefficients}
-\heading{5\quad A bound for partially executed layers}
-On a finite connected grid rectangle start from any product of $I,\sw,H$. Evolve backwards with the swap rule. Include an idle operation on each unmatched site in every layer. A partial execution consists of an initial segment of $\tau_i$ operations on each wire $i$, with each gate included at both ends or neither. This is an order ideal in backward time. Let
+\lead{Counting.} Fix $n,q,J$ and hence $b$ for $\eta=2^{-1500}$. By (6) and the expansion, $\EE N_{1_\gamma}\le2^{|\gamma_-|}\eta^{|Q|}\|\varphi\|^2$. \lean{mean_trace} Now $|Q|\ge\#\text{pairs}/150$ gives $\eta^{|Q|}\le2^{-10\,\#\text{pairs}}$. With Lemma 6 and $k\le w$ this is at most $4^{-|\gamma|}\,2^{31}\,4^{-w}$. \lean{weigh} There are at most $2^l$ lists of length $l$, so $\sum_\gamma4^{-|\gamma|}\le2$. \lean{sum_quarter} By (5), for every input $\varphi$ and all fixed parts of the gates, \lean{mean_norm_le}
 \[
-      M=\sum_S a(S)\sw_S,\qquad Z=\sum_S a(S)
+        \EE N_1\le2^{32}\,4^{-\lfloor L/b\rfloor}\,\|\varphi\|^2 .                                    \tag{7}
 \]
-at this frontier. Each $0\le a(S)\le1$. Indeed the pairing $4^{-N}\tr(M\sw_S)$ on $N$ sites is $\sum_T a(T)2^{-|S\triangle T|}$, which dominates $a(S)$. Initially every such pairing is at most one, including $4^{-1}\tr(H\sw)=4^{-1}\tr H=1$. Each twirl is self-adjoint and its action on a swap word has total weight at most one. This proves the bound at every frontier.
+For large $L$ this is at most $2^{-2\gamma L}$ with a constant $\gamma>0$. \lean{norm_decay} The depth $d_0=T$ suffices.
 
-\lead{Lemma.} There are constants $C,c>0$ independent of the rectangle and frontier such that
-\[
-                \log Z\le\log 2+C\sum_i e^{-c\sqrt{1+\tau_i}} .             \tag{1}
-\]
-We give the argument because a cost exponential in the area of a patch would invalidate the estimate. Let $r(i,y)$ be grid distance, $B_*=\sum_{z\in\mathbb Z^2}e^{-\|z\|_1/2}$ and set
-\[
- s_i=\log B_*-\log\sum_y e^{-\tau_y-r(i,y)/2},\quad
- F=\sum_i f(s_i),\qquad f(s)=e^{-a\sqrt{1+s}},\quad 0<a\le1.
-\]
-Then $0\le s_i\le\tau_i+\log B_*$. Adjacent heights differ by at most three since each edge occurs every four rounds. Thus $\tau_y+r(i,y)/2\ge \tau_i/16+r(i,y)/4$ by the height bound and nonnegativity. Summing gives $s_i\ge\tau_i/16-O(1)$. It suffices to show $\log Z\le\log 2+K F$ for absolute $a,K$.
+\lead{Haar gates.} For $U=1$ this is the bound on $\len$ for Clifford gates. Now let the fixed parts $U$ be independent Haar gates. For every choice of the Clifford parts, the gates $KU$ are again independent Haar gates. So (7) also holds for the average over Haar gates. \lean{integral_le_of_mean}
 
-\lead{Undoing a set of updates.} Classify the edges by $j=\min(\tau_i,\tau_{i'})$. For a nonempty class $j\ge4$, take the last executed gate on each such edge. Its layer is at least $j-3$. Remove these gates and their executed descendants in backward time, leaving a smaller ideal with quantities $Z_j,F_j$. Under $p(S)=a(S)/Z$ let $m_j$ count disagreeing edges of that class at the original frontier. Then
-\[
-            \lambda\,\EE_p m_j\le\log Z_j-\log Z,\qquad
-            \lambda=\tfrac14\log(5/4).                               \tag{2}
-\]
-Indeed on redoing the removed gates each such edge was made equal. Any final disagreement requires a subsequent flip at one endpoint. A flip accounts for at most four edges. Each mismatch update flips one site and has total weight $4/5$. Multiplying by $e^{\lambda m_j}$ therefore costs at most the lost weight along every history. Summation and Jensen give (2).
-\newpage
-\titleline{The estimate at an uneven frontier}
-\heading{6\quad Proof of the lemma, continued}
-The key is to bound all the increases of $F$ together. Write $s_i^{(j)},\tau_i^{(j)}$ for the smaller frontier after the removal on page 5. Use the probability weights
-\[
- p_i(y)=\frac{e^{-\tau_y-r(i,y)/2}}{\sum_z e^{-\tau_z-r(i,z)/2}},\qquad
- P_i(j)=\sum_{\tau_y=j}p_i(y).
-\]
-For every shortened wire $y$, its first removed gate descends from a removed initial gate at some edge with endpoint $z$ of height $j$. Propagation by at most one site per layer, including the initial gate itself, gives
-\[
-      \tau_y^{(j)}\ge j-5+r(y,z).
-\]
-Consequently the increase of $\sum_y e^{-\tau_y-r(i,y)/2}$ is at most
-\[
- e^5\sum_{\tau_z=j} e^{-j-r(i,z)/2}\sum_y e^{-r(y,z)/2}.
-\]
-Thus $0\le s_i-s_i^{(j)}\le C_1 P_i(j)$ for an absolute $C_1$. Also $\sum_{j>s_i+u} P_i(j)\le e^{-u}$ for $u\ge0$, directly from the denominator. For $s_i^{(j)}\le s\le s_i$ the shift is at most $C_1$, so $a\le1$ gives $f(s)\le e^{C_1/2}f(s_i)$ and $1+s_i\le(1+C_1)(1+s)$. By the derivative of $f$,
-\[
- \sum_{j\ge4}\sqrt{1+j}\,(F_j-F)
- \le C_2 a\sum_i\frac{f(s_i)}{\sqrt{1+s_i}}\sum_j\sqrt{1+j}\,P_i(j)
- \le C_3 a F .                                                        \tag{3}
-\]
-Here $C_2,C_3$ do not depend on $a$. Empty classes contribute zero.
-
-\lead{Induction on the number of executed operations.} Suppose the claimed bound $\log Z\le\log 2+KF$ first fails at this frontier. Equations (2) and (3) give
-\[
-      \sum_{j\ge4}\sqrt{1+j}\,\EE_p m_j\le K C_3 a F/\lambda .
-\]
-On a connected rectangle the spin word is determined by its first spin and all edge disagreements. Since $a(S)\le1$, the entropy of $p$ in nats satisfies
-\[
- \log Z\le H(p)\le\log 2+C_4 F+
-                  \sum_{j\ge4}\sqrt{1+j}\,\EE_p m_j .
-\]
-Indeed for a Bernoulli variable of mean $u$ its entropy is at most $v u+e^{-v}$ for $v>0$, by comparison with the law of odds $e^{-v}$. Take $v=\sqrt{1+j}$. Charge each edge to a lower endpoint $i$, where $\tau_i=j$. Since $s_i\le j+\log B_*$ and $a\le1$, we have $e^{-\sqrt{1+j}}\le e^{\sqrt{\log B_*}}f(s_i)$. An edge with $j<4$ costs at most $\log2$. At most four edges share an endpoint, so $C_4$ does not depend on $a$ either. This also covers the initial frontier.
-
-Choose $a$ small enough that $C_3a/\lambda<1/2$, then $K>2C_4$. This contradicts the first failure and proves (1).
-
-\subcaption{Lean checks an equivalent finite step in \checked{A43.Frontier.induction_step}. Encode a word by its root bit and disagreeing edges, use weights $\sqrt{1+j}$ on classes $j\ge4$ and zero on earlier classes. The edge sum in its budget bounds the cost of encoding. Take $W=KF$, $d_j=K(F_j-F)$ and energy $\lambda m_j$. Gate removal supplies its exponential input. Geometry and (3) are proved here on paper.}
-\newpage
-\titleline{Localizing the nonidentity support}
-\heading{7\quad Two types of patches for a chosen minus tile $P$}
-Use maximum coordinate distance from $P$, with all sets clipped to the grid. Fix $u=\lceil(\log b)^4\rceil$, $D=32u$, $n_0=\lfloor b/(4D)\rfloor$. Around $P$ take the disjoint bands $D(i-1)<\dist_\infty(\cdot,P)\le Di$, $1\le i\le n_0$. Resolve each band $S$ into $\dd_S$ or $\id-\dd_S$, stopping at the first $\dd_S$. There are $n_0+1$ terms. This splitting also acts on kept qubits of $A$ if a band reaches them. On already traced qubits it changes nothing. A band with $\id-\dd_S$ is called active. In all terms $P$ itself is active.
-
-\lead{A band is empty.} Suppose the first empty band starts beyond radius $r$. The inner rectangle $K$ has radius $r$ around $P$. Use the last $8u$ layers in the rectangle enlarged by $16u$, with a final patch tapering to zero as specified below. Its halo outside $K$ is traced or depolarized. The rest of the empty band belongs to the exterior, as on page 3. For the unrestricted swap upper bound take $I$ throughout this halo. There is at least one horizontal direction in which the grid extends more than $16u$ beyond $K$.
-
-For the first $8u$ backwards layers, the same upper sum is obtained by simulating the full $8u$ rounds inside the enlarged rectangle. Indeed swaps can travel at most one step per round. To ensure the equality use a patch whose full-depth core extends $8u$ beyond $K$, and allow another $8u$ for the taper. The missing gates only see pairs of zeros. By (1), at round $u$ the total weight is at most $2\exp(O(b^2 e^{-c\sqrt u}))\le 3$ for large $b$.
-
-From here on impose only the restriction from $P$. Dropping those from the active bands keeps more nonnegative terms, so the result is still an upper bound. At every subsequent checkpoint a surviving word has a swapped site within distance $s$ of $P$ at round $s$, by page 4. There is also an unswapped site in the outer halo. Hence there is a disagreeing edge. In four complete rounds some mismatch must update, since each edge occurs. The remaining total weight is at most $3(4/5)^{\lfloor7u/4\rfloor}$.
-
-\lead{No band is empty.} Take the core $K$ to radius $Dn_0$ and the depth $T=\lfloor b/1000\rfloor$. Use a tapered final patch. After $u$ backward rounds its unrestricted weight is at most $e^{C_5b}$. Indeed the full-depth part costs $O(b^2 e^{-c\sqrt u})$ in (1), and there are only $O(b)$ wires at each smaller height.
-
-\lead{Precise taper.} In backwards layer $s=1,\ldots,T$ include an operation when the minimum distance of its sites to the full-depth core is at most $T-s$. Include idle operations by the same rule. This is an ideal since distances change by at most one per step. A wire at distance $v$ has height between $(T-v)_+$ and $(T-v+1)_+$, giving the layer counts above. For the empty case use $T=8u$ with the enlarged core specified there.
-\newpage
-\titleline{The cost of crossing the bands}
-\heading{8\quad When every band is active}
-For the second case on page 7, a point of the plus tile $Q$ can be reached from $P$ by a side step or a diagonal step. Thus $K$ contains a square of side at least $b/8$ in $Q$ for large $b$, including at a corner contact. Its initial swap spins are all zero. Through the first $T$ rounds a square of side at least $b/10$ remains unswapped. In particular we have a large fixed source of zeros.
-
-\lead{Counting disagreeing edges.} At a checkpoint $u\le s\le T$ any retained swap word must meet the $s$-neighborhood of each band, as well as that of $P$. Consider just the bands entirely within radius $b/8$ so the required swapped sites are inside the full-depth core. We can choose at least $c_1 b/(D+s)$ such sites with pairwise maximum coordinate distances at least four, for an absolute $c_1>0$. To see this, choose bands at radial intervals of at least $2s+2D+4$, starting beyond radius $s$ so that the distances below are positive. Their distances from $P$ are distinct since the distance to $P$ changes by at most the distance between two sites, and the selected radii occupy an interval of order $b$.
-
-In fact we need a perimeter estimate even when all the selected sites are connected. If a row of the core contains only ones, each column of the square has a vertical disagreement. The same argument applies to an all-one column. Otherwise every row and every column containing a one has a disagreement along it. To count such rows and columns, observe that the distance from $P$ is the maximum of the horizontal and vertical distances from its two intervals. Each distinct positive radius is therefore accounted for by one row or column, and each row or column accounts for at most one such radius. In all cases there are at least $c_2 b/(D+s)$ disagreeing edges inside the core.
-
-\lead{Summing over scales.} Over the next four layers at least a quarter of this many mismatch updates occur along every continuation. Each initially disagreeing edge is visited, or its mismatch is removed in advance by a flip at an endpoint. Charge at most four edges per flip. Check the support restrictions at $s=u,u+4,\ldots$ up to $T-4$. By page 4 the total weight after these rounds is bounded by
-\[
- \exp\left(C_5 b-c_3 b\sum_{j=0}^{\lfloor(T-u)/4\rfloor-1}
-                    \frac1{D+u+4j}\right)
-       \le \exp\left(C_5 b-c_4 b\log\frac{D+T}{D+u}\right).
-\]
-Here and below estimates concern sufficiently large $b$. The constants $c_1,\ldots,c_4$ and $C_5$ do not depend on $b$, $u$ or $D$. The first four come from the planar geometry, the four edges per flip and $\log(5/4)$. The last comes from (1) and the $O(b)$ wires at each height. The bound is therefore at most $e^{-b}$ as soon as
-\[
-      \log\frac{D+T}{D+u}\ge\frac{C_5+1}{c_4},
-\]
-which holds for all large $b$ because $T/D$ is of order $b/(\log b)^4$. This gain over a boundary cost of order $b$ is why the support is checked at multiple times.
-
-\subcaption{Only support restrictions implied by the output filters are imposed. The calculation never treats a filtered swap word as a physical density matrix.}
-
-\newpage
-\titleline{Combining the estimates}
-\heading{9\quad The finite bound and its consequences}
-For one interior pair $P,Q$, take the square root of each weight bound and sum over the choices of the first empty band, including the option that all are active. For a contact with $A$ use the estimate on page 3. Both contributions are at most
-\[
-  \eta_b=n_0\sqrt{3}\,(4/5)^{\lfloor7u/4\rfloor/2}
-           +e^{-b/2}+(4/5)^{b/6}.
-\]
-This tends to zero. For many selected pairs use their disjoint final patches. The swap coefficient bounds multiply before the square root because the gates are independent and the initial filters are on separate patches. Every surviving global swap word, including the swap on the exterior kept register, has expectation at most one on two copies of the conditional input. Summing over the band choices thus costs at most $\eta_b$ per selected pair. All averages over unused exterior gates obey the same bound.
-
-The constant $J$ of page 3 is absolute. Take $b$ large enough that $8\eta_b^{1/J}\le1/2$, and hold it fixed from now on. In particular $\eta_b\le1$, so at least $l/J$ selected pairs give a factor of at most $\eta_b^{l/J}$. Depth $d_0=4+\max(8u,T)$ suffices. By the crossing count of page 2, the triangle inequality and the selection bound of page 3,
-\[
- \len\le 2(h+1)\sum_{l\ge w-1}2^l\,2^{2l}\,\eta_b^{l/J}
-      \le 4(h+1)2^{-(w-1)} .
-\]
-As $w\ge L/(2b)$ and $h\le L$, this is at most $e^{-\gamma L}$ for some fixed $\gamma>0$ and all sufficiently large $L$. This proves the theorem. The constants are existence bounds and give no useful numerical critical depth.
+\lead{Min-entropy.} The operator norm is at most the Hilbert--Schmidt norm. So an outcome with $S_\infty(\rho_x)<t$ has $p_x\le2^t\|R_x\|_2$, and the total probability of these outcomes is at most $2^t\sum_x\|R_x\|_2$. \lean{low_entropy_le} Average over the gates and put $t=\gamma L$. This proves Theorem 1. The constants give no useful numerical critical depth. $\square$
 
 \heading{10\quad Relation to the moment question}
-For the uniform Clifford law, combine the theorem with \href{https://github.com/Kuprel/oqm-a43/blob/58565b616eeff0129d9b3fd209b2d875ad305616/output/pdf/A43-clifford-strips.pdf}{\emph{The Clifford Scrooge conjecture fails on three strips}}, whose main theorem is checked in Lean. There $L=2m^2$ and $B,C$ have height $m$. Fix $d\ge d_0$, $c=\gamma/(2\log2)$ and $R=\lfloor2d/c\rfloor+2$. For all large $m$ and on every outcome with $S_\infty(\rho_x)\ge cL$, at least one of $R-1$ fixed positive four-copy tests has relative error at least one. By page 1 this occurs with probability at least $1-e^{-\gamma L/2}$. Hence one of the fixed tests has relative error at least one with probability at least
+\lead{Theorem 2.} Take uniform Clifford gates. There are $b_0,d_0$ such that for every depth $d\ge d_0$ there are $\eta,\delta>0$ and an integer $R$ with the following property. Let $L$ be large enough, let $B$ and $C$ have at least $b_0$ rows each, and at most $\eta L$ rows together. For every relative error $\varepsilon<1$, one of $R-1$ fixed positive tests on four copies fails with probability at least $\delta$ over the gates and the outcome on $B$. \lean{moment_failure_fixed}
+
+A test fails if its scores on the projected ensemble and on the stabilizer Scrooge ensemble differ by more than $\varepsilon$ times the latter. The same holds if the gates outside the light cone of $A\cup B$ are redrawn inside the ensemble, with any law. \lean{moment_failure} Strips and circuits as in the theorem exist for all large $L$. \lean{hypotheses_met}
+
+\lead{Proof.} Let $\gamma$ be the constant of Theorem 1, $\eta=\gamma/(8(d+1))$ and $R=\lfloor d/(\gamma-4d\eta)\rfloor+2$. By a result of \href{https://github.com/Kuprel/oqm-a43/blob/58565b616eeff0129d9b3fd209b2d875ad305616/output/pdf/A43-clifford-strips.pdf}{\emph{The Clifford Scrooge conjecture fails on three strips}}, extended to strips of height up to $\eta L$, one of the $R-1$ tests satisfies \lean{Thick.uniform_failure}
 \[
-               \frac{1-e^{-\gamma L/2}}{R-1}.
+   \Pr\{\text{the test passes and }S_\infty(\rho_x)\ge\gamma L\}\le1-\frac1{R-1}.
 \]
-The conjecture needs this to tend to zero. The background is the same for either convention on the remaining gates in $C$. Thus at these depths the Clifford moment condition itself fails. The companion draft \emph{Three strips refute the Clifford Scrooge hypothesis} has a sharper bound, which is not needed here.
+By Theorem 1 the min-entropy is smaller with probability at most $2^{-\gamma L}$. So the test passes with probability at most $1-\frac1{R-1}+2^{-\gamma L}$. For large $L$ this is at most $1-\delta$ with $\delta=\frac1{2(R-1)}$. $\square$
 
-For Haar gates the entropy theorem supplies the same high-probability min-entropy. Its use of two copies concerns the norm of the background after measuring $B$. Sections 11--13 use this estimate for a family of tests in typical orientations.
+The conjecture needs the failure probability to tend to zero. Thus at these depths the moment condition for Clifford gates fails, and not only its combination with the entropy condition. An unpublished companion draft, \emph{Three strips refute the Clifford Scrooge hypothesis}, has a sharper bound, which is not needed here.
 
-\subcaption{The splitting into a trace channel and its complement and the use of spanning interfaces are inspired by \href{https://arxiv.org/abs/2410.23248}{McGinley, Ho and Malz, Sections V--VI}. The comparison is with the hypothesis of \href{https://arxiv.org/abs/2608.12255v1}{Liu, McGinley, Schuster and Gosset}. The present proof concerns the qubit matchings of their Fig.~7.}
+For Haar gates Theorem 1 supplies the same high-probability min-entropy. Its use of two copies concerns the norm of the state after measuring $B$. Sections 11--13 use this estimate for tests in typical orientations. They hold for both gate laws.
 
-\newpage
-\titleline{Moment estimates for typical tests}
+\subcaption{The splitting of a region by whether a string acts there, and the use of spanning interfaces, are inspired by \href{https://arxiv.org/abs/2410.23248}{McGinley, Ho and Malz, Sections V--VI}. The comparison is with the hypothesis of \href{https://arxiv.org/abs/2608.12255v1}{Liu, McGinley, Schuster and Gosset}.}
+
 \heading{11\quad A common rotation on all copies}
-Here is a consequence for arbitrary pure-state ensembles of high-entropy mean. Let the Hilbert space have dimension $D\ge 2$. Let $\nu$ have mean state $\rho$. For any positive $k$-copy test $O$, compress it to symmetric tensors by $P_{\rm sym}OP_{\rm sym}$, denoting the compression again by $O$. Use an independent Haar unitary $V$ on one copy and define
+Let $\nu$ be any ensemble of unit vectors in dimension $D\ge2$, with mean state $\rho$. Let $O$ be a positive test on $k$ copies. Apply the same Haar unitary $V$ to every member and define
 \[
   f(x)=\langle x^{\otimes k}|O|x^{\otimes k}\rangle,\qquad
   X_\nu(V)=\EE_{\psi\sim\nu} f(V\psi),\qquad
-  d_j(D)=\binom{D+j-1}j .
+  d_k(D)=\binom{D+k-1}k,\qquad \mu=\frac{\tr(P_{\rm sym}O)}{d_k(D)}.
 \]
-Then for fixed $k\ge1$ there is a dimension-independent $C_k$ such that
-\[
- \EE_V X_\nu=\mu=\frac{\tr O}{d_k(D)},\qquad
- \operatorname{Var}_V X_\nu\le C_k\mu^2\tr\rho^2.                           \tag{4}
-\]
-This uses the same $V$ on each copy. If $\mu=0$ all scores are zero.
 
-\lead{Proof.} A uniform unit vector $x$ has $j$-copy mean $P_{\rm sym}^{(j)}/d_j(D)$ by unitary invariance on symmetric tensors, giving the first assertion. For unit vectors $\psi,\phi$ write $r=|\langle\psi|\phi\rangle|$. Up to an irrelevant phase the rotated pair is $x,rx+\sqrt{1-r^2}z$, where $z$ given $x$ is uniform on its orthogonal complement.
+\lead{Theorem 3.} With $C_k=2k+2^k(2k)!$, \lean{Typical.mean_score} \lean{Typical.variance_le}
+\[
+ \EE_V X_\nu=\mu,\qquad
+ \operatorname{Var}_V X_\nu\le C_k\,\mu^2\tr\rho^2.                           \tag{8}
+\]
 
-Expand the second score. Phase invariance of $z$ leaves matching powers $j$ of $x$ on bra and ket. Symmetry of the compression makes all choices of the $j$ locations equivalent. The moment on the remaining $k-j$ copies of $z$ is at most $I/d_{k-j}(D-1)$. With $O_j$ the partial trace of $O$ onto $j$ copies this gives
+\lead{Moments of a random unit vector.} For a uniform unit vector $x$ and multi-indices $I,J$ of length $k$, \lean{Typical.integral_entries}
 \[
- \EE_z f(rx+\sqrt{1-r^2}z)
-    \le\sum_{j=0}^k \binom{k}j^2 r^{2j}
-            \frac{\langle x^{\otimes j}|O_j|x^{\otimes j}\rangle}{d_{k-j}(D-1)}.
+   \EE\,x_I\bar x_J=\frac{\#\{\pi\in S_k:I\circ\pi=J\}}{D(D+1)\cdots(D+k-1)} .
 \]
-Multiply by $f(x)$ and average. The $j=0$ term gives $\mu^2 d_k(D)/d_k(D-1)=\mu^2(1+k/(D-1))$. For $j>0$ the expected product in the numerator is at most $(\tr O)^2/d_{k+j}(D)$, by applying the same moment formula to $O\otimes O_j$. The ratios $d_k(D)^2/[d_{k-j}(D-1)d_{k+j}(D)]$ are bounded in terms of $k$ alone, by their finite products. Hence the pair expectation is at most
+The mean is invariant under the unitaries $e^{tG}$ for skew-adjoint $G$. The derivative at $t=0$ gives $(D+k)\,\EE\,x_jx_I\bar x_J=\sum_{b:J_b=j}\EE\,x_I\bar x_{J\setminus b}$ for $J$ of length $k+1$, and induction on $k$ gives the formula. In particular $\EE f(x)=\mu$, which is the first part of (8). \lean{Typical.integral_score}
+
+\lead{Two vectors rotated together.} For unit vectors $\psi,\phi$ with $r=|\langle\psi|\phi\rangle|$, \lean{Typical.pair_le}
 \[
-        \mu^2\bigl(1+k/(D-1)+C'_k r^2\bigr).
+   \EE_Vf(V\psi)f(V\phi)\le\mu^2\Bigl(1+\frac k{D-1}+2^k(2k)!\,r^2\Bigr).        \tag{9}
 \]
-For independent draws from $\nu$, $\EE r^2=\tr\rho^2\ge1/D$. This proves (4).
-\newpage
-\titleline{Which tests the estimate covers}
+Write $\phi=c\psi+\beta z$ with a unit vector $z\perp\psi$, so $|c|=r$ and $|\beta|^2=1-r^2$. The law of $(V\psi,Vz)$ does not change if $z$ is multiplied by a phase. Average over the $(k+1)$-th roots of unity. Only equal numbers of factors $z$ on both sides survive, and \lean{Typical.phase_average} \lean{Typical.pair_expansion}
+\[
+   \EE_Vf(V\psi)f(V\phi)=\sum_{j=0}^kr^{2j}(1-r^2)^{k-j}\,G_j ,\qquad G_j\ge0 .
+\]
+The $G_j$ do not depend on $\psi$ and $\phi$. Two special cases bound them.
+
+First let $\phi$ be uniformly random and independent of $V$. The left side becomes $\mu^2$. The $j=0$ term contributes $G_0\,\EE(1-r^2)^k=G_0\,d_k(D-1)/d_k(D)$. Hence $G_0\le\mu^2\,d_k(D)/d_k(D-1)=\mu^2(1+k/(D-1))$. \lean{Typical.coef_zero_le}
+
+Next take $r^2=\frac12$. The sum is $2^{-k}\sum_jG_j$. Since $2ab\le a^2+b^2$, the left side is at most $\EE f(x)^2$. This is the mean score of $O\otimes O$ on $2k$ copies, after compressing $O$ to the symmetric subspace. So it is at most $(\mu\,d_k(D))^2/d_{2k}(D)\le(2k)!\,\mu^2$. \lean{Typical.integral_score_sq_le} Therefore $\sum_jG_j\le2^k(2k)!\,\mu^2$. \lean{Typical.sum_coef_le} For $j\ge1$ we have $r^{2j}(1-r^2)^{k-j}\le r^2$, and (9) follows.
+
+\lead{Variance.} For independent draws $\psi,\phi$ from $\nu$, $\EE r^2=\tr\rho^2\ge1/D$. \lean{Typical.purity_eq} Also $k/(D-1)\le2k/D\le2k\tr\rho^2$. Average (9) over the pair to get (8). $\square$
+
 \heading{12\quad Relative error, including the probability quantifiers}
-Apply (4) separately to the actual ensemble and to the Scrooge ensemble with the same mean. Both have expectation $\mu$ over rotations. Conditional on the circuit data, Chebyshev and a union bound show that both scores differ from $\mu$ by at most $\delta\mu$, except with probability at most $2C_k\delta^{-2}\tr\rho^2$. On this event the relative discrepancy is at most $2\delta/(1-\delta)$ for $0<\delta<1$.
+Let $\nu$ be the projected ensemble on $A$ for given gates and a given outcome on $B$. Its members are the normalized states after also measuring $C$, with their Born probabilities. Compare it with the Scrooge ensemble of the same mean $\rho_x$. The latter consists of the vectors $\sqrt{\rho_x}\,\phi$ scaled to norm one, where $\phi$ is a random unit vector with density $D\langle\phi|\rho_x|\phi\rangle$. Its mean is $\rho_x$. \lean{Typical.scrooge_state} The gates outside the light cone of $A\cup B$ may be kept or redrawn inside the ensemble. In both conventions the mean of the projected ensemble is $\rho_x$. \lean{gram_resample} \lean{projectedOn_state}
 
-For the strips of page 1, $\EE\tr\rho^2\le\len\le e^{-\gamma L}$. Therefore the joint failure bound over the circuit data and $V$ is $2C_k\delta^{-2} e^{-\gamma L}$. Taking $\delta=e^{-\gamma L/8}$, Markov shows that outside a set of rotations of measure at most $2C_k e^{-\gamma L/2}$, the conditional failure probability for the fixed rotated test is at most $e^{-\gamma L/4}$. The rotation is selected before drawing the circuit. This applies to both gate laws and either suffix convention.
+\lead{Theorem 4.} There are constants $b_0,d_0,L_0$ and $\gamma>0$ such that for all circuits and strips as in Theorem 1, both gate laws, both conventions, all $k$ and every positive test $O$ on $k$ copies the following holds. Outside a set of rotations $V$ of measure at most $2C_k2^{-\gamma L}$,
+\[
+   \Pr\bigl\{|X_{\rm proj}(V)-X_{\rm Scrooge}(V)|>4\cdot2^{-\gamma L/4}\,X_{\rm Scrooge}(V)\bigr\}
+        \le2^{-\gamma L/2}.
+\]
+The probability is over the gates and the outcome on $B$. The rotation is chosen before them and is the same on all copies. \lean{typical_test}
+
+\lead{Proof.} Both ensembles satisfy (8) with the same $\mu$ and $\rho=\rho_x$. By Chebyshev and a union bound, both scores are within $\delta\mu$ of $\mu$ except with probability $2C_k\delta^{-2}\tr\rho_x^2$ over $V$. \lean{Typical.chebyshev} Otherwise the relative error is at most $2\delta/(1-\delta)$ for $0<\delta<1$. \lean{Typical.compare_of_near} Now $\tr\rho_x^2\le(\tr\rho_x^2)^{1/2}$, so $\EE\tr\rho_x^2\le\len\le2^{-2\gamma L}$. \lean{mean_pur_le} Take $\delta=2^{-\gamma L/4}$, which is at most $\frac12$ for large $L$. The joint failure probability is at most $2C_k2^{-3\gamma L/2}$. By Markov, the set of $V$ whose conditional failure probability exceeds $2^{-\gamma L/2}$ has measure at most $2C_k2^{-\gamma L}$. \lean{Typical.markov_swap} \lean{Typical.most_agree} $\square$
 
 \heading{13\quad A subspace of simultaneous tests}
-A typical single-copy subspace of dimension $q=\lfloor e^{\gamma L/(16k)}\rfloor$ also works for all tests on its tensor powers at once. Decrease $\gamma$ if necessary so $q\le D$. Fix a $q$-plane and an orthonormal basis $v_1,\ldots,v_M$ of its symmetric $k$-th power, where $M=d_k(q)\le q^k$. Test the rank-one projectors of these vectors and of
+\lead{Theorem 5.} There are constants $b_0,d_0,L_0$ and $0<\gamma\le1$ such that the following holds in the setting of Theorem 4. Fix a subspace of dimension $q\ge1$ with $q^k\le2^{\gamma L/8}$. Outside a set of rotations of measure at most $32C_k2^{-\gamma L/2}$, the relative error is at most $4\cdot2^{-\gamma L/4}$ for all positive tests on $k$ copies of the rotated subspace at once, except with probability $2^{-\gamma L/2}$ over the gates and the outcome. \lean{typical_subspace} Subspaces of all dimensions $q\le2^L$ exist. \lean{exists_frame}
+
+\lead{Proof.} Let $M=q^k$, let $e_I$ be the product basis of $k$ copies of the subspace, and let $t=2^{-\gamma L/4}$. Use the rank-one tests on the vectors
 \[
-              (v_i+v_j)/\sqrt2,\qquad (v_i+\mathrm i v_j)/\sqrt2
-                   \quad(i<j).
+              e_I,\qquad (e_I+e_J)/\sqrt2,\qquad (e_I+\mathrm i e_J)/\sqrt2
+                   \quad(I<J).
 \]
-Use the same rotation on all tests. Their common benchmark $\mu$ is $1/d_k(D)$. If each score for an ensemble is within $\delta\mu$ of $\mu$, polarization bounds each entry of the compressed moment minus $\mu I$ by $4\delta\mu$ in modulus. Its operator norm is at most $4M\delta\mu$. This gives the comparison in positive semidefinite order, hence for all positive tests on the subspace by taking traces.
+These are at most $M^2$ tests. \lean{Typical.card_netTests} Suppose that for each of them the score is within relative error $t/(4M)$ of its benchmark. Let $\Delta$ be the mean $k$-copy state compressed to the subspace minus $P_{\rm sym}/d_k(D)$. Each benchmark is at most $1/d_k(D)$. By polarization every entry of $\Delta$ is at most $t/(M\,d_k(D))$ in modulus. By Cauchy--Schwarz $|\langle z|\Delta|z\rangle|\le t\|z\|^2/d_k(D)$ for symmetric $z$. A positive test is a sum of rank-one tests, and only their symmetric parts matter. So every positive test on the subspace is within relative error $t$ of its benchmark. \lean{Typical.near_lift}
 
-Use $\delta=e^{-\gamma L/8}/(4M)$. The joint failure probability for both ensembles is at most
+If both ensembles have this property, their scores differ by a relative error of at most $2t/(1-t)\le4t$. Now argue as for Theorem 4, for all these tests at once and with $\delta=t/(4M)$. The joint failure probability for both ensembles is at most
 \[
-       32C_k M^4 e^{-3\gamma L/4}\le 32 C_k e^{-\gamma L/2}.
+       M^2\cdot2C_k\,\frac{16M^2}{t^2}\,2^{-2\gamma L}\le32\,C_k\,2^{-\gamma L}.
 \]
-Another application of Markov gives exponentially small circuit failure for all but an exponentially small fraction of the subspaces. The relative error is $O(e^{-\gamma L/8})$.
+Markov with the threshold $2^{-\gamma L/2}$ gives the claim. \lean{Typical.most_agree_subspace} $\square$
+\heading{The remaining quantifier}
+The Haar conjecture requires a bound for \emph{each} prescribed positive test. The exceptional rotations in Theorem 4 may contain the chosen one. Theorem 5 controls an entire family, but its subspace is selected by a Haar draw. For Clifford gates and the ordinary Scrooge ensemble of Section 12, a prescribed test does fail.
 
-\lead{The remaining quantifier.} The Haar conjecture requires a bound for \emph{each} prescribed positive test. The exceptional rotations in Section 12 may contain the chosen one. Section 13 controls an entire family, but its subspace is selected by a Haar draw. A one-copy test is exact for all orientations by the definition of the background state.
+\lead{Theorem 6.} Take uniform Clifford gates and the fixed positive test $O=2^{-|A|}\sum_PP^{\otimes4}$ on four copies, where $P$ runs over the Pauli strings on $A$. There are constants as in Theorem 1 such that, except with probability $2^{-\gamma L}$ over the gates and the outcome on $B$, the test scores 1 on the projected ensemble and at most $4\cdot2^{-\gamma L}$ on the Scrooge ensemble with the same mean. This holds for both conventions on the gates outside the light cone. \lean{prescribed_test_fails}
 
-\lead{Why a two-copy gate calculation cannot close this gap.} For illustration use Clifford gates and compare instead to the \emph{ordinary} Scrooge law on their background. This is an auxiliary comparison. The gate twirls used on page 4 are unchanged from Haar. Yet the fixed positive test $2^{-|A|}\sum_P P^{\otimes4}$ over all unsigned physical Paulis scores one on every completed stabilizer state. The ordinary ideal is Haar on the stabilizer code of rank $r$. Clifford decoding merely permutes fourth powers, and fixed zero ancillas contribute a factor one. For each nonidentity logical Pauli the fourth moment is $3/[(r+1)(r+3)]$ by the symmetric projector formula on page 10 (only cycle types $2+2$ and $4$ contribute). Thus the ideal score is $[1+3(r^2-1)/((r+1)(r+3))]/r=4/(r+3)$. By page 1 this is exponentially small with high probability. The distinction between typical rotations and a prescribed test is therefore substantive even with the ordinary ideal.
+\lead{Proof.} Every member of the projected ensemble is a stabilizer state. Exactly $2^{|A|}$ strings have mean $\pm1$ in it, and the others have mean zero. So the score is 1. \lean{Typical.score_stab} \lean{score_projected}
+
+The state $\rho_x$ is a normalized projector onto a stabilizer code of some dimension $r$, since all its Pauli means are $0$ or $\pm1$. \lean{Typical.sq_of_discrete} Its Scrooge ensemble is a uniform unit vector of the code. \lean{Typical.scrooge_range} The strings fall into three classes. The $2^{|A|}/r$ strings with mean $\pm1$ in $\rho_x$ contribute 1 each. The other strings that commute with all of these act on the code as traceless involutions. There are $2^{|A|}(r-1/r)$ of them. By the moment formula of Section 11 each contributes $3/((r+1)(r+3))$, since only permutations of four copies with cycle type $2+2$ or $4$ count. The remaining strings vanish on the code. The score is \lean{Typical.scrooge_test}
+\[
+     \frac1r\Bigl(1+\frac{3(r^2-1)}{(r+1)(r+3)}\Bigr)=\frac4{r+3}.
+\]
+Finally $r\ge2^{S_\infty(\rho_x)}$. \lean{rank_ge} Theorem 1 completes the proof. $\square$
+
+The averages over gates in Section 2 are the same for Clifford and for Haar gates. So a calculation with two copies of the gates cannot settle the question for a prescribed test on four copies. The distinction between typical rotations and a prescribed test matters even with the ordinary Scrooge ensemble.
+
+\heading{What Lean checks}
+The theorems above are stated in Lean for the circuits, strips and ensembles of Sections 1 and 12. Each theorem has its own constants. The audit confirms that all proofs use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and it replays them in an independent run of the Lean kernel. The relation to the catalogue in Section 1 and the comments on the conjectures in Sections 10 and 13 are not Lean statements.
 \end{document}

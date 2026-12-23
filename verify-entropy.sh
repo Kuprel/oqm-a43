@@ -1,6 +1,7 @@
 #!/bin/sh
-# Finite checks and the Lean induction step for StripEntropy.tex.
-# The rest of that proof is on paper. Run from the project root after fetching Mathlib.
+# Finite checks and the Lean induction step for the first version of StripEntropy.tex.
+# The current version is checked by verify-entropy-lean.sh. Run from the project root after
+# fetching Mathlib.
 set -eu
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 python3 check_entropy.py
