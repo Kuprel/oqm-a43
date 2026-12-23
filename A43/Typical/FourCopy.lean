@@ -657,16 +657,6 @@ theorem scrooge_test {ρ : Matrix (Word W) (Word W) ℂ} (hρ : IsState ρ) (hd 
   simp_rw [h1]
   exact integral_code hρ hd hS hS' hψ
 
-/-- A normalised projector of trace `r ≥ 1` is a density matrix. -/
-theorem isState_code {Q : Matrix n n ℂ} (hH : Q.IsHermitian) (hP : Q * Q = Q) {r : ℕ}
-    (ht : Q.trace = r) (hr : 1 ≤ r) : IsState ((r : ℂ)⁻¹ • Q) := by
-  constructor
-  · have h := posSemidef_conjTranspose_mul_self Q
-    rw [hH.eq, hP] at h
-    exact h.smul (by rw [← Complex.ofReal_natCast, ← Complex.ofReal_inv, Complex.zero_le_real]
-                     positivity)
-  · rw [trace_smul, ht, smul_eq_mul, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr (by omega))]
-
 private theorem rank_code {Q : Matrix n n ℂ} (hH : Q.IsHermitian) (hP : Q * Q = Q) {r : ℕ}
     (ht : Q.trace = r) (hr : 1 ≤ r) : ((r : ℂ)⁻¹ • Q).rank = r := by
   obtain ⟨m, _, _, S, hS, hS'⟩ := exists_iso hH hP
@@ -676,14 +666,6 @@ private theorem rank_code {Q : Matrix n n ℂ} (hH : Q.IsHermitian) (hP : Q * Q 
   rw [rank_smul_of_mem_nonZeroDivisors Q (mem_nonZeroDivisors_of_ne_zero
     (inv_ne_zero (Nat.cast_ne_zero.mpr (by omega)))), ← hS', rank_self_mul_conjTranspose,
     ← rank_conjTranspose_mul_self, hS, rank_one, h1]
-
-/-- The same for the normalised projector on a stabilizer code of dimension `r`. -/
-theorem scrooge_code {Q : Matrix (Word W) (Word W) ℂ} (hH : Q.IsHermitian) (hP : Q * Q = Q)
-    {r : ℕ} (ht : Q.trace = r) (hr : 1 ≤ r) (hd : DiscreteM Q) {e : Word W → ℂ}
-    (he : Normed e) :
-    (scrooge ((r : ℂ)⁻¹ • Q) (isState_code hH hP ht hr) e he).score (test univ) 1 =
-      4 / ((r : ℝ) + 3) := by
-  rw [scrooge_test _ (hd.smul _) he, rank_code hH hP ht hr]
 
 /-- Every stabilizer state scores one on the four-copy test. -/
 theorem moment_stab {ϕ : Matrix (Word W) (Word W) ℂ} (h : IsStab ϕ) :
@@ -703,28 +685,5 @@ theorem moment_stab {ϕ : Matrix (Word W) (Word W) ℂ} (h : IsStab ϕ) :
 theorem score_stab {x : Word W → ℂ} (h : IsStab (vecMulVec x (star x))) :
     score (test univ) x = 1 := by
   rw [score_eq_moment, moment_stab h, Complex.one_re]
-
-/-- The benchmark of the four-copy test: a uniformly random unit vector of the whole space scores
-`4 / (2 ^ |W| + 3)`. -/
-theorem bench_test : bench (test (univ : Finset W)) = 4 / ((2 : ℝ) ^ Fintype.card W + 3) := by
-  have hc : Fintype.card (Word W) = 2 ^ Fintype.card W := by simp [Word]
-  have h0 : (Fintype.card (Word W) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
-  have hd : DiscreteM (1 : Matrix (Word W) (Word W) ℂ) := by
-    intro a
-    rw [Matrix.mul_one, Clifford.trace_pauli, trace_one, hc]
-    by_cases ha : a = 0
-    · right; left; rw [if_pos ha]; push_cast; rfl
-    · left; rw [if_neg ha]
-  have hρ : IsState (((Fintype.card (Word W) : ℕ) : ℂ)⁻¹ • (1 : Matrix (Word W) (Word W) ℂ)) :=
-    isState_code isHermitian_one (Matrix.one_mul 1) trace_one Fintype.card_pos
-  obtain ⟨ψ, hψ⟩ := exists_normed (Word W)
-  have h := integral_code hρ (hd.smul _) (S := (1 : Matrix (Word W) (Word W) ℂ))
-    (by rw [conjTranspose_one, Matrix.one_mul])
-    (by rw [conjTranspose_one, Matrix.one_mul, smul_smul, mul_inv_cancel₀ h0, one_smul]) hψ
-  simp_rw [one_mulVec] at h
-  rw [integral_score _ hψ, hc] at h
-  rw [h]
-  push_cast
-  rfl
 
 end A43.Typical

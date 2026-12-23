@@ -202,15 +202,6 @@ theorem box_zero (i : ℕ) : t.box ((i : ℤ) + 1, 0) =
   have h1 : ((i : ℤ) + 1).toNat - 1 = i := by omega
   simp only [box, h1, if_true]
 
-/-- Range of the tile coordinates. -/
-theorem tc_range (v : Site t.L) :
-    1 ≤ (t.tc v).1 ∧ (t.tc v).1 ≤ t.w ∧ 0 ≤ (t.tc v).2 ∧ (t.tc v).2 ≤ t.k + 1 := by
-  have h1 : idx t.b t.L v.1.val < t.w := idx_lt t.b_pos (by have := t.hL; omega)
-  have h2 : idx t.b (t.H - t.h) (v.2.val - t.h) < t.k :=
-    idx_lt t.b_pos (by have := t.hB; omega)
-  simp only [tc]
-  refine ⟨by omega, by omega, ?_, ?_⟩ <;> split_ifs <;> omega
-
 /-- The rows of C and of A. -/
 theorem tc_row (v : Site t.L) :
     ((t.tc v).2 = 0 ↔ v.2.val < t.h) ∧ ((t.tc v).2 = t.k + 1 ↔ t.H ≤ v.2.val) := by

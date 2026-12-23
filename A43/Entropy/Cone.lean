@@ -2,13 +2,12 @@ import A43.Entropy.Order
 import A43.Entropy.LatticeLemmas
 
 /-!
-# Operations in a tapered patch
+# Operations in a patch
 
 Layers are numbered backwards from the output. `cone b layer N t` lists the
 operations of the first `t` layers that have an end within distance `N - (s + 1)`
-of the box `b`, where `s` is the layer. Going four layers deeper at a fixed
-final radius adds operations that visit every edge near the box. The relaxation
-step of `Words` therefore applies along a tapered patch.
+of the box `b`, where `s` is the layer. Going four layers deeper and four sites
+wider adds operations that visit every edge near the box.
 -/
 set_option linter.unusedSectionVars false
 
@@ -168,20 +167,19 @@ theorem Sched.mem_added (h : Sched layer T) {N t : ℕ} {e : Site L × Site L}
   have := (List.mem_filter.mp (List.mem_filter.mp hx).1).1
   exact h.mem _ _ (mem_tagged.mp this).2
 
-/-- Going four layers deeper visits every edge near the box. -/
-theorem Sched.near_added (h : Sched layer T) {ρ t : ℕ} (ht : t + 4 ≤ T) {e : Site L × Site L}
-    (he : e ∈ near L b (ρ + t)) : e ∈ added b layer (ρ + t) t := by
+/-- The added operations visit every edge near the box. -/
+theorem Sched.near_added (h : Sched layer T) {N t : ℕ} (ht : t + 4 ≤ T) {e : Site L × Site L}
+    (he : e ∈ near L b N) : e ∈ added b layer N t := by
   obtain ⟨he1, he2⟩ := mem_filter.mp he
   set m := min (rad b e.1) (rad b e.2) with hm
-  have hm' : m ≤ ρ + t := by omega
-  obtain ⟨s, hs1, hs2, hs⟩ := h.cover (min t (ρ + t - m)) (by omega) e he1
+  obtain ⟨s, hs1, hs2, hs⟩ := h.cover (min t (N - m)) (by omega) e he1
   refine List.mem_map.mpr ⟨(s, e), List.mem_filter.mpr ⟨List.mem_filter.mpr
     ⟨mem_tagged.mpr ⟨by show s < t + 4; omega, hs⟩, ?_⟩, ?_⟩, rfl⟩
   · refine decide_eq_true ?_
-    show rad b e.1 + s + 1 ≤ ρ + t + 4 ∨ rad b e.2 + s + 1 ≤ ρ + t + 4
+    show rad b e.1 + s + 1 ≤ N + 4 ∨ rad b e.2 + s + 1 ≤ N + 4
     omega
   · rw [Bool.not_eq_true', decide_eq_false_iff_not]
-    show ¬ ((rad b e.1 + s + 1 ≤ ρ + t ∨ rad b e.2 + s + 1 ≤ ρ + t) ∧ s < t)
+    show ¬ ((rad b e.1 + s + 1 ≤ N ∨ rad b e.2 + s + 1 ≤ N) ∧ s < t)
     omega
 
 /-- Total weight along the patch. -/
@@ -203,66 +201,5 @@ theorem sum_pushes_pos {V : Type} [Fintype V] [DecidableEq V] (l : List (V × V)
   obtain ⟨S, -, hS⟩ := exists_lt_of_sum_lt (s := univ) (f := fun _ => (0 : ℝ)) (g := a)
     (by simpa using h0)
   exact sum_pos' (fun S _ => mul_nonneg (ha S) (hp S).le) ⟨S, mem_univ S, mul_pos hS (hp S)⟩
-
-/-- One relaxation step along the taper. -/
-theorem Sched.relax_step (h : Sched layer T) (v0 : Site L) {ρ t hE : ℕ} (ht : t + 4 ≤ T)
-    {a : Spins (Site L) → ℝ} (ha : ∀ S, 0 ≤ a S) (hp : Paired a) (h0 : 0 < ∑ S, a S)
-    (hE' : ∀ S, pushes (cone b layer (ρ + t + 4) (t + 4)) a S ≠ 0 → ∀ v, hE < rad b v → S v = false)
-    {v : ℝ} (hv : 0 < v) :
-    (1 + v / Real.log θ) *
-        (Real.log (∑ S, pushes (cone b layer (ρ + t + 4) (t + 4)) a S) - Real.log 2) ≤
-      ((near L b hE \ near L b (ρ + t)).card + (near L b hE).card * Real.exp (-v)) +
-        v / Real.log θ * (Real.log (∑ S, pushes (cone b layer (ρ + t) t) a S) - Real.log 2) := by
-  have hl1 : ∀ e ∈ cone b layer (ρ + t) t, e.1 ≠ e.2 := fun e he => edges_ne (h.mem_cone he)
-  rw [h.pushes_deeper] at hE' ⊢
-  refine relax (P := fun S => ∀ v, hE < rad b v → S v = false) deg4_edges (filter_subset _ _)
-    (fun e he => ⟨h.mem_added he, edges_ne (h.mem_added he)⟩) (fun e he => h.near_added ht he)
-    (pushes_nonneg ha) (hp.pushes hl1) hE' v0 ?_ hv (sum_pushes_pos _ (pushes_nonneg ha)
-      (sum_pushes_pos _ ha h0))
-  intro S S' hS hS' hr hd
-  refine eq_of_agree v0 hr fun e he => ?_
-  by_cases hen : e ∈ near L b hE
-  · exact hd e hen
-  · have h1 : ¬ (rad b e.1 ≤ hE ∨ rad b e.2 ≤ hE) := fun h' => hen (mem_filter.mpr ⟨he, h'⟩)
-    push Not at h1
-    rw [hS _ h1.1, hS _ h1.2, hS' _ h1.1, hS' _ h1.2]
-
-/-- Relaxation over `j` rounds of four layers. -/
-theorem Sched.relax_chain (h : Sched layer T) (v0 : Site L) {ρ : ℕ} {hE : ℕ → ℕ} {j : ℕ}
-    (hj : 4 * j ≤ T) {a : Spins (Site L) → ℝ} (ha : ∀ S, 0 ≤ a S) (hp : Paired a)
-    (h0 : 0 < ∑ S, a S)
-    (hE' : ∀ i < j, ∀ S, pushes (cone b layer (ρ + 4 * (i + 1)) (4 * (i + 1))) a S ≠ 0 →
-      ∀ v, hE i < rad b v → S v = false)
-    {v A : ℝ} (hv : 0 < v) (hA0 : 0 ≤ A)
-    (hA : ∀ i < j, ((near L b (hE i) \ near L b (ρ + 4 * i)).card : ℝ) +
-      (near L b (hE i)).card * Real.exp (-v) ≤ A) :
-    Real.log (∑ S, pushes (cone b layer (ρ + 4 * j) (4 * j)) a S) - Real.log 2 ≤
-      A + (v / Real.log θ / (1 + v / Real.log θ)) ^ j * max 0 (Real.log (∑ S, a S)) := by
-  set τ := v / Real.log θ with hτ
-  have hτ0 : 0 < τ := div_pos hv log_θ_pos
-  induction j with
-  | zero =>
-    simp only [mul_zero, add_zero, cone_zero, pushes_nil, pow_zero, one_mul]
-    have := Real.log_pos (one_lt_two (α := ℝ))
-    linarith [le_max_right 0 (Real.log (∑ S, a S))]
-  | succ i ih =>
-    have h1 := ih (by omega) (fun k hk => hE' k (by omega)) fun k hk => hA k (by omega)
-    have h2 := h.relax_step v0 (ρ := ρ) (t := 4 * i) (hE := hE i) (by omega) ha hp h0
-      (by simpa only [mul_add, mul_one, add_assoc] using hE' i (by omega)) hv
-    have h3 := hA i (by omega)
-    rw [← hτ] at h2
-    rw [show ρ + 4 * (i + 1) = ρ + 4 * i + 4 by ring, show 4 * (i + 1) = 4 * i + 4 by ring]
-    set x := Real.log (∑ S, pushes (cone b layer (ρ + 4 * i) (4 * i)) a S) - Real.log 2
-    set y := Real.log (∑ S, pushes (cone b layer (ρ + 4 * i + 4) (4 * i + 4)) a S) - Real.log 2
-    set M := max 0 (Real.log (∑ S, a S))
-    have h4 : (1 + τ) * y ≤ A + τ * (A + (τ / (1 + τ)) ^ i * M) := by
-      nlinarith
-    have h5 : y ≤ (A + τ * (A + (τ / (1 + τ)) ^ i * M)) / (1 + τ) := by
-      rw [le_div_iff₀ (by positivity)]
-      linarith
-    refine h5.trans (le_of_eq ?_)
-    rw [pow_succ]
-    field_simp
-    ring
 
 end A43.Entropy

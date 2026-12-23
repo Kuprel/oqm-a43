@@ -1,29 +1,6 @@
 Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-✔ [3242/3286] Built A43.Basic (4.7s)
-✔ [3243/3289] Built A43.Entropy.Average (8.8s)
-✔ [3244/3289] Built A43.Frontier (11s)
-✔ [3245/3289] Built A43.State (9.8s)
-✔ [3246/3293] Built A43.Grid (12s)
-✔ [3247/3293] Built A43.Entropy.Words (19s)
-✔ [3248/3293] Built A43.Rank (17s)
-✔ [3249/3295] Built A43.Comb (18s)
-✔ [3250/3302] Built A43.Circuit (7.9s)
-✔ [3251/3302] Built A43.Entropy.Lattice (8.4s)
-✔ [3252/3302] Built A43.BranchMass (7.0s)
-✔ [3253/3302] Built A43.Entropy.Interface (47s)
-✔ [3254/3302] Built A43.Cut (7.9s)
-✔ [3255/3302] Built A43.Clifford.Pauli (13s)
-✔ [3256/3302] Built A43.Born (7.8s)
-✔ [3257/3302] Built A43.Clifford.Reorder (7.5s)
-⚠ [3258/3302] Built A43.Entropy.Twirl (8.0s)
-warning: A43/Entropy/Twirl.lean:127:68: Variable name `v` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _v
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3259/3302] Built A43.Entropy.Tiles (16s)
-⚠ [3260/3334] Built A43.Clifford.Symplectic (5.6s)
+✔ [3246/3334] Built A43.Entropy.Average (6.1s)
+⚠ [3247/3334] Replayed A43.Clifford.Symplectic
 warning: A43/Clifford/Symplectic.lean:250:5: Variable name `ha` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -42,26 +19,27 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hab
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3373/3416] Built A43.CircuitMass (5.2s)
-✔ [3375/3433] Built A43.Entropy.Order (5.7s)
-✔ [3460/3519] Built A43.Typical.Basic (6.4s)
-✔ [3461/3519] Built A43.Clifford.Discrete (7.1s)
-✔ [3462/3519] Built A43.Typical.Group (7.5s)
-✔ [3463/3519] Built A43.Clifford.Flat (7.5s)
-✔ [3464/3519] Built A43.Entropy.Signs (8.5s)
-✔ [3465/3519] Built A43.Entropy.LatticeLemmas (41s)
-✔ [3466/3519] Built A43.Clifford.Moment (6.0s)
-✔ [3467/3519] Built A43.Typical.Moments (9.5s)
-✔ [3468/3519] Built A43.Clifford.GateRank (7.0s)
-⚠ [3469/3519] Built A43.Clifford.Bridge (8.5s)
+⚠ [3256/3334] Replayed A43.Clifford.Bridge
 warning: A43/Clifford/Bridge.lean:260:41: Variable name `hPQ` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hPQ
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3470/3519] Built A43.Entropy.Cone (9.1s)
-⚠ [3471/3519] Built A43.Clifford.Scrooge (13s)
+⚠ [3266/3334] Replayed A43.Clifford.Product
+warning: A43/Clifford/Product.lean:522:5: Variable name `hf0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: A43/Clifford/Product.lean:522:19: Variable name `hχ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hχ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3268/3334] Replayed A43.Clifford.Scrooge
 warning: A43/Clifford/Scrooge.lean:212:60: Variable name `ht` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -92,30 +70,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hϕ
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3472/3519] Built A43.Typical.PairForm (8.4s)
-✔ [3473/3519] Built A43.Typical.Scrooge (14s)
-✔ [3474/3519] Built A43.Clifford.Purity (7.3s)
-✔ [3475/3519] Built A43.Clifford.Geometry (8.7s)
-✔ [3476/3519] Built A43.Entropy.Decay (8.1s)
-✔ [3477/3519] Built A43.Typical.PairSquare (8.9s)
-⚠ [3478/3519] Built A43.Clifford.Product (9.2s)
-warning: A43/Clifford/Product.lean:522:5: Variable name `hf0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hf0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: A43/Clifford/Product.lean:522:19: Variable name `hχ0` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hχ0
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3479/3519] Built A43.Thick.Geometry (11s)
-✔ [3480/3519] Built A43.Typical.FourCopy (19s)
-✔ [3481/3519] Built A43.Typical.PairRotate (7.4s)
-✔ [3482/3519] Built A43.Typical.Pair (10s)
-⚠ [3483/3519] Built A43.Clifford.Comparison (21s)
+⚠ [3269/3334] Replayed A43.Clifford.Comparison
 warning: A43/Clifford/Comparison.lean:677:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -136,51 +91,65 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hπpos
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3484/3519] Built A43.Typical.Variance (25s)
-✔ [3485/3519] Built A43.Thick.Comparison (18s)
-✔ [3486/3519] Built A43.Typical.Subspace (12s)
-✔ [3487/3519] Built A43.Typical.Typical (7.4s)
-✔ [3488/3519] Built A43.Typical.Family (15s)
-✔ [3489/3519] Built A43.Typical.Projected (9.6s)
-✔ [3490/3519] Built A43.Clifford.Gates (199s)
-✔ [3491/3519] Built A43.Clifford.Main (9.9s)
-✔ [3492/3519] Built A43.Thick.Main (11s)
-✔ [3493/3519] Built A43.Entropy.Law (61s)
-✔ [3494/3519] Built A43.Entropy.Waves (8.7s)
-✔ [3495/3519] Built A43.Entropy.Exists (9.4s)
-⚠ [3496/3519] Built A43.Entropy.Twist (21s)
+✔ [3474/3519] Built A43.Entropy.Words (10s)
+✔ [3477/3519] Built A43.Typical.PairRotate (7.3s)
+✔ [3478/3519] Built A43.Entropy.Lattice (5.1s)
+⚠ [3479/3519] Built A43.Entropy.Twirl (7.9s)
+warning: A43/Entropy/Twirl.lean:127:68: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3480/3519] Built A43.Typical.FourCopy (17s)
+✔ [3481/3519] Built A43.Typical.Pair (11s)
+✔ [3482/3519] Built A43.Entropy.Tiles (13s)
+✔ [3483/3519] Built A43.Entropy.Signs (7.0s)
+✔ [3484/3519] Built A43.Entropy.LatticeLemmas (47s)
+✔ [3485/3519] Built A43.Entropy.Order (5.1s)
+✔ [3486/3519] Built A43.Entropy.Law (41s)
+✔ [3487/3519] Built A43.Entropy.Cone (7.3s)
+✔ [3488/3519] Built A43.Typical.Variance (23s)
+✔ [3489/3519] Built A43.Entropy.Exists (7.7s)
+✔ [3490/3519] Built A43.Entropy.Waves (6.6s)
+✔ [3491/3519] Built A43.Entropy.Decay (6.1s)
+✔ [3492/3519] Built A43.Typical.Subspace (8.2s)
+✔ [3493/3519] Built A43.Typical.Typical (6.6s)
+⚠ [3494/3519] Built A43.Entropy.Twist (14s)
 warning: A43/Entropy/Twist.lean:44:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [3497/3519] Built A43.Entropy.Kinds (7.5s)
-⚠ [3498/3519] Built A43.Entropy.Product (8.0s)
+✔ [3495/3519] Built A43.Entropy.Kinds (4.8s)
+✔ [3496/3519] Built A43.Typical.Family (7.5s)
+✔ [3497/3519] Built A43.Entropy.Norm (6.0s)
+⚠ [3498/3519] Built A43.Entropy.Product (5.9s)
 warning: A43/Entropy/Product.lean:27:12: Variable name `v` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _v
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3499/3519] Built A43.Entropy.Start (9.3s)
-✔ [3500/3519] Built A43.Entropy.Norm (13s)
-✔ [3501/3519] Built A43.Entropy.Filters (6.5s)
-✔ [3502/3519] Built A43.Entropy.Contact (11s)
-✔ [3503/3519] Built A43.Entropy.Link (9.6s)
-✔ [3504/3519] Built A43.Entropy.Kept (8.9s)
-✔ [3505/3519] Built A43.Entropy.Term (10s)
-✔ [3506/3519] Built A43.Entropy.TwoClass (22s)
-✔ [3507/3519] Built A43.Entropy.Random (6.7s)
-✔ [3508/3519] Built A43.Entropy.Bands (25s)
-✔ [3509/3519] Built A43.Entropy.Selected (11s)
-✔ [3510/3519] Built A43.Entropy.Expand (7.1s)
-✔ [3511/3519] Built A43.Entropy.Params (90s)
-✔ [3512/3519] Built A43.Entropy.Fine (10s)
-✔ [3513/3519] Built A43.Entropy.Total (10s)
-✔ [3514/3519] Built A43.Entropy.Circuits (16s)
-✔ [3515/3519] Built A43.Entropy.Suffix (7.1s)
-✔ [3516/3519] Built A43.Entropy.Haar (11s)
-✔ [3517/3519] Built A43.Entropy.Main (16s)
-✔ [3518/3519] Built A43.Entropy.Rotated (17s)
-✔ [3519/3519] Built A43.Entropy.FixedTest (10s)
+✔ [3499/3519] Built A43.Entropy.Start (6.4s)
+✔ [3500/3519] Built A43.Typical.Projected (5.8s)
+✔ [3501/3519] Built A43.Entropy.Filters (4.0s)
+✔ [3502/3519] Built A43.Entropy.Link (6.9s)
+✔ [3503/3519] Built A43.Entropy.TwoClass (8.2s)
+✔ [3504/3519] Built A43.Entropy.Contact (7.0s)
+✔ [3505/3519] Built A43.Entropy.Kept (6.7s)
+✔ [3506/3519] Built A43.Entropy.Bands (11s)
+✔ [3507/3519] Built A43.Entropy.Term (9.3s)
+✔ [3508/3519] Built A43.Entropy.Selected (9.3s)
+✔ [3509/3519] Built A43.Entropy.Random (6.3s)
+✔ [3510/3519] Built A43.Entropy.Expand (5.2s)
+✔ [3511/3519] Built A43.Entropy.Params (79s)
+✔ [3512/3519] Built A43.Entropy.Fine (8.7s)
+✔ [3513/3519] Built A43.Entropy.Total (8.7s)
+✔ [3514/3519] Built A43.Entropy.Circuits (12s)
+✔ [3515/3519] Built A43.Entropy.Suffix (6.0s)
+✔ [3516/3519] Built A43.Entropy.Haar (10s)
+✔ [3517/3519] Built A43.Entropy.Main (10s)
+✔ [3518/3519] Built A43.Entropy.Rotated (10s)
+✔ [3519/3519] Built A43.Entropy.FixedTest (8.9s)
 Build completed successfully (3519 jobs).
 def A43.Entropy.edges : (L : ℕ) → Finset (A43.Site L × A43.Site L) :=
 fun L => {e | ↑e.2.1 = ↑e.1.1 + 1 ∧ ↑e.2.2 = ↑e.1.2 ∨ ↑e.2.1 = ↑e.1.1 ∧ ↑e.2.2 = ↑e.1.2 + 1}
@@ -487,14 +456,21 @@ A43.Entropy.sum_loss {V : Type} [Fintype V] [DecidableEq V] {G : Finset (V × V)
   ∑ S, A43.Entropy.pushes l a S ≤ (A43.Entropy.θ ^ m)⁻¹ * ∑ S, a S
 A43.Entropy.Sched.two_step {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {b : A43.Entropy.Box}
   (h : A43.Entropy.Sched layer T) (v0 : A43.Site L) {k : A43.Site L → A43.Entropy.Kind}
-  (hk : ∀ (v : A43.Site L), k v ≠ A43.Entropy.Kind.meas) {M t : ℕ} (ht : t + 4 ≤ T) (hM : t ≤ M) {v₁ v₂ : ℝ}
-  (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) {δ : ℕ} (hδ : {v | M < A43.Entropy.rad b v ∧ A43.Entropy.rad b v ≤ M + 4}.card ≤ δ) :
-  (1 + (v₁ + v₂) / Real.log A43.Entropy.θ) * (Real.log (A43.Entropy.Zt b layer k (M + 4) (t + 4)) - Real.log 2) ≤
-    ↑(A43.Entropy.near L b (M + 4) \ A43.Entropy.near L b M).card +
-              ↑(A43.Entropy.near L b M \ A43.Entropy.near L b (M - t)).card * Real.exp (-v₁) +
-            ↑(A43.Entropy.near L b M).card * Real.exp (-v₂) +
-          v₁ / Real.log A43.Entropy.θ * ↑δ +
-        v₁ / Real.log A43.Entropy.θ * (Real.log (A43.Entropy.Zt b layer k M t) - Real.log 2) +
+  (hk : ∀ (v : A43.Site L), k v ≠ A43.Entropy.Kind.meas) {M t R δ : ℕ} (ht : t + 4 ≤ T) (hM : t ≤ M)
+  (hR :
+    ∀ (S : A43.Entropy.Spins (A43.Site L)),
+      A43.Entropy.pushes (A43.Entropy.cone b layer (M + 4) (t + 4)) (A43.Entropy.start (A43.Entropy.upto b (M + 4) k))
+            S ≠
+          0 →
+        ∀ (v : A43.Site L), R < A43.Entropy.rad b v → S v = false)
+  (hδ : {v | M < A43.Entropy.rad b v ∧ A43.Entropy.rad b v ≤ M + 4}.card ≤ δ) {v₁ v₂ : ℝ} (hv₁ : 0 ≤ v₁)
+  (hv₂ : 0 ≤ v₂) :
+  (1 + (v₁ / Real.log A43.Entropy.θ + v₂ / Real.log A43.Entropy.θ)) *
+      (Real.log (A43.Entropy.Zt b layer k (M + 4) (t + 4)) - Real.log 2) ≤
+    ↑(A43.Entropy.near L b R \ A43.Entropy.near L b M).card +
+            ↑(A43.Entropy.near L b R \ A43.Entropy.near L b (M - t)).card * Real.exp (-v₁) +
+          ↑(A43.Entropy.near L b R).card * Real.exp (-v₂) +
+        v₁ / Real.log A43.Entropy.θ * (↑δ + (Real.log (A43.Entropy.Zt b layer k M t) - Real.log 2)) +
       v₂ / Real.log A43.Entropy.θ * (Real.log (A43.Entropy.Zt b layer k (M + 4) t) - Real.log 2)
 A43.Entropy.contact {L : ℕ} {layer : ℕ → List (A43.Site L × A43.Site L)} {T : ℕ} {b : A43.Entropy.Box}
   (h : A43.Entropy.Sched layer T) (hT : 4 ≤ T) {k : A43.Site L → A43.Entropy.Kind}
@@ -977,8 +953,8 @@ auditing A43.Clifford.Bridge
 auditing A43.Entropy.Twist
 auditing A43.Entropy.Kinds
 auditing A43.Entropy.Start
-auditing A43.Entropy.Contact
 auditing A43.Entropy.TwoClass
+auditing A43.Entropy.Contact
 auditing A43.Entropy.Bands
 auditing A43.Entropy.Params
 auditing A43.Entropy.Signs
@@ -1029,46 +1005,7 @@ auditing A43.Typical.Projected
 auditing A43.Entropy.Rotated
 auditing A43.Typical.FourCopy
 auditing A43.Entropy.FixedTest
-Checked 3782 declarations in 81 modules.
-replaying A43.Typical.Variance
-replaying A43.Typical.Typical
-replaying A43.Typical.Subspace
-replaying A43.Typical.Scrooge
-replaying A43.Typical.Projected
-replaying A43.Typical.PairSquare
-replaying A43.Typical.PairRotate
-replaying A43.Typical.PairForm
-replaying A43.Typical.Pair
-replaying A43.Typical.Moments
-replaying A43.Typical.Group
-replaying A43.Typical.FourCopy
-replaying A43.Typical.Family
-replaying A43.Typical.Basic
-replaying A43.Entropy.Words
-replaying A43.Entropy.Waves
-replaying A43.Entropy.TwoClass
-replaying A43.Entropy.Twist
-replaying A43.Entropy.Twirl
-replaying A43.Entropy.Total
-replaying A43.Entropy.Tiles
-replaying A43.Entropy.Term
-replaying A43.Entropy.Suffix
-replaying A43.Entropy.Start
-replaying A43.Entropy.Signs
-replaying A43.Entropy.Selected
-replaying A43.Entropy.Rotated
-replaying A43.Entropy.Random
-replaying A43.Entropy.Product
-replaying A43.Entropy.Params
-replaying A43.Entropy.Order
-replaying A43.Entropy.Norm
-replaying A43.Entropy.Main
-replaying A43.Entropy.Link
-replaying A43.Entropy.Law
-replaying A43.Entropy.LatticeLemmas
-replaying A43.Entropy.Lattice
-replaying A43.Entropy.Kinds
-replaying A43.Entropy.Kept
+Checked 3734 declarations in 81 modules.
 replaying A43.Entropy.Interface
 replaying A43.Entropy.Haar
 replaying A43.Entropy.FixedTest
@@ -1082,33 +1019,72 @@ replaying A43.Entropy.Cone
 replaying A43.Entropy.Circuits
 replaying A43.Entropy.Bands
 replaying A43.Entropy.Average
+replaying A43.Typical.Variance
+replaying A43.Typical.Typical
+replaying A43.Typical.Subspace
+replaying A43.Typical.Scrooge
+replaying A43.Typical.Projected
+replaying A43.Typical.PairSquare
+replaying A43.Typical.PairRotate
+replaying A43.Typical.PairForm
+replaying A43.Typical.Pair
+replaying A43.Typical.Moments
+replaying A43.Typical.Group
+replaying A43.Typical.FourCopy
+replaying A43.Typical.Family
+replaying A43.Entropy.Rotated
+replaying A43.Entropy.Random
+replaying A43.Entropy.Product
+replaying A43.Entropy.Params
+replaying A43.Entropy.Order
+replaying A43.Entropy.Norm
+replaying A43.Entropy.Main
+replaying A43.Entropy.Link
+replaying A43.Entropy.Law
+replaying A43.Entropy.LatticeLemmas
+replaying A43.Entropy.Lattice
+replaying A43.Entropy.Kinds
+replaying A43.Entropy.Kept
+replaying A43.Typical.Basic
+replaying A43.Entropy.Words
+replaying A43.Entropy.Waves
+replaying A43.Entropy.TwoClass
+replaying A43.Entropy.Twist
+replaying A43.Entropy.Twirl
+replaying A43.Entropy.Total
+replaying A43.Entropy.Tiles
+replaying A43.Entropy.Term
+replaying A43.Entropy.Suffix
+replaying A43.Entropy.Start
+replaying A43.Entropy.Signs
+replaying A43.Entropy.Selected
 Lean 4.33.0
 Init declaration matches propext
 Init declaration matches Classical.choice
 Init declaration matches Quot.sound
-Project modules in the closure: 81, declarations: 3782
-A43.Entropy.entropy_tail: 39571 reachable constants, 28981 theorems, 8478 definitions
+Project modules in the closure: 81, declarations: 3734
+A43.Entropy.entropy_tail: 39555 reachable constants, 28965 theorems, 8478 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A43.Entropy.moment_failure: 45471 reachable constants, 33809 theorems, 9442 definitions
+A43.Entropy.moment_failure: 45454 reachable constants, 33792 theorems, 9442 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A43.Entropy.moment_failure_fixed: 45474 reachable constants, 33811 theorems, 9443 definitions
+A43.Entropy.moment_failure_fixed: 45457 reachable constants, 33794 theorems, 9443 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A43.Entropy.hypotheses_met: 19449 reachable constants, 12931 theorems, 5084 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A43.Entropy.entropy_data: 40541 reachable constants, 29852 theorems, 8561 definitions
+A43.Entropy.entropy_data: 40525 reachable constants, 29836 theorems, 8561 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A43.Entropy.typical_test: 54099 reachable constants, 40962 theorems, 10720 definitions
+A43.Entropy.typical_test: 54083 reachable constants, 40946 theorems, 10720 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A43.Entropy.typical_subspace: 54261 reachable constants, 41098 theorems, 10744 definitions
+A43.Entropy.typical_subspace: 54245 reachable constants, 41082 theorems, 10744 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 A43.Entropy.exists_frame: 14823 reachable constants, 9591 theorems, 4008 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
-A43.Entropy.prescribed_test_fails: 54036 reachable constants, 40930 theorems, 10686 definitions
+A43.Entropy.prescribed_test_fails: 54020 reachable constants, 40914 theorems, 10686 definitions
   Axioms: #[propext, Classical.choice, Quot.sound]
 The moment theorem reaches all 42 model declarations.
 The typical-test theorems reach all 27 model declarations.
 Replaying in an empty kernel, trust level 0
 All axioms in the resulting kernel: #[propext, Classical.choice, Quot.sound]
-Replay verified every one of 56335 declarations.
+Replay verified every one of 56317 declarations.
 All 100 references in StripEntropy.tex point to theorems (100 distinct).
 All 47 dependency checks and the kernel replay passed.

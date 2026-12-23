@@ -31,9 +31,6 @@ def Front (R : E → E → Prop) (keep : τ × E → Prop) (xs : List (τ × E))
 /-- Carry out a list of tagged operations in order. -/
 def go (op : E → S → S) (xs : List (τ × E)) (a : S) : S := xs.foldl (fun a x => op x.2 a) a
 
-theorem go_append (xs ys : List (τ × E)) (a : S) : go op (xs ++ ys) a = go op ys (go op xs a) := by
-  simp [go, List.foldl_append]
-
 theorem go_comm (hR : ∀ e f, R e f → ∀ a, op f (op e a) = op e (op f a)) {x : τ × E} :
     ∀ (ys : List (τ × E)), (∀ y ∈ ys, R x.2 y.2) → ∀ a, go op ys (op x.2 a) = op x.2 (go op ys a)
   | [], _, _ => rfl

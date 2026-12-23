@@ -97,7 +97,4 @@ theorem N_sum {I : Type} (s : Finset I) (A B : Finset V) (c : I → ℝ) (m : I 
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, Real.sqrt_mul (by positivity)]
   ring
 
-theorem N_nonneg (A B : Finset V) (m : Label V → ℝ) (ψ : Wave V) : 0 ≤ N A B m ψ :=
-  sum_nonneg fun _ _ => Real.sqrt_nonneg _
-
 end A43.Entropy

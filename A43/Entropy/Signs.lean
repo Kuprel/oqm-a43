@@ -96,10 +96,6 @@ theorem sum_words_union {E F : Finset V} (h : Disjoint E F) (f : Word V → ℝ)
 /-- The sign `(-1)^(z·x)`. -/
 def chi (z x : Word V) : ℝ := ∏ v, if z v && x v then -1 else 1
 
-theorem chi_sq (z x : Word V) : chi z x * chi z x = 1 := by
-  rw [chi, ← prod_mul_distrib]
-  exact prod_eq_one fun v _ => by split_ifs <;> norm_num
-
 theorem chi_add_left (z z' x : Word V) : chi (z + z') x = chi z x * chi z' x := by
   rw [chi, chi, chi, ← prod_mul_distrib]
   refine prod_congr rfl fun v _ => ?_

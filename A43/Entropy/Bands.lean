@@ -1,4 +1,4 @@
-import A43.Entropy.TwoClass
+import A43.Entropy.Contact
 
 /-!
 # A tile whose surrounding bands are all active
@@ -101,11 +101,10 @@ theorem Sched.rim_chain (h : Sched layer T) (hL : 2 ≤ L) (v0 : Site L)
   induction j with
   | zero =>
     intro M _ hM
-    have h3 := (sum_start_le (b := b) hk hx hy M).2
+    have h3 := log_Zt_zero (layer := layer) hk hx hy M
     have h4 : ((s + 2 * M : ℕ) : ℝ) ^ 2 ≤ F :=
       pow_le_pow_left₀ (Nat.cast_nonneg _) (Nat.cast_le.mpr (by omega)) 2
-    have h5 := Real.log_pos (one_lt_two (α := ℝ))
-    simp only [Zt, mul_zero, cone_zero, pushes_nil, pow_zero, one_mul]
+    rw [mul_zero, pow_zero, one_mul]
     linarith
   | succ j ih =>
     intro M' hM1 hM2
@@ -113,50 +112,33 @@ theorem Sched.rim_chain (h : Sched layer T) (hL : 2 ≤ L) (v0 : Site L)
     have ih := ih (by omega) (by omega)
     have h3 := ih M (by omega) (by omega)
     have h4 := ih (M + 4) (by omega) hM2
-    have h5 := h.two_step v0 hk (b := b) (M := M) (t := 4 * j) (by omega) (by omega) hv₁ hv₂.le
-      (card_circle_le hL hbx hby hx hy (by omega) hM2)
-    rw [hsum, ← hτ₁, ← hτ₂] at h5
+    have h5 := h.two_step v0 hk (b := b) (M := M) (t := 4 * j) (by omega) (by omega)
+      (h.words_upto _) (card_circle_le hL hbx hby hx hy (by omega) hM2) hv₁ hv₂.le
+    rw [← hτ₁, ← hτ₂] at h5
     have e1 : ((near L b (M + 4) \ near L b M).card : ℝ) ≤ Q := by
       have := card_ring_le (L := L) (b := b) hbx hby hx hy (N := N) M 1 (by omega)
       rw [mul_one, one_mul] at this
       exact Nat.cast_le.mpr this
-    have e2 : ((near L b M \ near L b (M - 4 * j)).card : ℝ) ≤ m * Q := by
-      have := card_ring_le (L := L) (b := b) hbx hby hx hy (N := N) (M - 4 * j) j (by omega)
-      rw [Nat.sub_add_cancel (by omega)] at this
-      have h6 := this.trans (Nat.mul_le_mul_right _ (show j ≤ m by omega))
+    have e2 : ((near L b (M + 4) \ near L b (M - 4 * j)).card : ℝ) ≤ m * Q := by
+      have := card_ring_le (L := L) (b := b) hbx hby hx hy (N := N) (M - 4 * j) (j + 1) (by omega)
+      rw [show M - 4 * j + 4 * (j + 1) = M + 4 by omega] at this
       rw [hQ]
-      exact_mod_cast h6
-    have e3 : ((near L b M).card : ℝ) ≤ 4 * F := by
-      have := (card_near_le (L := L) b hx hy M).trans
-        (Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (show s + 2 * M ≤ s + 2 * N by omega) 2))
+      exact_mod_cast this.trans (Nat.mul_le_mul_right _ hjm)
+    have e3 : ((near L b (M + 4)).card : ℝ) ≤ 4 * F := by
+      have := (card_near_le (L := L) b hx hy (M + 4)).trans
+        (Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (show s + 2 * (M + 4) ≤ s + 2 * N by omega) 2))
       rw [hF]
       exact_mod_cast this
     have e4 : (((4 * (64 * (s + 2 * N + 8)) : ℕ)) : ℝ) = 4 * Q := by rw [hQ]; push_cast; ring
     rw [e4] at h5
-    have x1 := Real.exp_pos (-v₁)
-    have x2 := Real.exp_pos (-v₂)
-    have h7 : ((near L b (M + 4) \ near L b M).card : ℝ) +
-        (near L b M \ near L b (M - 4 * j)).card * Real.exp (-v₁) +
-        (near L b M).card * Real.exp (-v₂) + τ₁ * (4 * Q) ≤ rimCost s N m v₁ v₂ := by
-      rw [hA]
-      have := mul_le_mul_of_nonneg_right e2 x1.le
-      have := mul_le_mul_of_nonneg_right e3 x2.le
-      linarith
+    have e5 := mul_le_mul_of_nonneg_right e2 (Real.exp_pos (-v₁)).le
+    have e6 := mul_le_mul_of_nonneg_right e3 (Real.exp_pos (-v₂)).le
+    have e7 := mul_le_mul_of_nonneg_left h3 h1
+    have e8 := mul_le_mul_of_nonneg_left h4 h2.le
+    refine contract (by positivity) ?_
     rw [show 4 * (j + 1) = 4 * j + 4 by ring]
-    set A := rimCost s N m v₁ v₂
-    set y := Real.log (Zt b layer k (M + 4) (4 * j + 4)) - Real.log 2
-    set z := ((τ₁ + τ₂) / (1 + (τ₁ + τ₂))) ^ j * F with hz
-    have h8 : (1 + (τ₁ + τ₂)) * y ≤ A + (τ₁ + τ₂) * (A + z) := by
-      have := mul_le_mul_of_nonneg_left h3 h1
-      have := mul_le_mul_of_nonneg_left h4 h2.le
-      nlinarith
-    have h9 : y ≤ (A + (τ₁ + τ₂) * (A + z)) / (1 + (τ₁ + τ₂)) := by
-      rw [le_div_iff₀ (by positivity)]
-      linarith
-    refine h9.trans (le_of_eq ?_)
-    rw [pow_succ, hz]
-    field_simp
-    ring
+    rw [hA] at e7 e8 ⊢
+    linarith
 
 /-! ### Disagreements forced by the bands -/
 
@@ -278,7 +260,7 @@ theorem surrounded (h : Sched layer T) (hL : 2 ≤ L) {n q J : ℕ} (hn : 1 ≤ 
       have h2 : 4 * (8 * n) = D * 2 ^ 0 := by omega
       rw [h2] at h1
       have hpos : 0 < Zt b layer k N (D * 2 ^ 0) :=
-        sum_pushes_pos _ (start_nonneg _) (sum_start_le (b := b) hk hx hy N).1
+        Zt_pos hk _ _
       have h3 : (θ ^ (0 * (n * 2 ^ q)))⁻¹ * K0 = K0 := by simp
       rw [h3]
       calc Zt b layer k N (D * 2 ^ 0) = Real.exp (Real.log (Zt b layer k N (D * 2 ^ 0))) :=

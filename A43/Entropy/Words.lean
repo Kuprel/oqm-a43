@@ -105,17 +105,6 @@ theorem pushes_nonneg {l : List (V × V)} {a : Spins V → ℝ} (h : ∀ S, 0 �
   | nil => exact h T
   | cons e l ih => exact ih (push_nonneg h)
 
-theorem push_mono {e : V × V} {a b : Spins V → ℝ} (h : ∀ S, a S ≤ b S) (T) :
-    push e a T ≤ push e b T :=
-  sum_le_sum fun S _ => mul_le_mul_of_nonneg_right (h S)
-    (pull_nonneg (fun _ => by split_ifs <;> norm_num) S)
-
-theorem pushes_mono {l : List (V × V)} {a b : Spins V → ℝ} (h : ∀ S, a S ≤ b S) (T) :
-    pushes l a T ≤ pushes l b T := by
-  induction l generalizing a b with
-  | nil => exact h T
-  | cons e l ih => exact ih (push_mono h)
-
 /-! ### The pairing bound -/
 
 /-- A product over the sites, with the two sites of an edge taken out. -/
@@ -138,9 +127,6 @@ def kap (S T : Spins V) : ℝ := ∏ v, if S v = T v then 1 else 1 / 2
 
 theorem kap_nonneg (S T : Spins V) : 0 ≤ kap S T :=
   prod_nonneg fun v _ => by split_ifs <;> norm_num
-
-theorem kap_le_one (S T : Spins V) : kap S T ≤ 1 :=
-  prod_le_one (fun v _ => by split_ifs <;> norm_num) fun v _ => by split_ifs <;> norm_num
 
 theorem kap_self (S : Spins V) : kap S S = 1 := by simp [kap]
 
@@ -194,9 +180,6 @@ theorem Paired.le_one {a : Spins V → ℝ} (h : Paired a) (ha : ∀ S, 0 ≤ a 
         (fun T _ => mul_nonneg (ha T) (kap_nonneg S T)) (mem_univ S)
     _ ≤ 1 := h S
 
-theorem Paired.mono {a b : Spins V → ℝ} (h : Paired b) (hab : ∀ S, a S ≤ b S) : Paired a :=
-  fun S => (sum_le_sum fun T _ => mul_le_mul_of_nonneg_right (hab T) (kap_nonneg S T)).trans (h S)
-
 /-! ### Disagreeing edges -/
 
 /-- `(5/4)^(1/4)`. -/
@@ -209,10 +192,6 @@ theorem θ_pow : θ ^ 4 = 5 / 4 := by
 theorem one_lt_θ : 1 < θ := Real.one_lt_rpow (by norm_num) (by norm_num)
 theorem θ_pos : 0 < θ := zero_lt_one.trans one_lt_θ
 theorem log_θ_pos : 0 < Real.log θ := Real.log_pos one_lt_θ
-theorem log_θ : Real.log θ = Real.log (5 / 4) / 4 := by
-  rw [θ, Real.log_rpow (by norm_num)]
-  ring
-
 /-- Number of edges of `H` on which a word disagrees. -/
 def dis (H : Finset (V × V)) (S : Spins V) : ℕ := (H.filter fun e => S e.1 ≠ S e.2).card
 
@@ -238,9 +217,6 @@ theorem dis_le_erase (H : Finset (V × V)) (e : V × V) (S : Spins V) :
   rw [filter_erase]
   have := pred_card_le_card_erase (s := H.filter fun e => S e.1 ≠ S e.2) (a := e)
   omega
-
-theorem dis_mono {H H' : Finset (V × V)} (h : H ⊆ H') (S : Spins V) : dis H S ≤ dis H' S :=
-  card_le_card (filter_subset_filter _ h)
 
 /-- Changing one end of `e` changes the state of at most three other edges. -/
 theorem dis_flip {G H : Finset (V × V)} (hG : Deg4 G) (hH : H ⊆ G) {e : V × V} (he : e ∈ G)
@@ -382,46 +358,45 @@ theorem pulls_one_le (l : List (V × V)) (S : Spins V) : pulls l (fun _ => 1) S 
   | nil => simp
   | cons e l ih => exact (pull_mono ih S).trans (pull_const_le zero_le_one S)
 
-/-- The total weight never grows. -/
-theorem sum_pushes_le (l : List (V × V)) {a : Spins V → ℝ} (ha : ∀ S, 0 ≤ a S) :
-    ∑ S, pushes l a S ≤ ∑ S, a S := by
-  have h := sum_pushes l a (fun _ => 1)
-  simp only [mul_one] at h
-  rw [h]
-  exact sum_le_sum fun S _ => mul_le_of_le_one_right (ha S) (pulls_one_le l S)
-
 /-! ### One relaxation step -/
 
-/-- One step of relaxation. The words with weight after the step are
-determined by the bit at `root` and by their disagreements on `E`. Edges of `E`
-in `H` have been visited during the step. With `W = log Z - log 2` and
-`t = v / log θ` the conclusion reads
-`(1 + t) W' ≤ |E \ H| + |E| e^-v + t W`. -/
-theorem relax {G H E : Finset (V × V)} (hG : Deg4 G) (hH : H ⊆ G) {l : List (V × V)}
-    (hl : ∀ e ∈ l, e ∈ G ∧ e.1 ≠ e.2) (hHl : ∀ e ∈ H, e ∈ l) {a : Spins V → ℝ}
-    (ha : ∀ S, 0 ≤ a S) (hp : Paired a) (P : Spins V → Prop)
-    (hP : ∀ S, pushes l a S ≠ 0 → P S) (root : V)
+/-- Mean number of disagreements against lost weight. -/
+theorem mean_dis {a' : Spins V → ℝ} (ha' : ∀ S, 0 ≤ a' S) (hz : 0 < ∑ S, a' S) {H : Finset (V × V)}
+    {Z : ℝ} (hZ : 0 < Z) (h : ∑ S, a' S * θ ^ dis H S ≤ Z) {v : ℝ} (hv : 0 ≤ v) :
+    v * (∑ S, a' S * dis H S) / ∑ S, a' S ≤
+      v / Real.log θ * (Real.log Z - Real.log (∑ S, a' S)) := by
+  have h1 := Frontier.mean_energy a' (fun S => Real.log θ * dis H S)
+    (Real.log Z - Real.log (∑ S, a' S)) ha' (by
+      rw [Real.exp_sub, Real.exp_log hZ, Real.exp_log hz, mul_div_cancel₀ _ hz.ne']
+      refine le_trans (le_of_eq (sum_congr rfl fun S _ => ?_)) h
+      rw [mul_comm (Real.log θ), Real.exp_nat_mul, Real.exp_log θ_pos])
+  have h2 : ∑ S, a' S * (Real.log θ * dis H S) = Real.log θ * ∑ S, a' S * dis H S := by
+    rw [mul_sum]
+    exact sum_congr rfl fun S _ => by ring
+  rw [h2] at h1
+  have hlog := log_θ_pos
+  rw [mul_div_assoc, div_mul_eq_mul_div, mul_div_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ hv
+  rw [div_le_div_iff₀ hz hlog]
+  linarith
+
+/-- One step of relaxation. The words with weight are determined by the bit at `root` and by
+their disagreements on `E`. The weights `Z₁` and `Z₂` before the step pay for the disagreements
+on `H₁` and on `H₂`. With `W = log Z - log 2` and `τᵢ = vᵢ / log θ` the conclusion reads
+`(1 + τ₁ + τ₂) W' ≤ |E \ H₁| + |E \ H₂| e^-v₁ + |E| e^-v₂ + τ₁ W₁ + τ₂ W₂`. -/
+theorem relax {E H₁ H₂ : Finset (V × V)} {a' : Spins V → ℝ}
+    (ha' : ∀ S, 0 ≤ a' S) (h1 : ∀ S, a' S ≤ 1) (hz : 0 < ∑ S, a' S) (P : Spins V → Prop)
+    (hP : ∀ S, a' S ≠ 0 → P S) (root : V)
     (hcode : ∀ S T, P S → P T → S root = T root →
       (∀ e ∈ E, S e.1 = S e.2 ↔ T e.1 = T e.2) → S = T)
-    {v : ℝ} (hv : 0 < v) (hz : 0 < ∑ S, pushes l a S) :
-    (1 + v / Real.log θ) * (Real.log (∑ S, pushes l a S) - Real.log 2) ≤
-      ((E \ H).card + E.card * Real.exp (-v)) +
-        v / Real.log θ * (Real.log (∑ S, a S) - Real.log 2) := by
+    {Z₁ Z₂ : ℝ} (hZ₁ : 0 < Z₁) (hg₁ : ∑ S, a' S * θ ^ dis H₁ S ≤ Z₁)
+    (hZ₂ : 0 < Z₂) (hg₂ : ∑ S, a' S * θ ^ dis H₂ S ≤ Z₂)
+    {v₁ v₂ : ℝ} (hv₁ : 0 ≤ v₁) (hv₂ : 0 ≤ v₂) :
+    (1 + (v₁ / Real.log θ + v₂ / Real.log θ)) * (Real.log (∑ S, a' S) - Real.log 2) ≤
+      (E \ H₁).card + (E \ H₂).card * Real.exp (-v₁) + E.card * Real.exp (-v₂) +
+        v₁ / Real.log θ * (Real.log Z₁ - Real.log 2) +
+        v₂ / Real.log θ * (Real.log Z₂ - Real.log 2) := by
   classical
-  set a' := pushes l a with ha'
-  have hn' : ∀ S, 0 ≤ a' S := pushes_nonneg ha
-  have h1 : ∀ S, a' S ≤ 1 := (hp.pushes fun e he => (hl e he).2).le_one hn'
-  have hz0 : 0 < ∑ S, a S := hz.trans_le (sum_pushes_le l ha)
-  have hlog := log_θ_pos
-  -- the mean number of visited disagreements
-  have hmean : ∑ S, a' S * (Real.log θ * dis H S) ≤
-      (∑ S, a' S) * (Real.log (∑ S, a S) - Real.log (∑ S, a' S)) := by
-    apply Frontier.mean_energy a' _ _ hn'
-    rw [Real.exp_sub, Real.exp_log hz0, Real.exp_log hz, mul_div_cancel₀ _ hz.ne']
-    refine le_trans (le_of_eq ?_) (sum_gain hG hH (fun e he => (hl e he).1) hHl ha)
-    refine sum_congr rfl fun S _ => ?_
-    rw [mul_comm (Real.log θ), Real.exp_nat_mul, Real.exp_log θ_pos]
-  -- the entropy bound on the words with weight
   let X := {S : Spins V // P S}
   let code : X → Bool × Finset ↥E := fun S =>
     (S.1 root, univ.filter fun e => S.1 e.1.1 ≠ S.1 e.1.2)
@@ -432,7 +407,8 @@ theorem relax {G H E : Finset (V × V)} (hG : Deg4 G) (hH : H ⊆ G) {l : List (
     have h2 := congrArg (fun z => (⟨e, he⟩ : ↥E) ∈ z.2) h
     simp only [code, mem_filter, mem_univ, true_and, eq_iff_iff] at h2
     exact not_iff_not.mp h2
-  let w : ↥E → ℝ := fun e => if e.1 ∈ H then v else 0
+  let u : V × V → ℝ := fun e => if e ∈ H₂ then v₂ else if e ∈ H₁ then v₁ else 0
+  let w : ↥E → ℝ := fun e => u e.1
   have hsumX : ∀ f : Spins V → ℝ, ∑ S : X, a' S.1 * f S.1 = ∑ S, a' S * f S := by
     intro f
     rw [← sum_subtype (univ.filter P) (by simp) (fun S => a' S * f S)]
@@ -443,52 +419,56 @@ theorem relax {G H E : Finset (V × V)} (hG : Deg4 G) (hH : H ⊆ G) {l : List (
     rw [this, zero_mul]
   have hZX : ∑ S : X, a' S.1 = ∑ S, a' S := by simpa using hsumX fun _ => 1
   have hent := Frontier.log_weight (fun S : X => a' S.1) (fun S => ∑ e ∈ (code S).2, w e)
-    (Real.log 2 + ∑ e, Real.exp (-w e)) (fun S => hn' _) (fun S => h1 _) (hZX ▸ hz)
+    (Real.log 2 + ∑ e, Real.exp (-w e)) (fun S => ha' _) (fun S => h1 _) (hZX ▸ hz)
     (Frontier.code_weight code w hinj)
-  have hwE : ∑ e, Real.exp (-w e) ≤ (E \ H).card + E.card * Real.exp (-v) := by
-    have h2 : ∑ e, Real.exp (-w e) = ∑ e ∈ E, if e ∈ H then Real.exp (-v) else 1 := by
-      rw [← sum_coe_sort E]
-      refine sum_congr rfl fun e _ => ?_
-      simp only [w]
-      split_ifs <;> simp
-    rw [h2, ← sum_sdiff (inter_subset_left : E ∩ H ⊆ E)]
-    have h3 : ∑ e ∈ E \ (E ∩ H), (if e ∈ H then Real.exp (-v) else 1) = (E \ H).card := by
-      rw [sdiff_inter_self_left, card_eq_sum_ones, Nat.cast_sum]
-      refine sum_congr rfl fun e he => ?_
-      rw [if_neg (mem_sdiff.mp he).2, Nat.cast_one]
-    have h4 : ∑ e ∈ E ∩ H, (if e ∈ H then Real.exp (-v) else 1) ≤ E.card * Real.exp (-v) := by
-      rw [sum_congr rfl fun e he => if_pos (mem_inter.mp he).2, sum_const, nsmul_eq_mul]
-      exact mul_le_mul_of_nonneg_right
-        (by exact_mod_cast card_le_card inter_subset_left) (Real.exp_pos _).le
-    linarith
-  have hwdis : ∀ S : X, ∑ e ∈ (code S).2, w e ≤ v * dis H S.1 := by
+  have x1 := Real.exp_pos (-v₁)
+  have x2 := Real.exp_pos (-v₂)
+  have hwE : ∑ e, Real.exp (-w e) ≤
+      (E \ H₁).card + (E \ H₂).card * Real.exp (-v₁) + E.card * Real.exp (-v₂) := by
+    have h2 : ∑ e, Real.exp (-w e) = ∑ e ∈ E, Real.exp (-u e) :=
+      sum_coe_sort E fun e => Real.exp (-u e)
+    have h3 : ∀ e ∈ E, Real.exp (-u e) ≤ (if e ∉ H₁ then 1 else 0) +
+        (if e ∉ H₂ then Real.exp (-v₁) else 0) + Real.exp (-v₂) := by
+      intro e _
+      by_cases c2 : e ∈ H₂ <;> by_cases c1 : e ∈ H₁ <;> simp [u, c2, c1] <;> linarith
+    refine (h2.le.trans (sum_le_sum h3)).trans (le_of_eq ?_)
+    rw [sum_add_distrib, sum_add_distrib, ← sum_filter, ← sum_filter, filter_notMem_eq_sdiff,
+      filter_notMem_eq_sdiff]
+    simp only [sum_const, nsmul_eq_mul, mul_one]
+  have hwdis : ∀ S : X, ∑ e ∈ (code S).2, w e ≤ v₁ * dis H₁ S.1 + v₂ * dis H₂ S.1 := by
     intro S
-    have h2 : ∑ e ∈ (code S).2, w e = v * ((code S).2.filter fun e => e.1 ∈ H).card := by
-      simp only [w]
+    have h2 : ∑ e ∈ (code S).2, w e = ∑ e ∈ E.filter (fun e => S.1 e.1 ≠ S.1 e.2), u e := by
+      show ∑ e ∈ univ.filter (fun e : ↥E => S.1 e.1.1 ≠ S.1 e.1.2), u e.1 = _
+      rw [sum_filter, sum_filter]
+      exact sum_coe_sort E fun e => if S.1 e.1 ≠ S.1 e.2 then u e else 0
+    have h3 : ∀ e, u e ≤ (if e ∈ H₁ then v₁ else 0) + (if e ∈ H₂ then v₂ else 0) := by
+      intro e
+      by_cases c2 : e ∈ H₂ <;> by_cases c1 : e ∈ H₁ <;> simp [u, c2, c1, hv₁]
+    have h4 : ∀ (F : Finset (V × V)) (c : ℝ), 0 ≤ c →
+        ∑ e ∈ E.filter (fun e => S.1 e.1 ≠ S.1 e.2), (if e ∈ F then c else 0) ≤ c * dis F S.1 := by
+      intro F c hc
       rw [← sum_filter, sum_const, nsmul_eq_mul, mul_comm]
+      refine mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (card_le_card fun e he => ?_)) hc
+      obtain ⟨h5, h6⟩ := mem_filter.mp he
+      exact mem_filter.mpr ⟨h6, (mem_filter.mp h5).2⟩
     rw [h2]
-    refine mul_le_mul_of_nonneg_left ?_ hv.le
-    rw [← card_map (Function.Embedding.subtype _)]
-    refine Nat.cast_le.mpr (card_le_card fun e he => ?_)
-    simp only [code, mem_map, mem_filter, mem_univ, true_and, Function.Embedding.subtype_apply]
-      at he
-    obtain ⟨f, ⟨h3, h4⟩, rfl⟩ := he
-    exact mem_filter.mpr ⟨h4, h3⟩
+    refine (sum_le_sum fun e _ => h3 e).trans ?_
+    rw [sum_add_distrib]
+    exact add_le_add (h4 H₁ v₁ hv₁) (h4 H₂ v₂ hv₂)
   have hE : (∑ S : X, a' S.1 * ∑ e ∈ (code S).2, w e) / ∑ S : X, a' S.1 ≤
-      v / Real.log θ * (Real.log (∑ S, a S) - Real.log (∑ S, a' S)) := by
-    rw [hZX, div_le_iff₀ hz]
-    calc _ ≤ ∑ S : X, a' S.1 * (v * dis H S.1) :=
-          sum_le_sum fun S _ => mul_le_mul_of_nonneg_left (hwdis S) (hn' _)
-      _ = ∑ S, a' S * (v * dis H S) := hsumX fun S => v * dis H S
-      _ = v / Real.log θ * ∑ S, a' S * (Real.log θ * dis H S) := by
-          rw [mul_sum]
-          refine sum_congr rfl fun S _ => ?_
-          field_simp
-      _ ≤ v / Real.log θ * ((∑ S, a' S) * (Real.log (∑ S, a S) - Real.log (∑ S, a' S))) :=
-          mul_le_mul_of_nonneg_left hmean (by positivity)
-      _ = _ := by ring
+      v₁ * (∑ S, a' S * dis H₁ S) / (∑ S, a' S) + v₂ * (∑ S, a' S * dis H₂ S) / ∑ S, a' S := by
+    rw [hZX, ← add_div]
+    refine div_le_div_of_nonneg_right ?_ hz.le
+    calc _ ≤ ∑ S : X, a' S.1 * (v₁ * dis H₁ S.1 + v₂ * dis H₂ S.1) :=
+          sum_le_sum fun S _ => mul_le_mul_of_nonneg_left (hwdis S) (ha' _)
+      _ = ∑ S, a' S * (v₁ * dis H₁ S + v₂ * dis H₂ S) :=
+          hsumX fun S => v₁ * dis H₁ S + v₂ * dis H₂ S
+      _ = _ := by
+          rw [mul_sum, mul_sum, ← sum_add_distrib]
+          exact sum_congr rfl fun S _ => by ring
+  have m1 := mean_dis ha' hz hZ₁ hg₁ hv₁
+  have m2 := mean_dis ha' hz hZ₂ hg₂ hv₂
   rw [hZX] at hent hE
-  generalize v / Real.log θ = t at *
   nlinarith
 
 end A43.Entropy

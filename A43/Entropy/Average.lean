@@ -118,14 +118,6 @@ theorem avg_sum {K : Type} (s : Finset K) (l : List E) (F : K → S → ℝ) (φ
     simp only [avg, ih]
     rw [mean_sum]
 
-theorem avg_mul_left (l : List E) (c : ℝ) (F : S → ℝ) (φ) :
-    avg act l (fun φ => c * F φ) φ = c * avg act l F φ := by
-  induction l generalizing φ with
-  | nil => rfl
-  | cons e l ih =>
-    simp only [avg, ih]
-    rw [mean_mul_left]
-
 theorem avg_sqrt_le {l : List E} {F : S → ℝ} (h : ∀ φ, 0 ≤ F φ) (φ) :
     avg act l (fun φ => √(F φ)) φ ≤ √(avg act l F φ) := by
   induction l generalizing φ with

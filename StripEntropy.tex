@@ -110,12 +110,12 @@ Here $x$ runs over the outcomes on $B$, $a$ over the strings on $A$, and $z$ ove
 
 The filters we use ask that $y$ is not the identity on each set of a given list and is the identity on another given set. They take the values 0 and 1.
 
-\lead{Lemma 3.} Let $\varphi$ be the state before a list of gates whose Clifford parts are averaged. Split $B$ into disjoint sets $E,M,D$ such that no listed gate touches $E$, $m$ does not depend on the $Z$ labels on $E$, and $m$ vanishes when $y$ has a $Z$ on $D$. Let $w$ be the product of the factors $\tfrac12$ on $A$, $1[y_v\in\{I,Z\}]$ on $M$ and $1[y_v=I]$ elsewhere. If the averages of the list turn $wm^2$ into a function $c$ with $\Q\phi(c)\le K\|\phi\|^4$ for all $\phi$, then \lean{avg_norm_le}
+\lead{Lemma 3.} Let $\varphi$ be the state before a list of gates whose Clifford parts are averaged. Split $B$ into disjoint sets $E$ and $M$ such that no listed gate touches $E$ and $m$ does not depend on the $Z$ labels on $E$. Let $w$ be the product of the factors $\tfrac12$ on $A$, $1[y_v\in\{I,Z\}]$ on $M$ and $1[y_v=I]$ elsewhere. If the averages of the list turn $wm^2$ into a function $c$ with $\Q\phi(c)\le K\|\phi\|^4$ for all $\phi$, then \lean{avg_norm_le}
 \[
     \EE N_m\le\sqrt K\,\|\varphi\|^2 .
 \]
 
-\lead{Proof.} Read out $E$ first. This commutes with the gates of the list and splits $\varphi$ into unnormalized vectors $\varphi_t$ with $\sum_t\|\varphi_t\|^2=\|\varphi\|^2$. \lean{sum_norm2_proj} For each $t$, Cauchy--Schwarz over the $2^{|M|}$ outcomes on $M$ and Parseval for the signs bound the contribution to $N_m$ by the square root of $\Q{}(wm^2)$ at the output. The outcomes on $D$ are uniform and add up to a factor one. \lean{norm_split} By Jensen the average goes under the root. Lemma 1 moves it to $\varphi_t$. $\square$
+\lead{Proof.} Read out $E$ first. This commutes with the gates of the list and splits $\varphi$ into unnormalized vectors $\varphi_t$ with $\sum_t\|\varphi_t\|^2=\|\varphi\|^2$. \lean{sum_norm2_proj} For each $t$, Cauchy--Schwarz over the $2^{|M|}$ outcomes on $M$ and Parseval for the signs bound the contribution to $N_m$ by the square root of $\Q{}(wm^2)$ at the output. \lean{norm_split} By Jensen the average goes under the root. Lemma 1 moves it to $\varphi_t$. $\square$
 
 The hypothesis asks for a bound over all inputs $\phi$. So nothing is assumed about the state before the averaged gates, in particular not that it factors. By Lemma 2, $K=\sum_Sa(S)$ works if $c$ is dominated by $a$.
 
@@ -134,28 +134,30 @@ Consider one gate on $e$ and the count $m_{H\setminus e}$ before it. If $S$ agre
 
 \lead{(d) Support.} In one layer an unswapped region shrinks by at most one site, and so does a swapped one. \lean{pushes_support} Nonidentity labels move by at most one site and never disappear. \lean{twirls_support} If all strings with $c(y)\ne0$ have a nonidentity label in a given region, words with no swapped site there can be dropped. The bound $c\le\sum_Sa(S)s_S$ stays true. \lean{Dom.filter}
 
-\heading{5\quad Relaxation in a tapered patch}
+\heading{5\quad Relaxation in a patch}
 Fix a box of sites and let $r(v)$ be the maximum coordinate distance of $v$ from it. The patch $\mathcal P(N,t)$ consists of the gates in the backward layers $s=0,\ldots,t-1$ that have an end with $r\le N-s-1$. It is closed under taking later gates on the same sites. So all other gates can be carried out before it. \lean{Sched.front} \lean{go_back} We say that an edge is \emph{near} $R$ if it has an end with $r\le R$.
 
-The patch $\mathcal P(N+4,t+4)$ contains $\mathcal P(N,t)$. If $t\le N$, the added gates visit every edge near $N$, because any four consecutive layers contain every edge. \lean{Sched.near_added}
+The patch $\mathcal P(N+4,t+4)$ contains $\mathcal P(N,t)$ and $\mathcal P(N+4,t)$. Any four consecutive layers contain every edge. So the gates added to $\mathcal P(N,t)$ visit every edge near $N$, \lean{Sched.near_added} and for $t\le N$ those added to $\mathcal P(N+4,t)$ visit every edge near $N-t$. \lean{near_block}
 
-\lead{Lemma 4.} Let $Z$ and $Z'$ be the total weights after $\mathcal P(N,t)$ and $\mathcal P(N+4,t+4)$ with $t\le N$, from the same start as in (a). Suppose the words after the larger patch are unswapped where $r>R$. Put $W=\log(Z/2)$ and $W'=\log(Z'/2)$. For all $v>0$ and $\tau=v/\log\theta$, \lean{relax} \lean{Sched.relax_step}
+Start with a product of kept, averaged measured and traced sites. Let $Z(N,t)$ be the total weight after $\mathcal P(N,t)$ when all sites with $r>N$ are replaced by traced ones, and put $W(N,t)=\log(Z(N,t)/2)$. Each site has total weight at most $4/3$ at the start. So $W(N,0)\le\ell^2$ if the region $r\le N$ has sides at most $\ell$. \lean{log_Zt_zero}
+
+\lead{Lemma 4.} Let $t\le N$, and suppose that the words after $\mathcal P(N+4,t+4)$ are unswapped where $r>R$. Let $\delta$ be the number of sites with $N<r\le N+4$. For all $v_1,v_2\ge0$, with $\tau_i=v_i/\log\theta$ and $\tau=\tau_1+\tau_2$, \lean{Sched.two_step}
 \[
-   (1+\tau)\,W'\le \#\{\text{edges near }R\text{ but not near }N\}
-       +e^{-v}\,\#\{\text{edges near }R\}+\tau W .                         \tag{1}
+ \begin{aligned}
+ (1+\tau)\,W(N+4,t+4)\le{}&\#\{\text{near }R,\text{ not near }N\}
+     +e^{-v_1}\#\{\text{near }R,\text{ not near }N-t\}\\
+   &+e^{-v_2}\#\{\text{near }R\}+\tau_1\bigl(\delta+W(N,t)\bigr)+\tau_2W(N+4,t).
+ \end{aligned}                                                               \tag{1}
 \]
 
-\lead{Proof.} Let $a'$ be the weights after the larger patch and $p=a'/Z'$. By (a), $a'\le1$, so the entropy of $p$ is at least $\log Z'$. The grid is connected. Hence a word is determined by its value at one site and by the edges near $R$ on which it disagrees. A bit with mean $u$ has entropy at most $\log2\le1$, and at most $vu+e^{-v}$. Use the second bound on the edges $H$ near $N$. This gives
-\[
-  \log Z'\le\log2+\#\{\text{near }R,\text{ not near }N\}+e^{-v}\#\{\text{near }R\}+v\,\EE_pm_H .
-\]
-Fact (b) and Jensen give $\log\theta\;\EE_pm_H\le\log Z-\log Z'$. Insert this. $\square$
+\lead{Proof.} Let $a'$ be the weights after the larger patch, $Z'$ their total and $p=a'/Z'$. By (a), $a'\le1$, so the entropy of $p$ is at least $\log Z'$. The grid is connected. Hence a word is determined by its value at one site and by the edges near $R$ on which it disagrees. A bit with mean $u$ has entropy at most $vu+e^{-v}$ for every $v\ge0$. Let $H_1$ be the edges near $N$ and $H_2$ those near $N-t$. Take $v=v_2$ on $H_2$, $v=v_1$ on the rest of $H_1$, and $v=0$ on all other edges. Then $\log(Z'/2)$ is at most the sum of the first three terms in (1) and $v_1\EE_pm_{H_1}+v_2\EE_pm_{H_2}$. \lean{relax}
 
-After $j$ rounds of four layers with a bound $\alpha$ on the first two terms of (1), \lean{Sched.relax_chain}
+Fact (b) and Jensen give $\log\theta\;\EE_pm_{H_2}\le W(N+4,t)-W(N+4,t+4)$. \lean{mean_dis} For $H_1$ we compare with $\mathcal P(N,t)$. This patch does not touch the $\delta$ sites, and replacing one of them by a traced site costs a factor at most $4/3$. \lean{sum_start_reset} So $\log\theta\;\EE_pm_{H_1}\le\delta+W(N,t)-W(N+4,t+4)$. Insert both. $\square$
+
+Suppose that $W_0\le\ell^2$ and that $(1+\tau)W_{j+1}\le\alpha+\tau W_j$ in each round of four layers. Then \lean{contract}
 \[
-   W_j\le\alpha+\Bigl(\frac{\tau}{1+\tau}\Bigr)^j\max(0,\log Z_0).            \tag{2}
+   W_j\le\alpha+\Bigl(\frac{\tau}{1+\tau}\Bigr)^j\ell^2.                     \tag{2}
 \]
-At the start each site has total weight at most $4/3$. So $\log Z_0\le\ell^2$ if the region $r\le N$ has sides at most $\ell$. \lean{sum_start_le}
 
 \heading{6\quad Two short patches}
 Each estimate below concerns one patch. A site in it is kept, measured or traced, and $f$ is a filter with values in $[0,1]$. The claim is that after the averages of the patch, $f$ times the local factors is dominated by weights with total at most $K$.
@@ -170,7 +172,7 @@ Indeed the start is a single word, with exactly the sites above the row swapped.
 \]
 provided that some $v>0$ satisfies $4\ell^2e^{-v}\le1$ and $\bigl(\frac{\tau}{1+\tau}\bigr)^n\ell^2\le1$ with $\tau=v/\log\theta$. \lean{isolated}
 
-In the first $4n$ layers use (2) on the patches $\mathcal P(r_0+12n+4j,4j)$, $j\le n$. After $4j$ layers the words are unswapped where $r>r_0+4j$, so (1) has no edges in its first term. The two conditions give $W_n\le2$, that is, total weight at most $2e^2$. In each of the next $n$ rounds, drop the words with no swapped site within distance $s$ of the box, where $s\le8n$ is the current depth. The remaining words also have an unswapped site where $r>r_0+8n$. So they disagree on some edge, and each round costs a factor $\theta$ by (c). \lean{Sched.decay}
+Put $N=r_0+16n$. For the first $4n$ layers use Lemma 4 on the patches $\mathcal P(N,4j)$, $j\le n$, with $v_1=0$ and $v_2=v$. After $4j$ layers the words are unswapped where $r>r_0+4j$. This is at most $r_0+4n$, so the first two counts in (1) are zero. The third term is at most 1, and (2) gives $W(N,4n)\le2$. That is a total weight of at most $2e^2$. In each of the next $n$ rounds, drop the words with no swapped site within distance $s$ of the box, where $s\le8n$ is the current depth. The remaining words also have an unswapped site where $r>r_0+8n$. So they disagree on some edge, and each round costs a factor $\theta$ by (c). \lean{Sched.decay}
 
 \heading{7\quad When every band is active}
 Let $D=32n$, $n_0=2^q$ and $T=D2^J$ with $J+3\le q$. Around a box with sides at most $s_0$ consider the bands $D(i-1)<r\le Di$ for $1\le i\le n_0$. Use the patch $\mathcal P(N,T)$ with $N=Dn_0+2T$, and let $\ell=s_0+2N$. Suppose that $f(y)\ne0$ forces a nonidentity label in every band. Suppose also that there is a square $Y$ of side $n_0$ in the region $r\le Dn_0+T$ such that $y$ is the identity within distance $T$ of $Y$. No other information about the surroundings is used.
@@ -184,17 +186,7 @@ the patch gives \lean{surrounded}
    K=\theta^{-J\,n\,n_0}\cdot2\exp\Bigl(\beta+\Bigl(\frac{\tau}{1+\tau}\Bigr)^{8n}\ell^2\Bigr).       \tag{4}
 \]
 
-\lead{The cost of the rim.} Without information about the outside, the weight near the rim of the patch does not relax. Let $W(M,t)$ be $\log(Z/2)$ for the patch $\mathcal P(M,t)$, started with all sites where $r>M$ replaced by traced ones. We compare $W(M+4,t+4)$ with two smaller patches.
-
-Going from $\mathcal P(M,t)$ to $\mathcal P(M+4,t+4)$ visits all edges near $M$. The start changes at the $\delta$ sites with $M<r\le M+4$, which costs a factor at most $4/3$ each. \lean{sum_start_reset} Going from $\mathcal P(M+4,t)$ to $\mathcal P(M+4,t+4)$ costs nothing, but it only visits the edges near $M-t$. Use the exponent $v_1$ on the first set of edges and $v_2$ on the second in the proof of Lemma 4. For $t\le M$ this gives \lean{entropy_two} \lean{Sched.two_step}
-\[
- \begin{aligned}
- (1+\tau)\,W(M+4,t+4)\le{}&\#\{\text{near }M+4,\text{ not near }M\}
-     +e^{-v_1}\#\{\text{near }M,\text{ not near }M-t\}\\
-   &+e^{-v_2}\#\{\text{near }M\}+\tau_1\bigl(\delta+W(M,t)\bigr)+\tau_2W(M+4,t).
- \end{aligned}
-\]
-The first count and $\delta$ are $O(\ell)$, and the second count is $O(t\,\ell)$. \lean{card_ring_le} \lean{card_circle_le} Iterate over the first $8n$ rounds, for all $M\le N$ at once. After $D=32n$ layers, $W\le\beta+(\tau/(1+\tau))^{8n}\ell^2$. \lean{Sched.rim_chain}
+\lead{The cost of the rim.} Without information about the outside, the weight near the rim of the patch does not relax. Use Lemma 4 for the patches $\mathcal P(M,4j)$ with $M\le N$ and $R$ the size of the larger patch. With $c=64(\ell+8)$, the first count is at most $c$, the second at most $(j+1)c$, and $\delta\le4c$. \lean{card_ring_le} \lean{card_circle_le} The third count is at most $4\ell^2$. So in the first $8n$ rounds all terms but those with $W$ add up to at most $\beta$. Apply (2) to the largest $W(M,4j)$ with $4j+4\le M\le N$. After $D=32n$ layers this gives $W(N,D)\le\beta+(\tau/(1+\tau))^{8n}\ell^2$. \lean{Sched.rim_chain}
 
 \lead{Disagreements forced by the bands.} Let the depth $s$ be between $D2^j$ and $D2^{j+1}$, where $0\le j<J$. By (d) we may keep only words with a swapped site within distance $s$ of each band. Take every $2^{j+3}$-th band. These are $m=n_0/2^{j+3}$ bands so far apart that the $m$ swapped sites have different values of $r$. The square $Y$ is still unswapped, since it had a margin $T$. Then at least $m$ edges disagree. \lean{bands_disagree}
 

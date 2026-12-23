@@ -7,9 +7,8 @@ import A43.Entropy.Kinds
 
 `N A B m ψ` is the sum over outcomes on `B` of the Hilbert-Schmidt norm of the
 state on `A`, with each Pauli coefficient multiplied by `m`. For `m = 1` it is the
-norm of `Link`. The set `B` is split into sites `E` projected
-first, sites `M` treated by Cauchy-Schwarz, and sites `D` on which `m` vanishes
-unless the string is the identity. After averaging the gates off `E`, the norm is
+norm of `Link`. The set `B` is split into sites `E` projected first and sites `M`
+treated by Cauchy-Schwarz. After averaging the gates off `E`, the norm is
 controlled by the squared Pauli means weighted by `twirls l (base k * m ^ 2)`.
 -/
 set_option linter.unusedSectionVars false
@@ -119,76 +118,48 @@ theorem sum_base {A M : Finset V} (h : Disjoint A M) (F : Label V → ℝ) :
     rfl
 
 section split
-variable {A B E M D : Finset V} {m : Label V → ℝ}
+variable {A B E M : Finset V} {m : Label V → ℝ}
 
-theorem coef_split (hAB : Disjoint A B) (hB : B = E ∪ M ∪ D) (hEM : Disjoint E M)
-    (hED : Disjoint E D) (hMD : Disjoint M D)
-    (hD : ∀ y, m y ≠ 0 → ∀ v ∈ D, y.2 v = false)
-    (hE : ∀ y, ∀ z ∈ words E, m (y + zl z) = m y) (ψ : Wave V) {xE xM xD : Word V}
-    (hxE : xE ∈ words E) (hxM : xM ∈ words M) (hxD : xD ∈ words D) {a : Label V}
-    (ha : a ∈ supported A) :
-    coef B m ψ (xE + xM + xD) a = (2 ^ B.card)⁻¹ * (2 ^ E.card * ∑ z ∈ words M, chi z xM *
+theorem coef_split (hAB : Disjoint A B) (hB : B = E ∪ M) (hEM : Disjoint E M)
+    (hE : ∀ y, ∀ z ∈ words E, m (y + zl z) = m y) (ψ : Wave V) {xE xM : Word V}
+    (hxE : xE ∈ words E) (hxM : xM ∈ words M) {a : Label V} (ha : a ∈ supported A) :
+    coef B m ψ (xE + xM) a = (2 ^ B.card)⁻¹ * (2 ^ E.card * ∑ z ∈ words M, chi z xM *
       (m (a + zl z) * (expect (a + zl z) (proj E xE ψ)).re)) := by
   unfold coef
   congr 1
-  have hsub : words (E ∪ M) ⊆ words B := words_mono (hB ▸ subset_union_left)
-  rw [← sum_subset hsub, sum_words_union hEM, sum_comm, mul_sum]
-  · refine sum_congr rfl fun zM hzM => ?_
-    have haE : ∀ v ∈ E, (a + zl zM).1 v = false := by
-      intro v hv
-      have hvA : v ∉ A := disjoint_right.mp hAB (hB ▸ mem_union_left _ (mem_union_left _ hv))
-      show xor (a.1 v) false = false
-      rw [(supported_apply ha hvA).1]; rfl
-    rw [expect_proj haE]
-    have h2 : (2 : ℝ) ^ E.card ≠ 0 := by positivity
-    have h3 : ∀ c d e : ℝ, 2 ^ E.card * (c * (d * ((2 ^ E.card)⁻¹ * e))) = c * d * e := by
-      intro c d e
-      field_simp
-    rw [h3, mul_sum]
-    refine sum_congr rfl fun zE hzE => ?_
-    have hc : chi (zE + zM) (xE + xM + xD) = chi zE xE * chi zM xM := by
-      rw [chi_add_left, chi_add_right, chi_add_right, chi_add_right, chi_add_right,
-        chi_disjoint hEM hzE hxM, chi_disjoint hED hzE hxD, chi_disjoint hEM.symm hzM hxE,
-        chi_disjoint hMD hzM hxD]
-      ring
-    have hl : a + zl (zE + zM) = a + zl zM + zl zE := by rw [zl_add, add_assoc]
-    rw [hc, hl, hE _ _ hzE]
+  have hw : words B = words (E ∪ M) := by rw [← hB]
+  rw [hw, sum_words_union hEM, sum_comm, mul_sum]
+  refine sum_congr rfl fun zM hzM => ?_
+  have haE : ∀ v ∈ E, (a + zl zM).1 v = false := by
+    intro v hv
+    have hvA : v ∉ A := disjoint_right.mp hAB (hB ▸ mem_union_left _ hv)
+    show xor (a.1 v) false = false
+    rw [(supported_apply ha hvA).1]; rfl
+  rw [expect_proj haE]
+  have h2 : (2 : ℝ) ^ E.card ≠ 0 := by positivity
+  have h3 : ∀ c d e : ℝ, 2 ^ E.card * (c * (d * ((2 ^ E.card)⁻¹ * e))) = c * d * e := by
+    intro c d e
+    field_simp
+  rw [h3, mul_sum]
+  refine sum_congr rfl fun zE hzE => ?_
+  have hc : chi (zE + zM) (xE + xM) = chi zE xE * chi zM xM := by
+    rw [chi_add_left, chi_add_right, chi_add_right, chi_disjoint hEM hzE hxM,
+      chi_disjoint hEM.symm hzM hxE]
     ring
-  · intro z hz hz'
-    have : m (a + zl z) = 0 := by
-      by_contra h0
-      refine hz' (mem_words.mpr fun v hv => ?_)
-      by_cases hvB : v ∈ B
-      · have hvD : v ∈ D := by
-          rw [hB, mem_union] at hvB
-          exact hvB.resolve_left hv
-        have h1 := hD _ h0 v hvD
-        have hvA : v ∉ A := disjoint_right.mp hAB hvB
-        have h2 : (a + zl z).2 v = xor (a.2 v) (z v) := rfl
-        rw [h2, (supported_apply ha hvA).2, Bool.false_xor] at h1
-        exact h1
-      · exact mem_words.mp hz v hvB
-    rw [this]
-    ring
+  have hl : a + zl (zE + zM) = a + zl zM + zl zE := by rw [zl_add, add_assoc]
+  rw [hc, hl, hE _ _ hzE]
+  ring
 
 /-- Cauchy-Schwarz over the outcomes on `M`. -/
-theorem norm_split (hAB : Disjoint A B) (hB : B = E ∪ M ∪ D) (hEM : Disjoint E M)
-    (hED : Disjoint E D) (hMD : Disjoint M D)
-    (hD : ∀ y, m y ≠ 0 → ∀ v ∈ D, y.2 v = false)
+theorem norm_split (hAB : Disjoint A B) (hB : B = E ∪ M) (hEM : Disjoint E M)
     (hE : ∀ y, ∀ z ∈ words E, m (y + zl z) = m y) (ψ : Wave V) :
     N A B m ψ ≤ ∑ x ∈ words E,
       √(∑ y, base (kinds A M) y * m y ^ 2 * sq (proj E x ψ) y) := by
-  have hEMD : Disjoint (E ∪ M) D := disjoint_union_left.mpr ⟨hED, hMD⟩
-  have hAM : Disjoint A M := hAB.mono_right (hB ▸ subset_union_right.trans subset_union_left)
-  have hcard : B.card = E.card + M.card + D.card := by
-    rw [hB, card_union_of_disjoint hEMD, card_union_of_disjoint hEM]
+  have hAM : Disjoint A M := hAB.mono_right (hB ▸ subset_union_right)
+  have hcard : B.card = E.card + M.card := by rw [hB, card_union_of_disjoint hEM]
   unfold N
-  have hsum : ∑ x ∈ words B, √((2 ^ A.card)⁻¹ * ∑ a ∈ supported A, coef B m ψ x a ^ 2) =
-      ∑ xE ∈ words E, ∑ xM ∈ words M, ∑ xD ∈ words D,
-        √((2 ^ A.card)⁻¹ * ∑ a ∈ supported A, coef B m ψ (xE + xM + xD) a ^ 2) := by
-    have hw : words B = words (E ∪ M ∪ D) := by rw [← hB]
-    rw [hw, sum_words_union hEMD, sum_words_union hEM]
-  rw [hsum]
+  have hw : words B = words (E ∪ M) := by rw [← hB]
+  rw [hw, sum_words_union hEM]
   refine sum_le_sum fun xE hxE => ?_
   set g : Label V → Word V → ℝ := fun a z =>
     m (a + zl z) * (expect (a + zl z) (proj E xE ψ)).re with hg
@@ -198,30 +169,25 @@ theorem norm_split (hAB : Disjoint A B) (hB : B = E ∪ M ∪ D) (hEM : Disjoint
     rw [sum_base hAM fun y => (m y * (expect y (proj E xE ψ)).re) ^ 2]
     exact sum_congr rfl fun y _ => by rw [Entropy.sq]; ring
   -- the left side, one outcome at a time
-  have hL : ∀ xM ∈ words M, ∀ xD ∈ words D,
-      (2 ^ A.card : ℝ)⁻¹ * ∑ a ∈ supported A, coef B m ψ (xE + xM + xD) a ^ 2 =
+  have hL : ∀ xM ∈ words M, (2 ^ A.card : ℝ)⁻¹ * ∑ a ∈ supported A, coef B m ψ (xE + xM) a ^ 2 =
         ((2 ^ B.card)⁻¹ * 2 ^ E.card) ^ 2 * ((2 ^ A.card)⁻¹ *
           ∑ a ∈ supported A, (∑ z ∈ words M, chi z xM * g a z) ^ 2) := by
-    intro xM hxM xD hxD
+    intro xM hxM
     rw [mul_left_comm, mul_sum (s := supported A) (a := ((2 ^ B.card)⁻¹ * 2 ^ E.card) ^ 2)]
     congr 1
     refine sum_congr rfl fun a ha => ?_
-    rw [coef_split hAB hB hEM hED hMD hD hE ψ hxE hxM hxD ha]
+    rw [coef_split hAB hB hEM hE ψ hxE hxM ha]
     ring
   set q : ℝ := (2 ^ B.card)⁻¹ * 2 ^ E.card with hq
   have hq0 : 0 ≤ q := by positivity
   set F : Word V → ℝ := fun xM => (2 ^ A.card)⁻¹ *
     ∑ a ∈ supported A, (∑ z ∈ words M, chi z xM * g a z) ^ 2 with hF
   have hF0 : ∀ x, 0 ≤ F x := fun x => by positivity
-  have h1 : ∑ xM ∈ words M, ∑ xD ∈ words D,
-      √((2 ^ A.card)⁻¹ * ∑ a ∈ supported A, coef B m ψ (xE + xM + xD) a ^ 2) =
-        2 ^ D.card * q * ∑ xM ∈ words M, √(F xM) := by
+  have h1 : ∑ xM ∈ words M, √((2 ^ A.card)⁻¹ * ∑ a ∈ supported A, coef B m ψ (xE + xM) a ^ 2) =
+      q * ∑ xM ∈ words M, √(F xM) := by
     rw [mul_sum]
-    refine sum_congr rfl fun xM hxM => ?_
-    rw [sum_congr rfl fun xD hxD => by rw [hL xM hxM xD hxD, Real.sqrt_mul (by positivity),
-      Real.sqrt_sq hq0], sum_const, card_words, nsmul_eq_mul]
-    push_cast
-    ring
+    exact sum_congr rfl fun xM hxM => by
+      rw [hL xM hxM, Real.sqrt_mul (by positivity), Real.sqrt_sq hq0]
   have h2 : ∑ xM ∈ words M, √(F xM) ≤ √(2 ^ M.card * ∑ xM ∈ words M, F xM) := by
     apply Real.le_sqrt_of_sq_le
     have := sum_mul_sq_le_sq_mul_sq (words M) (fun _ => (1 : ℝ)) fun x => √(F x)
@@ -240,12 +206,12 @@ theorem norm_split (hAB : Disjoint A B) (hB : B = E ∪ M ∪ D) (hEM : Disjoint
   set R : ℝ := (2 ^ A.card)⁻¹ * ∑ a ∈ supported A, ∑ z ∈ words M, g a z ^ 2
   have h4 : √(2 ^ M.card * (2 ^ M.card * R)) = 2 ^ M.card * √R := by
     rw [← mul_assoc, Real.sqrt_mul (by positivity), Real.sqrt_mul_self (by positivity)]
-  have h5 : (2 : ℝ) ^ D.card * q * 2 ^ M.card = 1 := by
-    rw [hq, hcard, pow_add, pow_add]
+  have h5 : q * 2 ^ M.card = 1 := by
+    rw [hq, hcard, pow_add]
     field_simp
-  calc _ ≤ 2 ^ D.card * q * (2 ^ M.card * √R) := by
+  calc _ ≤ q * (2 ^ M.card * √R) := by
         rw [← h4, ← h3]
-        exact mul_le_mul_of_nonneg_left h2 (by positivity)
+        exact mul_le_mul_of_nonneg_left h2 hq0
     _ = √R := by rw [← mul_assoc, h5, one_mul]
 
 end split
@@ -289,10 +255,8 @@ theorem avg_proj {E : Finset V} {l : List X} (hl : ∀ e ∈ l, (edge e).1 ∉ E
 /-- The averaged norm. The operations of `l`, listed from the last to the first, avoid
 the sites `E` projected first. -/
 theorem avg_norm_le (h : Uniform mat) (hU : ∀ x, (U x)ᴴ * U x = 1)
-    {A B E M D : Finset V} {m : Label V → ℝ}
-    (hAB : Disjoint A B) (hB : B = E ∪ M ∪ D) (hEM : Disjoint E M)
-    (hED : Disjoint E D) (hMD : Disjoint M D)
-    (hD : ∀ y, m y ≠ 0 → ∀ v ∈ D, y.2 v = false)
+    {A B E M : Finset V} {m : Label V → ℝ}
+    (hAB : Disjoint A B) (hB : B = E ∪ M) (hEM : Disjoint E M)
     (hE : ∀ y, ∀ z ∈ words E, m (y + zl z) = m y)
     {l : List X} (hl : ∀ e ∈ l, (edge e).1 ≠ (edge e).2)
     (hlE : ∀ e ∈ l, (edge e).1 ∉ E ∧ (edge e).2 ∉ E) {K : ℝ}
@@ -310,7 +274,7 @@ theorem avg_norm_le (h : Uniform mat) (hU : ∀ x, (U x)ᴴ * U x = 1)
   calc avg (act mat edge U) l.reverse (N A B m) ψ
       ≤ avg (act mat edge U) l.reverse
           (fun ψ => ∑ x ∈ words E, √(∑ y, c y * sq (proj E x ψ) y)) ψ :=
-        avg_mono (fun φ => norm_split hAB hB hEM hED hMD hD hE φ) ψ
+        avg_mono (fun φ => norm_split hAB hB hEM hE φ) ψ
     _ = ∑ x ∈ words E, avg (act mat edge U) l.reverse
           (fun ψ => √(∑ y, c y * sq (proj E x ψ) y)) ψ :=
         avg_sum _ _ _ _

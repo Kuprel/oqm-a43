@@ -25,8 +25,13 @@ mods=""
 for file in A43/Entropy/*.lean A43/Typical/*.lean; do
     mods="$mods $(printf '%s' "${file%.lean}" | tr '/' '.')"
 done
+# The replay in an empty kernel runs next to the module replay.
+deps=$(mktemp)
+trap 'rm -f "$deps"' EXIT
+lake env lean --run EntropyDependencyAudit.lean > "$deps" 2>&1 &
+job=$!
 # leanchecker replays exactly the modules it is given, so name every one.
-replay=$(lake env leanchecker -v $mods)
+replay=$(printf '%s\n' $mods | xargs -n 13 -P "${JOBS:-4}" lake env leanchecker -v)
 printf '%s\n' "$replay"
 for file in A43/Entropy/*.lean A43/Typical/*.lean; do
     mod=$(printf '%s' "${file%.lean}" | tr '/' '.')
@@ -39,6 +44,10 @@ for file in A43/Entropy/*.lean A43/Typical/*.lean; do
         exit 1
     fi
 done
-lake env lean --run EntropyDependencyAudit.lean
+if ! wait "$job"; then
+    cat "$deps" >&2
+    exit 1
+fi
+cat "$deps"
 lake env lean EntropyReferences.lean
 echo "All $count dependency checks and the kernel replay passed."

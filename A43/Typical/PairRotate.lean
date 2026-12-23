@@ -102,13 +102,6 @@ theorem integral_pair_eq {ψ z ψ' z' : n → ℂ} (hD : 2 ≤ Fintype.card n) (
   rw [← integral_mul_right_eq_self (fun V => F (rot V ψ) (rot V z)) W]
   simp only [rot_mul, h1, h2]
 
-/-- The integral of a function of a rotated unit vector does not depend on the vector. -/
-theorem integral_rot_eq {ψ φ : n → ℂ} (hψ : Normed ψ) (hφ : Normed φ) (F : (n → ℂ) → ℝ) :
-    ∫ V, F (rot V ψ) ∂haarU n = ∫ V, F (rot V φ) ∂haarU n := by
-  obtain ⟨W, h1⟩ := exists_rot hψ hφ
-  rw [← integral_mul_right_eq_self (fun V => F (rot V ψ)) W]
-  simp only [rot_mul, h1]
-
 /-- There is a unit vector orthogonal to a given one. -/
 theorem exists_orthogonal (hD : 2 ≤ Fintype.card n) {ψ : n → ℂ} (hψ : Normed ψ) :
     ∃ z, Normed z ∧ star ψ ⬝ᵥ z = 0 := by

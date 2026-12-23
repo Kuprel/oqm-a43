@@ -201,9 +201,6 @@ theorem reach_base {p : Duo} (hp : p ≠ idd) : Reach p (xc, idc) := by
     · exact hd ▸ Reach.refl _
     · exact (reach_swap _ _).trans ((reach_first d xc hd).trans reach_cnot)
 
-theorem reach_all {p q : Duo} (hp : p ≠ idd) (hq : q ≠ idd) : Reach p q :=
-  (reach_base hp).trans (reach_base hq).symm
-
 /-! ### Uniform families -/
 
 /-- One representative of every two-qubit Clifford matrix modulo phase. -/

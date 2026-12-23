@@ -49,10 +49,10 @@ def filt (A M Ms : Finset V) (v : V) : Kind :=
 
 variable {A M Ms : Finset V} {v : V}
 
-theorem filt_meas (h : filt A M Ms v = .meas) : v ∈ M := by
+theorem filt_meas (h : filt A M Ms v = .meas) : v ∈ M ∧ v ∉ Ms := by
   unfold filt at h
   split_ifs at h with h1 h2 h3
-  exact h3
+  exact ⟨h3, h1⟩
 
 theorem filt_or (h : filt A M Ms v ≠ .meas) : filt A M Ms v = .keep ∨ filt A M Ms v = .none := by
   unfold filt at h ⊢
@@ -86,18 +86,6 @@ theorem ind_factor {J : Type} [Fintype J] [DecidableEq J] {H : J → Finset (Fin
   refine List.prod_eq_one fun x hx => ?_
   obtain ⟨j, -, rfl⟩ := List.mem_map.mp hx
   exact if_pos ⟨fun U hU => (ind_ne_zero hy).1 U (mem_biUnion.mpr ⟨j, mem_univ j, hU⟩), by simp⟩
-
-theorem split_sets (B Q Ms : Finset V) : B = B \ (Q ∪ Ms) ∪ (B ∩ Q) \ Ms ∪ B ∩ Ms ∧
-    Disjoint (B \ (Q ∪ Ms)) ((B ∩ Q) \ Ms) ∧ Disjoint (B \ (Q ∪ Ms)) (B ∩ Ms) ∧
-    Disjoint ((B ∩ Q) \ Ms) (B ∩ Ms) := by
-  refine ⟨?_, disjoint_left.mpr fun v h1 h2 => ?_, disjoint_left.mpr fun v h1 h2 => ?_,
-    disjoint_left.mpr fun v h1 h2 => ?_⟩
-  · ext v
-    simp only [mem_union, mem_sdiff, mem_inter]
-    tauto
-  all_goals
-    simp only [mem_sdiff, mem_union, mem_inter] at h1 h2
-    tauto
 
 theorem cell_add_zl {E : Finset V} (y : Label V) {z : Word V} (hz : z ∈ words E) (hv : v ∉ E) :
     cell (y + zl z) v = cell y v := by
@@ -134,12 +122,8 @@ theorem term_bound {J : Type} [Fintype J] [DecidableEq J] (hU : Uniform mat)
     simp
   set Q : Finset (Site L) := univ.filter fun v => ∃ e ∈ l, v = e.1 ∨ v = e.2 with hQ
   have hQmem : ∀ {v}, v ∈ Q ↔ ∃ e ∈ l, v = e.1 ∨ v = e.2 := by simp [hQ]
-  set M := (B ∩ Q) \ Ms with hM
+  set M := B ∩ (Q ∪ Ms) with hM
   set E := B \ (Q ∪ Ms) with hE
-  obtain ⟨hBeq, hEM, hED, hMD⟩ := split_sets B Q Ms
-  rw [← hE, ← hM] at hBeq hEM
-  rw [← hE] at hED
-  rw [← hM] at hMD
   have htouch : ∀ j v, rad (R j).b v + 4 ≤ (R j).N → v ∈ Q := by
     intro j v hv
     obtain ⟨e, he, hev⟩ := exists_edge hL v
@@ -156,10 +140,9 @@ theorem term_bound {J : Type} [Fintype J] [DecidableEq J] (hU : Uniform mat)
     have := h.cone_rad he
     rcases hv with rfl | rfl
     exacts [hball.mpr this.1, hball.mpr this.2]
-  refine avg_norm_le hU hF hAB hBeq hEM hED hMD ?_ ?_ (fun e he => ?_) (fun e he => ?_) ?_
+  refine avg_norm_le hU hF hAB (E := E) (M := M) (sdiff_union_inter _ _).symm
+    (disjoint_sdiff_inter _ _) ?_ (fun e he => ?_) (fun e he => ?_) ?_
     (prod_nonneg fun j _ => hK0 j) ψ
-  · intro y hy v hv
-    exact congrArg Prod.snd ((ind_ne_zero hy).2 v (mem_inter.mp hv).2)
   · intro y z hz
     refine ind_congr (fun U hU v hv => cell_add_zl y hz fun hvE => ?_)
       fun v hv => cell_add_zl y hz fun hvE => ?_
@@ -184,7 +167,9 @@ theorem term_bound {J : Type} [Fintype J] [DecidableEq J] (hU : Uniform mat)
         exact ind_nonneg _ _ _) (base_nonneg _ _)
     · rw [ind_factor hy, one_mul]
       exact base_filt _ y
-  have hkm : ∀ {v}, k v = .meas → v ∈ M := fun h => filt_meas (hk ▸ h)
+  have hkm : ∀ {v}, k v = .meas → v ∈ Q := fun h =>
+    have h1 := filt_meas (hk ▸ h)
+    (mem_union.mp (mem_inter.mp h1.1).2).resolve_right h1.2
   refine Cap.mono (twirls_mono hpt) ?_
   rw [h.twirls_kept hW (nodup_toList _) fun j _ => htT j, ← prod_map_toList]
   have hls : ∀ j, ∀ e ∈ cone (R j).b layer (R j).N (R j).t,
@@ -199,7 +184,7 @@ theorem term_bound {J : Type} [Fintype J] [DecidableEq J] (hU : Uniform mat)
       k v = .keep ∨ k v = .none := by
     intro v hv
     by_cases h1 : k v = .meas
-    · obtain ⟨e, he, hev⟩ := hQmem.mp (mem_inter.mp (mem_sdiff.mp (hkm h1)).1).2
+    · obtain ⟨e, he, hev⟩ := hQmem.mp (hkm h1)
       obtain ⟨j, hj⟩ := hmem.mp he
       exact absurd (hQball hj hev) (hv j (mem_toList.mpr (mem_univ j)))
     · rw [hk] at h1 ⊢
@@ -209,7 +194,7 @@ theorem term_bound {J : Type} [Fintype J] [DecidableEq J] (hU : Uniform mat)
     intro j _
     obtain ⟨a, ha, hdom, hsum⟩ := hS j (mix k) (mix_ne k)
       (fun v hv => hk ▸ mix_filt_gone hv)
-      (fun v h1 h2 => hk ▸ mix_filt_out h1 fun h => h2 (mem_inter.mp (mem_sdiff.mp h).1).1)
+      (fun v h1 h2 => hk ▸ mix_filt_out h1 fun h => h2 (mem_inter.mp h).1)
       (fun v h1 h2 => hk ▸ mix_filt_keep h1 h2)
     refine patch_of_dom (hls j) (hloc j) ha hsum ?_
     have h1 : (fun v => if v ∈ ball L (R j).b (R j).N then k v else Kind.none) =
@@ -223,7 +208,7 @@ theorem term_bound {J : Type} [Fintype J] [DecidableEq J] (hU : Uniform mat)
         unfold upto at hv
         split_ifs at hv with h3
         exact ⟨h3, hv⟩
-      obtain ⟨e, he, hev⟩ := hQmem.mp (mem_inter.mp (mem_sdiff.mp (hkm h2.2)).1).2
+      obtain ⟨e, he, hev⟩ := hQmem.mp (hkm h2.2)
       obtain ⟨i, hi⟩ := hmem.mp he
       by_cases hij : i = j
       · subst hij
