@@ -612,7 +612,7 @@ def A43.Catalogue.thresholdClaim : (ℕ → ℕ) → Prop :=
 fun target => A43.Catalogue.thresholdWith target fun ε => Filter.Tendsto ε Filter.atTop (nhds 0)
 def A43.Catalogue.eqFive : (ℕ → ℝ) → Prop :=
 fun ε => ∃ K a r, 0 ≤ K ∧ 0 < a ∧ ∀ᶠ (m : ℕ) in Filter.atTop, 0 ≤ ε m ∧ ε m ≤ A43.Comb.errorBound K a r m
-def A43.Circuit.Closed : {V : Type} → Finset V → List (A43.Circuit.Gate V) → Prop :=
+def A43.Circuit.Uncrossed : {V : Type} → Finset V → List (A43.Circuit.Gate V) → Prop :=
 fun {V} R gs => ∀ g ∈ gs, g.u ∈ R ↔ g.v ∈ R
 def A43.Circuit.Matching : {V : Type} → List (A43.Circuit.Gate V) → Prop :=
 fun {V} gs => List.Pairwise (fun g h => ∀ (v : V), g.touches v → h.touches v → False) gs
@@ -678,12 +678,12 @@ A43.entropy_le_log_rank {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] (M 
 A43.Circuit.Split.move {V : Type} [DecidableEq V] {R S D : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
   (h : A43.Circuit.Split R ψ q) (agree : ∀ v ∉ D, v ∈ R ↔ v ∈ S) : A43.Circuit.Split S ψ (q + D.card)
 A43.Circuit.exists_closed_cut {V : Type} [DecidableEq V] {L H : Finset V} {gs : List (A43.Circuit.Gate V)} (lh : L ⊆ H)
-  (hm : A43.Circuit.Matching gs) (hr : A43.Circuit.Respects L H gs) : ∃ S, L ⊆ S ∧ S ⊆ H ∧ A43.Circuit.Closed S gs
+  (hm : A43.Circuit.Matching gs) (hr : A43.Circuit.Respects L H gs) : ∃ S, L ⊆ S ∧ S ⊆ H ∧ A43.Circuit.Uncrossed S gs
 A43.Circuit.Split.transfer {V : Type} [DecidableEq V] {R S : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V}
   (h : A43.Circuit.Split R ψ q) (lr : L ⊆ R) (rh : R ⊆ H) (ls : L ⊆ S) (sh : S ⊆ H) :
   A43.Circuit.Split S ψ (q + (H \ L).card)
 A43.Circuit.Split.closed_run {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ}
-  {gs : List (A43.Circuit.Gate V)} [Fintype V] (h : A43.Circuit.Split R ψ q) (hc : A43.Circuit.Closed R gs) :
+  {gs : List (A43.Circuit.Gate V)} [Fintype V] (h : A43.Circuit.Split R ψ q) (hc : A43.Circuit.Uncrossed R gs) :
   A43.Circuit.Split R (A43.Circuit.run gs ψ) q
 A43.Circuit.Split.follow {V : Type} [DecidableEq V] {R : Finset V} {ψ : A43.Circuit.Wave V} {q : ℕ} {L H : Finset V}
   [Fintype V] {ls : List (List (A43.Circuit.Gate V))} (h : A43.Circuit.Split R ψ q) (lr : L ⊆ R) (rh : R ⊆ H)

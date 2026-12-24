@@ -221,7 +221,7 @@ import A43
 #print A43.Catalogue.eqFive
 
 /- Changing the cut at each matching and counting a measured separator. -/
-#print A43.Circuit.Closed
+#print A43.Circuit.Uncrossed
 #print A43.Circuit.Matching
 #print A43.Circuit.Respects
 #print A43.Circuit.layers

@@ -56,7 +56,7 @@ theorem Split.move (h : Split R ψ q)
   · simp
 
 /-- A matching is compatible with a cut if it has no crossing gate. -/
-def Closed (R : Finset V) (gs : List (Gate V)) : Prop :=
+def Uncrossed (R : Finset V) (gs : List (Gate V)) : Prop :=
   ∀ g ∈ gs, g.u ∈ R ↔ g.v ∈ R
 
 /-- No gate in this list jumps directly from the fixed left region L
@@ -72,7 +72,7 @@ variable {L H : Finset V} {gs : List (Gate V)}
 /-- Assign each gate touching the fixed left region to the left. All
 remaining gates can be assigned to the right because the layer is disjoint. -/
 theorem exists_closed_cut (lh : L ⊆ H) (hm : Matching gs) (hr : Respects L H gs) :
-    ∃ S, L ⊆ S ∧ S ⊆ H ∧ Closed S gs := by
+    ∃ S, L ⊆ S ∧ S ⊆ H ∧ Uncrossed S gs := by
   classical
   let active (g : Gate V) := g.u ∈ L ∨ g.v ∈ L
   let S := H.filter fun v => v ∈ L ∨ ∃ g ∈ gs, g.touches v ∧ active g
@@ -122,7 +122,7 @@ def Separated (L H : Finset V) (ls : List (List (Gate V))) : Prop :=
 
 variable [Fintype V] {ls : List (List (Gate V))}
 
-theorem Split.closed_run (h : Split R ψ q) (hc : Closed R gs) : Split R (Circuit.run gs ψ) q := by
+theorem Split.closed_run (h : Split R ψ q) (hc : Uncrossed R gs) : Split R (Circuit.run gs ψ) q := by
   induction gs generalizing ψ with
   | nil => exact h
   | cons g gs ih =>

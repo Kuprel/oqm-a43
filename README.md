@@ -4,9 +4,9 @@
 
 **Also new: the Haar moment clause (i) fails as printed when $C$ has two components.** This does not cover three strips. [Details](#the-haar-moment-clause-fails-when-c-has-two-components) · [Paper](output/pdf/A43-two-buffers.pdf) · [Verification log](output/verification-buffers.txt)
 
-The [current statement of A43](https://github.com/jpbruneton/open_quantum_problems/blob/38dacfbf/app/data/cat-complexity.js) reads the min-entropy clause (ii) for tripartitions into consecutive full rows, and states the same conjecture for random Clifford gates. That Clifford conjecture is false at every depth. The Haar version stays open.
+The [current statement of A43](https://github.com/jpbruneton/open_quantum_problems/blob/38dacfbf/app/data/cat-complexity.js) reads the min-entropy clause (ii) for tripartitions into consecutive full rows, and states the same conjecture for random Clifford gates. That Clifford conjecture is false at every depth. The Haar version stays open. The [catalogue](https://openquantumproblems.com/p/A43) lists A43 as improved. Its [reviewers read](https://github.com/jpbruneton/open_quantum_problems/issues/191) the three papers of December 22 and the Lean statements in full, and did not rebuild the Lean proofs.
 
-Take the open grid of side $L=2m^2$ with $C$ the lowest $m$ rows, $B$ the next $m$ rows and $A$ the rest. Then $|\partial A|=L$, $\ell_C=m$ and $\mathrm{dist}(A,C)=m+1$, so the allowed error tends to zero. Fix a depth $d$ and an entropy constant $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For all large $m$ there are $R-1$ fixed positive four-copy observables such that, on **every Clifford circuit of depth $d$ and every possible outcome**, clause (ii) with constant $c$ implies that at least one of them violates clause (i) at every relative error $\epsilon<1$. Hence, for every law of the circuit, one of the observables satisfies
+Take the open grid of side $L=2m^2$ with $C$ the lowest $m$ rows, $B$ the next $m$ rows and $A$ the rest. Then $|\partial A|=L$, $\ell_C=m$ and $\mathrm{dist}(A,C)=m+1$, so the allowed error tends to zero. Fix a depth $d$ and an entropy constant $c>0$, and put $R=\lfloor 2d/c\rfloor+2$. For all large $m$ there are $R-1$ fixed positive four-copy observables such that, for every relative error $\epsilon<1$ and on **every Clifford circuit of depth $d$ and every possible outcome**, clause (ii) with constant $c$ implies that at least one of them violates clause (i) at $\epsilon$. Hence, for every $\epsilon<1$ and every law of the circuit, one of the observables satisfies
 
 $$
 \Pr\{\text{(i) holds for this observable and (ii) holds with constant } c\}\le 1-\frac1{R-1}.
@@ -42,7 +42,7 @@ The two conventions are the catalogue's, where the whole circuit is fixed, and t
 
 Run `lake exe cache get` and then `./verify-clifford.sh`. The last line should be `All 17 dependency checks and the Clifford kernel replay passed.` On a busy machine it took eight minutes. For the thicker strips, run `./verify-thick.sh`. Its last line should be `All 19 dependency checks and the kernel replay passed.` ([log](output/verification-thick.txt))
 
-Anthropic Claude wrote this Lean formalization and the paper, following an argument developed with OpenAI Codex. Neither has been independently reviewed.
+Anthropic Claude wrote this Lean formalization and the paper, following an argument developed with OpenAI Codex. Neither has been peer reviewed.
 
 ## The min-entropy clause holds on strips
 
@@ -71,7 +71,7 @@ The constants give no useful value for the critical depth. Not in Lean are the s
 
 Run `./verify-entropy-lean.sh`. The last line should be `All 47 dependency checks and the kernel replay passed.` ([log](output/verification-entropy-lean.txt)) The older `./verify-entropy.sh` runs finite checks for the first version of the proof, which used a signed sum over paths.
 
-OpenAI Codex developed the first version of the proof. Anthropic Claude wrote the Lean proof and revised the paper to follow it. No one outside the project has reviewed either.
+OpenAI Codex developed the first version of the proof. Anthropic Claude wrote the Lean proof and revised the paper to follow it. Neither has been peer reviewed.
 
 ## The Haar moment clause fails when $C$ has two components
 
@@ -85,7 +85,7 @@ OpenAI Codex developed the first version of the proof. Anthropic Claude wrote th
 
 **What is checked.** Lean checks the final algebra: the shared-copy minors, the degree count and the separation by one fixed bra. The main statements are `A43.TwoBuffers.reference_minors`, `alternate_form` and `separation`, and their input is the hypothesis `A43.TwoBuffers.Encoding`. The geometry, the genericity arguments and the construction of the corrected exchange are on paper only. Run `./verify-buffers.sh`. The last line should be `All 21 dependency checks, the kernel replay and the finite checks passed.` On a busy machine it took seven minutes.
 
-OpenAI Codex developed the argument, the finite checks and the Lean file. Anthropic Claude checked the paper argument step by step, rewrote one step of Section 5 and wrote the audit scripts. No one outside the project has reviewed it.
+OpenAI Codex developed the argument, the finite checks and the Lean file. Anthropic Claude checked the paper argument step by step, rewrote one step of Section 5 and wrote the audit scripts. The catalogue's reviewers followed the proof and reran two of the finite checks. It has not been peer reviewed.
 
 ---
 
